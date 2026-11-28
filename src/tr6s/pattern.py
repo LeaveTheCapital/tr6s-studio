@@ -1,20 +1,20 @@
 """
-Layer 2 — TR-6S pattern blob. Header reads are provisional; the TR-8S
-variation and step layout below remains disabled pending differential capture.
+Layer 2 — TR-6S pattern blob.
 
-Nothing in this layout has a TR-6S panel diff yet. `inspect()` and `diff()`
-therefore leave `verified` empty and attach these offsets only as candidates.
-Shuffle, steps, variations, and motion stay not verified.
+Panel diffs verify pattern tempo (16..17, little-endian tenths of a BPM),
+kit reference (18, one-based), scale (19, 16th and 32nd), shuffle (32,
+offset binary), the raw variation selection, and individual step bytes in
+variations A, B, and H. Separate captures verify Tune and its presence bit
+for BD and OH step 1 in A, and Decay and its presence bit for BD step 1 in A.
+The full step and motion layouts remain provisional.
 
 Candidate layout, inherited from the TR-8S (docs/PROTOCOL.md):
 
-    0..15    name             16..17  tempo (tenths of a BPM)
-    18       kit (1-based)    19      scale        32  shuffle
-    48       variation mask
+    0..15    name
     144 + blk*2436            variation block, blk 0..9
       +4 + track*64 + step*4  4 bytes per step
         instrument tracks 0..10 : byte 0 = velocity (TR-8S order, 11 tracks)
-        motion lanes 12..22     : 0 = tune, 2 = ctrl, 3 = presence mask
+        motion lanes 12..22     : 0 = tune, 1 = decay, 2 = ctrl, 3 = presence mask
 """
 
 from __future__ import annotations
@@ -39,19 +39,42 @@ OFF_TEMPO = 16
 OFF_KIT = 18
 OFF_SCALE = 19
 OFF_SHUFFLE = 32
-OFF_VARIATION_MASK = 48
+OFF_VARIATION_SELECTION = 48
 
-# Inherited TR-8S instrument order. The TR-6S panel is BD SD LT HC CH OH;
-# that compact order is not established inside a pattern blob.
+VERIFIED_HEADER_OFFSETS = {
+    OFF_TEMPO: "tempo",
+    OFF_TEMPO + 1: "tempo",
+    OFF_KIT: "kit",
+    OFF_SCALE: "scale",
+    OFF_SHUFFLE: "shuffle",
+}
+
+# Inherited TR-8S instrument order, used for labels at unverified offsets.
 CANDIDATE_TR8S_TRACKS = [
     "BD", "SD", "LT", "MT", "HT", "RS", "HC", "CH", "OH", "CC", "RC",
 ]
-# No pattern offset has a TR-6S differential capture. Kept so a later
-# promotion can fill this map without changing diff()'s row shape.
-VERIFIED_RAW_OFFSETS: dict[int, str] = {}
+# Panel captures from pattern 1-01. Step labels are zero-based.
+VERIFIED_RAW_OFFSETS = {
+    OFF_VARIATION_SELECTION: "variation_selection",
+    164: "A_BD_step04_velocity",
+    220: "A_SD_step02_velocity",
+    284: "A_LT_step02_velocity",
+    348: "A_HC_step02_velocity",
+    464: "A_CH_step15_velocity",
+    476: "A_OH_step02_velocity",
+    480: "A_OH_step03_velocity",
+    916: "A_BD_motion_step00_tune",
+    917: "A_BD_motion_step00_decay",
+    919: "A_BD_motion_step00_mask",
+    1236: "A_OH_motion_step00_tune",
+    1239: "A_OH_motion_step00_mask",
+    2912: "B_OH_step02_velocity",
+    17528: "H_OH_step02_velocity",
+}
 
 SCALES = {"8T": 0, "16T": 1, "16": 2, "32": 3}
 SCALE_NAMES = {v: k for k, v in SCALES.items()}
+VERIFIED_SCALE_NAMES = {0x02: "16", 0x03: "32"}
 
 VELOCITY = {"X": 112, "x": 100, "o": 55}
 MOTION_TUNE_LANE_BASE = 12
@@ -84,16 +107,6 @@ def candidate_field(offset: int) -> str | None:
     if offset < HEADER:
         if offset < 16:
             return "name"
-        if offset in (OFF_TEMPO, OFF_TEMPO + 1):
-            return "tempo"
-        if offset == OFF_KIT:
-            return "kit"
-        if offset == OFF_SCALE:
-            return "scale"
-        if offset == OFF_SHUFFLE:
-            return "shuffle"
-        if offset == OFF_VARIATION_MASK:
-            return "variation_mask"
         return None
     block, within = divmod(offset - HEADER, BLOCK)
     if within < TRACK_BASE:
@@ -181,14 +194,11 @@ class Pattern:
 
     @property
     def shuffle(self) -> int:
-        raise PatternError("TR-6S shuffle blob offset is not verified")
+        return self.raw[OFF_SHUFFLE] - 0x80
 
     @shuffle.setter
     def shuffle(self, amount: int):
-        raise PatternError("TR-6S shuffle blob offset is not verified")
-        if not -128 <= amount <= 127:
-            raise PatternError("shuffle must be -128..127")
-        self.raw[OFF_SHUFFLE] = (amount + 128) & 0xFF
+        raise PatternError("TR-6S shuffle editing is disabled")
 
     # ------------------------------------------------------------ offsets
 
@@ -316,19 +326,45 @@ class Pattern:
         }
 
     def inspect(self) -> dict:
-        """Provisional header reads, with TR-8S step geometry left unverified.
-
-        `verified` stays empty until a TR-6S differential capture promotes a
-        field. Shuffle, steps, variations, and motion are not verified; their
-        inherited offsets are candidates only.
-        """
+        """Report confirmed raw bytes and provisional TR-8S interpretations."""
         tempo_raw = struct.unpack_from("<H", self.raw, OFF_TEMPO)[0]
+        kit_raw = self.raw[OFF_KIT]
+        scale_raw = self.raw[OFF_SCALE]
         return {
-            "verified": {},
+            "verified": {
+                "tempo": {
+                    "offset": OFF_TEMPO,
+                    "length": 2,
+                    "raw": tempo_raw,
+                    "bpm": self.tempo,
+                },
+                "kit": {
+                    "offset": OFF_KIT,
+                    "length": 1,
+                    "raw": kit_raw,
+                    "index": self.kit,
+                    "panel": kit_raw,
+                },
+                "scale": {
+                    "offset": OFF_SCALE,
+                    "length": 1,
+                    "raw": scale_raw,
+                    "value": VERIFIED_SCALE_NAMES.get(scale_raw),
+                },
+                "shuffle": {
+                    "offset": OFF_SHUFFLE,
+                    "length": 1,
+                    "raw": self.raw[OFF_SHUFFLE],
+                    "value": self.shuffle,
+                },
+                **{
+                    field: {"offset": offset, "raw": self.raw[offset]}
+                    for offset, field in VERIFIED_RAW_OFFSETS.items()
+                },
+            },
             "candidates": {
                 "source": (
-                    "TR-8S pattern header and step geometry. No TR-6S "
-                    "differential capture has promoted these fields."
+                    "TR-8S pattern header and step geometry."
                 ),
                 "header": {
                     "name": {
@@ -337,49 +373,11 @@ class Pattern:
                         "length": 16,
                         "value": self.name,
                     },
-                    "tempo": {
-                        "status": "candidate",
-                        "offset": OFF_TEMPO,
-                        "length": 2,
-                        "raw": tempo_raw,
-                        "bpm": self.tempo,
-                    },
-                    "kit": {
-                        "status": "candidate",
-                        "offset": OFF_KIT,
-                        "length": 1,
-                        "raw": self.raw[OFF_KIT],
-                        "index": self.kit,
-                        "panel": self.raw[OFF_KIT],
-                    },
-                    "scale": {
-                        "status": "candidate",
-                        "offset": OFF_SCALE,
-                        "length": 1,
-                        "raw": self.raw[OFF_SCALE],
-                        "value": self.scale,
-                    },
                 },
                 "not_verified": {
-                    "shuffle": "not verified",
                     "steps": "not verified",
                     "variations": "not verified",
                     "motion": "not verified",
-                    "shuffle_candidate": {
-                        "offset": OFF_SHUFFLE,
-                        "length": 1,
-                        "raw": self.raw[OFF_SHUFFLE],
-                        "tr8s_decoding": "offset-binary, 0x80 = 0",
-                    },
-                    "variation_mask_candidate": {
-                        "offset": OFF_VARIATION_MASK,
-                        "length": 1,
-                        "raw": self.raw[OFF_VARIATION_MASK],
-                        "tr8s_decoding": (
-                            "bitmask of variations A-H; the TR-8S recomputes "
-                            "it on write"
-                        ),
-                    },
                     "step_geometry": {
                         "status": "not verified",
                         "inherited_from": "TR-8S",
@@ -393,9 +391,9 @@ class Pattern:
                         ),
                         "track_order": list(CANDIDATE_TR8S_TRACKS),
                         "track_note": (
-                            "Labels use inherited TR-8S order, including MT, "
-                            "HT, RS, CC, and RC. Compact TR-6S order "
-                            "BD SD LT HC CH OH is not established in the blob. "
+                            "Candidate labels use inherited TR-8S order. "
+                            "The verified step offsets fit the compact TR-6S "
+                            "order BD SD LT HC CH OH. "
                             "Track index 11, between the instruments and the "
                             "motion lanes, has no candidate name."
                         ),
@@ -405,8 +403,9 @@ class Pattern:
                         "motion_lane_base": MOTION_TUNE_LANE_BASE,
                         "motion_bytes": ["tune", "decay", "ctrl", "mask"],
                         "motion_note": (
-                            "Motion byte 1 is the TR-8S unidentified guess "
-                            "for decay, not a checked field."
+                            "BD and OH step 1 in A confirm Tune and its 0x80 "
+                            "presence bit in motion lanes 1 and 6. BD step 1 "
+                            "in A confirms Decay at byte 1 with presence bit 0x40."
                         ),
                     },
                 },
@@ -428,7 +427,9 @@ class Pattern:
                     ranges.append(_finish_range(current))
                     current = None
                 continue
-            verified = VERIFIED_RAW_OFFSETS.get(offset)
+            verified = (
+                VERIFIED_HEADER_OFFSETS.get(offset) or VERIFIED_RAW_OFFSETS.get(offset)
+            )
             candidate = None if verified else candidate_field(offset)
             if (current is not None and current["end"] == offset
                     and current["verified_field"] == verified

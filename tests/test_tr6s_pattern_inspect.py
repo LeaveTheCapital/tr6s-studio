@@ -1,8 +1,7 @@
 """Offline coverage for TR-6S pattern inspection, pattern diffs, and their CLI.
 
-No pattern offset has a TR-6S panel capture. Name, tempo, kit, and scale are
-TR-8S header candidates. Shuffle, steps, variations, and motion stay
-"not verified"; inherited offsets may appear only as candidate labels.
+The inspector verifies captured raw bytes and keeps the full pattern geometry
+and remaining header fields provisional.
 """
 
 import json
@@ -72,41 +71,95 @@ def run_cli(argv):
 
 
 class PatternInspectTests(unittest.TestCase):
-    def test_no_pattern_offset_is_verified(self):
+    def test_panel_captures_verify_only_the_observed_bytes(self):
         self.assertEqual(SIZE, 24504)
         self.assertEqual(len(pattern_blob()), 24504)
-        self.assertEqual(VERIFIED_RAW_OFFSETS, {})
+        self.assertEqual(VERIFIED_RAW_OFFSETS, {
+            48: "variation_selection",
+            164: "A_BD_step04_velocity",
+            220: "A_SD_step02_velocity",
+            284: "A_LT_step02_velocity",
+            348: "A_HC_step02_velocity",
+            464: "A_CH_step15_velocity",
+            476: "A_OH_step02_velocity",
+            480: "A_OH_step03_velocity",
+            916: "A_BD_motion_step00_tune",
+            917: "A_BD_motion_step00_decay",
+            919: "A_BD_motion_step00_mask",
+            1236: "A_OH_motion_step00_tune",
+            1239: "A_OH_motion_step00_mask",
+            2912: "B_OH_step02_velocity",
+            17528: "H_OH_step02_velocity",
+        })
         self.assertEqual(CANDIDATE_TR8S_TRACKS, [
             "BD", "SD", "LT", "MT", "HT", "RS", "HC", "CH", "OH", "CC", "RC",
         ])
         self.assertNotIn("MT", ["BD", "SD", "LT", "HC", "CH", "OH"])
 
-    def test_inspect_keeps_header_provisional_and_steps_unverified(self):
+        before = Pattern.from_bytes(bytes(SIZE))
+        before.raw[48] = 0x01
+        after = before.copy()
+        after.raw[48] = 0x02
+        for offset in (164, 220, 284, 348, 464, 476, 480, 2912, 17528):
+            after.raw[offset] = 0x50
+        after.raw[916] = 0x81
+        after.raw[917] = 0x78
+        after.raw[919] = 0xC0
+        for offset in (1236, 1239):
+            after.raw[offset] = 0x80
+        self.assertEqual(after.inspect()["verified"], {
+            "tempo": {"offset": 16, "length": 2, "raw": 0, "bpm": 0.0},
+            "kit": {"offset": 18, "length": 1, "raw": 0, "index": -1, "panel": 0},
+            "scale": {"offset": 19, "length": 1, "raw": 0, "value": None},
+            "shuffle": {"offset": 32, "length": 1, "raw": 0, "value": -128},
+            "variation_selection": {"offset": 48, "raw": 0x02},
+            "A_BD_step04_velocity": {"offset": 164, "raw": 0x50},
+            "A_SD_step02_velocity": {"offset": 220, "raw": 0x50},
+            "A_LT_step02_velocity": {"offset": 284, "raw": 0x50},
+            "A_HC_step02_velocity": {"offset": 348, "raw": 0x50},
+            "A_CH_step15_velocity": {"offset": 464, "raw": 0x50},
+            "A_OH_step02_velocity": {"offset": 476, "raw": 0x50},
+            "A_OH_step03_velocity": {"offset": 480, "raw": 0x50},
+            "A_BD_motion_step00_tune": {"offset": 916, "raw": 0x81},
+            "A_BD_motion_step00_decay": {"offset": 917, "raw": 0x78},
+            "A_BD_motion_step00_mask": {"offset": 919, "raw": 0xC0},
+            "A_OH_motion_step00_tune": {"offset": 1236, "raw": 0x80},
+            "A_OH_motion_step00_mask": {"offset": 1239, "raw": 0x80},
+            "B_OH_step02_velocity": {"offset": 2912, "raw": 0x50},
+            "H_OH_step02_velocity": {"offset": 17528, "raw": 0x50},
+        })
+        rows = before.diff(after)
+        self.assertEqual(
+            [row["offset"] for row in rows],
+            [48, 164, 220, 284, 348, 464, 476, 480, 916, 917, 919, 1236, 1239, 2912, 17528],
+        )
+        for row in rows:
+            self.assertEqual(row["verified_field"], VERIFIED_RAW_OFFSETS[row["offset"]])
+            self.assertIsNone(row["candidate_field"])
+
+    def test_inspect_reports_verified_and_provisional_header_fields(self):
         report = Pattern.from_bytes(pattern_blob()).inspect()
-        self.assertEqual(report["verified"], {})
         header = report["candidates"]["header"]
         self.assertEqual(header["name"], {
             "status": "candidate", "offset": 0, "length": 16, "value": "PANEL CHECK",
         })
-        self.assertEqual(header["tempo"], {
-            "status": "candidate", "offset": 16, "length": 2, "raw": 1340, "bpm": 134.0,
+        self.assertNotIn("tempo", header)
+        self.assertEqual(report["verified"]["tempo"], {
+            "offset": 16, "length": 2, "raw": 1340, "bpm": 134.0,
         })
-        self.assertEqual(header["kit"], {
-            "status": "candidate", "offset": 18, "length": 1,
-            "raw": 2, "index": 1, "panel": 2,
+        self.assertEqual(report["verified"]["shuffle"], {
+            "offset": 32, "length": 1, "raw": 0x80, "value": 0,
         })
-        self.assertEqual(header["scale"], {
-            "status": "candidate", "offset": 19, "length": 1, "raw": 2, "value": "16",
+        self.assertEqual(report["verified"]["kit"], {
+            "offset": 18, "length": 1, "raw": 2, "index": 1, "panel": 2,
+        })
+        self.assertEqual(report["verified"]["scale"], {
+            "offset": 19, "length": 1, "raw": 2, "value": "16",
         })
         withheld = report["candidates"]["not_verified"]
-        self.assertEqual(withheld["shuffle"], "not verified")
         self.assertEqual(withheld["steps"], "not verified")
         self.assertEqual(withheld["variations"], "not verified")
         self.assertEqual(withheld["motion"], "not verified")
-        self.assertEqual(withheld["shuffle_candidate"]["offset"], 32)
-        self.assertEqual(withheld["shuffle_candidate"]["raw"], 0x80)
-        self.assertEqual(withheld["variation_mask_candidate"]["offset"], 48)
-        self.assertEqual(withheld["variation_mask_candidate"]["raw"], 0x01)
         geometry = withheld["step_geometry"]
         self.assertEqual(geometry["status"], "not verified")
         self.assertEqual(geometry["inherited_from"], "TR-8S")
@@ -120,24 +173,16 @@ class PatternInspectTests(unittest.TestCase):
         self.assertEqual(described["name"], "PANEL CHECK")
         self.assertTrue(described["variations_unmapped"])
         self.assertNotIn("variations", described)
-        with self.assertRaisesRegex(PatternError, "not verified"):
-            _ = pattern.shuffle
-        with self.assertRaisesRegex(PatternError, "not verified"):
+        with self.assertRaisesRegex(PatternError, "editing is disabled"):
             pattern.shuffle = 0
         with self.assertRaisesRegex(PatternError, "not verified"):
             pattern.get_steps("A", "BD")
 
-    def test_diff_labels_header_candidates_and_leaves_verified_empty(self):
+    def test_diff_labels_header_candidates(self):
         blob = pattern_blob()
         pattern = Pattern.from_bytes(blob)
         expected = {
             0: "name",
-            16: "tempo",
-            17: "tempo",
-            18: "kit",
-            19: "scale",
-            32: "shuffle",
-            48: "variation_mask",
         }
         for offset, label in expected.items():
             with self.subTest(offset=offset, field=label):
@@ -152,11 +197,6 @@ class PatternInspectTests(unittest.TestCase):
                     "verified_field": None,
                     "candidate_field": label,
                 }])
-                self.assertEqual(changed.inspect()["verified"], {})
-                self.assertEqual(
-                    changed.inspect()["candidates"]["not_verified"]["shuffle"],
-                    "not verified",
-                )
 
     def test_diff_groups_a_run_and_splits_on_a_different_label(self):
         blob = pattern_blob()
@@ -180,8 +220,8 @@ class PatternInspectTests(unittest.TestCase):
                 "after": [updated[16], updated[17]],
                 "before_hex": f"{blob[16]:02X} {blob[17]:02X}",
                 "after_hex": f"{updated[16]:02X} {updated[17]:02X}",
-                "verified_field": None,
-                "candidate_field": "tempo",
+                "verified_field": "tempo",
+                "candidate_field": None,
             },
             {
                 "offset": 18,
@@ -190,8 +230,8 @@ class PatternInspectTests(unittest.TestCase):
                 "after": [updated[18]],
                 "before_hex": f"{blob[18]:02X}",
                 "after_hex": f"{updated[18]:02X}",
-                "verified_field": None,
-                "candidate_field": "kit",
+                "verified_field": "kit",
+                "candidate_field": None,
             },
             {
                 "offset": 19,
@@ -200,8 +240,8 @@ class PatternInspectTests(unittest.TestCase):
                 "after": [updated[19]],
                 "before_hex": f"{blob[19]:02X}",
                 "after_hex": f"{updated[19]:02X}",
-                "verified_field": None,
-                "candidate_field": "scale",
+                "verified_field": "scale",
+                "candidate_field": None,
             },
             {
                 "offset": 20,
@@ -235,10 +275,10 @@ class PatternInspectTests(unittest.TestCase):
             at(0, compact_sixth): "A_RS_step00_velocity",
             at(1, 0, 3): "B_BD_step03_velocity",
             at(7, 10, 15, 3): "H_RC_step15_byte3",
-            at(0, MOTION_TUNE_LANE_BASE, 0, 0): "A_BD_motion_step00_tune",
-            at(0, MOTION_TUNE_LANE_BASE, 0, 1): "A_BD_motion_step00_decay",
+            at(0, MOTION_TUNE_LANE_BASE, 1, 0): "A_BD_motion_step01_tune",
+            at(0, MOTION_TUNE_LANE_BASE, 1, 1): "A_BD_motion_step01_decay",
             at(0, MOTION_TUNE_LANE_BASE, 0, 2): "A_BD_motion_step00_ctrl",
-            at(0, MOTION_TUNE_LANE_BASE, 0, 3): "A_BD_motion_step00_mask",
+            at(0, MOTION_TUNE_LANE_BASE, 1, 3): "A_BD_motion_step01_mask",
             at(0, MOTION_TUNE_LANE_BASE + oh, 1, 3): "A_OH_motion_step01_mask",
             at(8, 0): "block8_BD_step00_velocity",
             at(9, 1, 2, 2): "block9_SD_step02_byte2",
@@ -257,7 +297,6 @@ class PatternInspectTests(unittest.TestCase):
                 self.assertEqual(row["after"], [updated[offset]])
                 self.assertIsNone(row["verified_field"])
                 self.assertEqual(row["candidate_field"], label)
-                self.assertEqual(changed.inspect()["verified"], {})
 
     def test_four_step_bytes_stay_separate_labels(self):
         blob = pattern_blob()
@@ -322,7 +361,7 @@ class PatternInspectCliTests(unittest.TestCase):
 
     def test_diff_pattern_matches_library_diff(self):
         before_blob = pattern_blob()
-        after_pattern, _updated = flip(before_blob, 16, 17, at(0, 0), 21)
+        after_pattern, _updated = flip(before_blob, 16, 17, at(0, 0), 21, 32)
         after_blob = after_pattern.to_bytes()
         library = Pattern.from_bytes(before_blob).diff(after_pattern)
         with tempfile.TemporaryDirectory() as directory:
@@ -340,12 +379,14 @@ class PatternInspectCliTests(unittest.TestCase):
         })
         by_offset = {row["offset"]: row for row in report["ranges"]}
         self.assertEqual(by_offset[16]["length"], 2)
-        self.assertEqual(by_offset[16]["candidate_field"], "tempo")
-        self.assertIsNone(by_offset[16]["verified_field"])
+        self.assertEqual(by_offset[16]["verified_field"], "tempo")
+        self.assertIsNone(by_offset[16]["candidate_field"])
+        self.assertEqual(by_offset[32]["verified_field"], "shuffle")
+        self.assertIsNone(by_offset[32]["candidate_field"])
         self.assertEqual(by_offset[at(0, 0)]["candidate_field"], "A_BD_step00_velocity")
         self.assertIsNone(by_offset[21]["candidate_field"])
-        self.assertEqual(report["changed_bytes"], 4)
-        self.assertEqual(len(report["ranges"]), 3)
+        self.assertEqual(report["changed_bytes"], 5)
+        self.assertEqual(len(report["ranges"]), 4)
 
     def test_diff_pattern_identical_files_report_no_changes(self):
         blob = pattern_blob()
@@ -362,19 +403,17 @@ class PatternInspectCliTests(unittest.TestCase):
         code, out, err = run_cli(["inspect-pattern", "0", "--file", str(FIXTURE)])
         report = self.assert_success(code, out, err)
         header = report["candidates"]["header"]
-        self.assertEqual(report["verified"], {})
         self.assertEqual(header["name"]["value"], "Sakura")
         self.assertEqual(header["name"]["status"], "candidate")
-        self.assertEqual(header["tempo"]["bpm"], 190.0)
-        self.assertEqual(header["tempo"]["raw"], 1900)
-        self.assertEqual(header["kit"]["raw"], 90)
-        self.assertEqual(header["kit"]["index"], 89)
-        self.assertEqual(header["kit"]["panel"], 90)
-        self.assertEqual(header["scale"]["value"], "16")
+        self.assertEqual(report["verified"]["tempo"]["bpm"], 190.0)
+        self.assertEqual(report["verified"]["tempo"]["raw"], 1900)
+        self.assertEqual(report["verified"]["kit"]["raw"], 90)
+        self.assertEqual(report["verified"]["kit"]["index"], 89)
+        self.assertEqual(report["verified"]["kit"]["panel"], 90)
+        self.assertEqual(report["verified"]["scale"]["value"], "16")
         withheld = report["candidates"]["not_verified"]
-        self.assertEqual(withheld["shuffle"], "not verified")
         self.assertEqual(withheld["steps"], "not verified")
-        self.assertEqual(withheld["shuffle_candidate"]["raw"], 128)
+        self.assertEqual(report["verified"]["shuffle"]["value"], 0)
 
         code, out, err = run_cli(["inspect-pattern", "0", "--file", str(NOTES_FIXTURE)])
         notes = self.assert_success(code, out, err)

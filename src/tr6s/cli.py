@@ -41,7 +41,7 @@ def main(argv=None) -> int:
     diff.add_argument("after", type=Path)
 
     inspect_pattern = commands.add_parser(
-        "inspect-pattern", help="inspect candidate pattern fields")
+        "inspect-pattern", help="inspect verified and candidate pattern fields")
     inspect_pattern.add_argument("slot", type=int, help="zero-based pattern slot")
     inspect_pattern.add_argument("--file", type=Path,
                                  help="inspect a saved blob instead of reading MIDI")

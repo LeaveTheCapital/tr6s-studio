@@ -27,7 +27,23 @@ The device must be stopped for a bulk read. The CLI uses the TR-6S MIDI 1 ALSA s
 
 `diff-kit` reports changed offsets between two saved kit blobs and labels a field as `verified_field` or `candidate_field`. A candidate label is a pointer for the next panel check, not a confirmed TR-6S field.
 
-`inspect-pattern` reads a 24,504-byte pattern. `verified` is empty: no pattern field has a TR-6S differential capture yet. `candidates.header` shows name, tempo, kit, and scale from the TR-8S header offsets, each with `"status": "candidate"`. Shuffle, steps, variations, and motion stay `"not verified"`. The inherited step geometry is listed there only as a candidate, using TR-8S track order `BD SD LT MT HT RS HC CH OH CC RC`. Compact TR-6S order is not established in the pattern blob, so an OH label in a diff is the TR-8S OH position, not the sixth compact track.
+`inspect-pattern` reads a 24,504-byte pattern. Panel tests on pattern 1-01 found a step velocity byte for each of the six tracks in variation A. BD step 5 is at byte 164, SD step 3 at 220, LT step 3 at 284, HC step 3 at 348, CH step 16 at 464, and OH step 3 at 476. These offsets fit the compact track order `BD SD LT HC CH OH`, with 64 bytes per track and four bytes per step. OH step 4 in A is at byte 480. OH step 3 in B and H is at bytes 2912 and 17528, consistent with a 2,436-byte variation stride. The inspector reports the captured raw bytes under `verified`. The full step, variation, and motion layouts remain provisional. `candidates.header` shows the name at the inherited TR-8S offset. Step labels use zero-based indices.
+
+`verified.tempo` reports pattern tempo at bytes 16–17 as a little-endian integer in tenths of a BPM. A panel edit from 140.0 to 140.1 BPM changed `78 05` to `79 05`. Returning to 140.0 restored the entire blob.
+
+`verified.kit` reports the kit reference at byte 18. The raw byte matches the one-based panel number. Changing kit 001 to 002 changed `01` to `02`.
+
+`verified.shuffle` reports byte 32 and its decoded value, the raw byte minus `0x80`. A panel edit from 0 to +1 changed `80` to `81`. Returning to 0 restored the entire blob.
+
+`verified.scale` reports byte 19. The verified values are `02` for 16th and `03` for 32nd. Other codes are shown as raw bytes with `value` set to `null`.
+
+The inspector also reports the raw variation selection at byte 48. Isolated panel tests produced `01` for A only, `02` for B only, `03` for A and B together, and `80` for H only. The bits for C–G remain unverified.
+
+On A's BD step 1, byte 916 holds the Tune motion value (`80` at 0, `81` at +1). Byte 919 carries the Tune presence bit `0x80`. Clearing Tune on that step restored both bytes to zero and matched the baseline.
+
+On A's OH step 1, adding Tune at 0 set bytes 1236 and 1239 to `80`. These offsets fit the sixth motion lane, five 64-byte lanes after BD.
+
+On A's BD step 1, entering Decay at 120 set byte 917 to `78` and set the `0x40` presence bit in byte 919. Clearing Decay restored the full pattern.
 
 `diff-pattern` compares two saved pattern blobs and emits changed ranges in offset order. Consecutive bytes that share a label form one range. Each range looks like:
 
@@ -57,9 +73,9 @@ A same-day live SysEx session on kit slot 0 (no kit or pattern select; every pro
 
 ## Current limits
 
-TR-8S Studio's pattern and kit editors still use TR-8S offsets. Kit fields that have been checked on the TR-6S are the verified kit fields above. Pattern name, tempo, kit, scale, shuffle, steps, and motion have not been established through TR-6S differential captures; `inspect-pattern` and `diff-pattern` keep those labels as candidates. Bulk writes, commits, sample uploads, and tone deletion are disabled in the transport. The web interface and the remaining tool commands have not yet been adapted or validated for the TR-6S. Do not treat them as a working TR-6S editor.
+TR-8S Studio's pattern and kit editors still use TR-8S offsets. Bulk writes, commits, sample uploads, and tone deletion are disabled in the transport. The web interface and the remaining tool commands have yet to be adapted and validated for the TR-6S.
 
-The next hardware step is a pattern capture that can name the current pattern without selecting a slot, or a tone-select check. See `next-plan.md`. Kit tone selection is still a candidate. Native TR-6S CCs for tune/decay/level sent earlier to MIDI 1 did not change kit slot 1 because the device was on kit 0; they do edit the current kit on channel 10.
+The next motion parameter to check is CTRL. See [the pattern capture plan](next-plan.md#resume-at-the-tr-6s) for the baseline, diff, and restore checks. Kit tone selection remains a candidate. Native TR-6S CCs for tune, decay, and level edit the current kit on channel 10.
 
 Differential captures on kit slot 1 have confirmed raw Reverb Time at offset 69 (`08` to `09` for one increment) and raw Reverb Level at offset 70 (`00` to `01`). Each change affected exactly one byte, and the full blob matched its baseline after restoration. Both fields are exposed for reading; their display-value mappings remain to be verified.
 

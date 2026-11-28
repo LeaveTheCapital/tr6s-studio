@@ -1,5 +1,13 @@
 # TR-6S Studio handoff — 2026-11-16
 
+## Handoff — 2026-11-28
+
+Pattern inspection now reports the verified tempo, kit reference, shuffle, and two scale codes. The panel captures cover variation selection for A, B, A+B, and H, individual velocity bytes across all six tracks, and Tune and Decay motion at the captured positions. The [capture record](#pattern-panel-captures) has the individual offsets and restore results.
+
+The last hardware capture was stopped on **1-01 (`GCSES`), variation A only**. Clearing the BD step 1 Decay test restored all 24,504 bytes to the fresh Decay baseline. [Resume with CTRL motion](#resume-at-the-tr-6s) on that same step after taking a new baseline.
+
+The offline suite passed with 373 tests and 195 subtests passing and 169 tests skipped. The run excluded `tests/hardware`.
+
 ## Progress — 2026-11-18 (live SysEx kit fields)
 
 - A nohup session on kit slot 0 mapped documented live SysEx DT1 addresses `10 00 <page> <param>` onto the 1,312-byte kit blob. No `TEMP_CURRENT_KIT` or pattern select was sent. Each formal probe changed one stored byte by one step, restored it, and required a whole-blob match. Session captures are in gitignored `backups/tr6s-session-20261118b/`. Final kit 0 matched the session baseline SHA-256 `9e3c179e057b3013cf4d7e6df22ded65e52a4bdb88cfa4a9b1b83ea67c91552a`.
@@ -102,7 +110,7 @@ RQ1 of `01 00 00 01` (TEMP_CURRENT_PATTERN), `01 00 00 02` (TEMP_NEXT_PATTERN), 
 
 ## Progress — 2026-11-18
 
-- Read-only `inspect-pattern` and `diff-pattern` are in. They mirror kit inspection for a 24,504-byte blob, including `inspect-pattern --file`. No pattern field is verified: name, tempo, kit, and scale are TR-8S header candidates. Shuffle, steps, variations, and motion stay `not verified`, and their inherited offsets are candidate diff labels only. Promoting any of them still needs a differential panel capture.
+- Read-only `inspect-pattern` and `diff-pattern` are in. They mirror kit inspection for a 24,504-byte blob, including `inspect-pattern --file`. Panel captures verify the variation selection byte for A, B, and H and five individual step bytes. OH step 3 fits the 2,436-byte block stride in A, B, and H, and OH step 4 in A is four bytes after step 3. The remaining pattern header fields, shuffle, full step and variation layout, and motion remain provisional.
 - OH Pan (byte 654) and OH Delay Send (byte 656) are now verified kit fields, from E16 CC captures on kit slot 1 that each changed one byte and then restored the whole 1,312-byte blob.
 - A later 2026-11-18 session verified pan, reverb send, and delay send on every remaining track (SD, LT, HC, CH) plus OH Reverb Send. Fresh full dumps of system 0, kits 0-127, and patterns 0-127 are in `backups/tr6s-baseline-20261118/` (gitignored). Native TR-6S CCs for tune/decay/level did not move kit 1 on any MIDI channel — the device was on kit 0.
 - A follow-up 2026-11-18 session, with the TR-6S left on kit 0 and no `TEMP_CURRENT_KIT` or other kit/pattern select, verified native-CC tune, decay, and level on every track of **kit slot 0**. Layout matches `388 + 52*track` with tune at base+2, decay at base+3, and level at base+4. The documented receive channel is Pattern Ch 10; that channel moved kit 0 on the first probe (BD Tune).
@@ -238,13 +246,50 @@ SysEx probes that were undone also confirmed instrument-record addresses already
 
 A 2026-11-18 pre-select dump of kit 1 differed from the 16th only in those four level bytes (all 255). After the select, the final kit 1 blob matched the 16th baseline again. Kit 0 also changed at fader-related offsets when kit 1 was selected.
 
-## Next work: pattern read mapping
+## Pattern mapping history
 
-1. Read `docs/PROTOCOL.md` in this fork alongside the companion `docs/TR8S_STUDIO_PORT.md` and `tr6s-sysex-format.md`. The TR-8S pattern header and step layout are **candidates**. `src/tr6s/pattern.py` currently allows header reads but deliberately raises on shuffle and step offsets.
-2. Done, from saved blobs only. `Pattern.inspect()`, `Pattern.diff()`, `inspect-pattern` (including `--file`), and `diff-pattern` read a 24,504-byte pattern. `verified` is empty. Name (0..15), tempo (16..17, tenths of a BPM), kit (18, TR-8S 1-based decoding), and scale (19) are candidates. Shuffle (32), the variation mask (48), steps, variations, and motion stay `not verified`. Diff ranges carry `offset`, `length`, `before`/`after` bytes, hex, `verified_field`, and `candidate_field`. Step labels use inherited TR-8S order `BD SD LT MT HT RS HC CH OH CC RC`, so the TR-8S OH label is not the compact sixth track. Unmapped bytes have a null candidate label. Writers stay disabled.
-3. Hardware-blocked. When the user returns, agree on a safe pattern slot to edit. Save a fresh before-blob for **that slot**; do not assume the current selected pattern is slot 0 or that `pattern-000.bin` still reflects its state. Verify the sequencer is stopped.
-4. Hardware-blocked. Ask for one reversible panel change, such as toggling one known BD step in variation A. Capture after, run `diff-pattern`, then ask for the same step to be toggled back and confirm the entire blob matches baseline. A second track near the end (OH) can distinguish compact TR-6S step order from retained TR-8S positions: a compact OH hit will not carry the candidate label `A_OH_step00_velocity`. Keep changes one at a time and record the exact selected variation and step number.
-5. Hardware-blocked. Map header items (tempo, kit reference, scale, shuffle), variation blocks, steps, and motion only as evidence supports them. Promote a field from candidate to verified in code and docs after a clean differential capture. Leave writers blocked until a sufficiently complete map, backups, and an explicit safe write test plan exist. Upstream observed that even an uncommitted bulk send can alter a stored slot immediately.
+1. The initial read-only inspector and diff used the TR-8S pattern offsets from `docs/PROTOCOL.md` and the companion port notes as candidates. Diff ranges include the offset, byte count, raw and hex values, and the field label. Candidate steps use the inherited TR-8S track order `BD SD LT MT HT RS HC CH OH CC RC`.
+2. Panel captures below verify tempo, kit reference, scale codes `02` and `03`, shuffle, and selected step and motion bytes. The pattern name, triplet scale codes, and full step and motion layouts still need verification.
+3. Done on 2026-11-25. The panel showed pattern 1-01 (slot 0), and MIDI status confirmed that the sequencer was stopped. A fresh 24,504-byte bulk read served as the baseline.
+4. Done on 2026-11-25. Turning on BD step 5 in variation A changed byte 164 from `00` to `50`. Turning on OH step 3 in variation A changed byte 476 from `00` to `50`. Each test changed one byte, and each undo restored all 24,504 bytes. Byte 476 fits OH in the sixth lane, where the inherited TR-8S candidate was `A_RS_step02_velocity`. The inspector and diff now verify the two observed offsets. Additional captures across tracks, steps, and variations are needed to establish the full step layout.
+   - Follow-up on the same pattern. Turning on OH step 3 in variation B changed byte 2912 from `00` to `50`, exactly 2,436 bytes after the A offset. Turning the step off and reselecting A restored all 24,504 bytes.
+   - Isolated variation selection tests changed only byte 48. A only read `01`, B only read `02`, A and B together read `03`, and H only read `80`. The inspector exposes the raw byte as `variation_selection`. The bits for C–G remain unverified.
+   - With H selected, turning on OH step 3 changed only byte 17528 from `00` to `50`. That is seven strides of 2,436 bytes after A's OH step 3. Turning the step off and reselecting A restored all 24,504 bytes.
+   - Turning on OH step 4 in variation A changed only byte 480 from `00` to `50`, four bytes after step 3. Turning it off restored all 24,504 bytes.
+
+### Pattern panel captures
+
+The 2026-11-25 session ended with 1-01 on A only, all 24,504 bytes matching the original baseline. The baseline, changed captures, and seven matching restore reads are archived locally in [backups/tr6s-pattern-tests-20261125/](backups/tr6s-pattern-tests-20261125/). That directory is gitignored.
+
+On 2026-11-28, the fresh read of 1-01 matched the November 25 baseline. With A only selected and playback stopped, four separate panel tests each changed one byte from `00` to `50`. In capture order, HC step 3 changed byte **348**, SD step 3 changed **220**, LT step 3 changed **284**, and CH step 16 changed **464**. CH step 3 was already lit, so the last test used step 16. Each undo restored all 24,504 bytes. Together with the BD and OH captures, the offsets fit the compact six-track order and the four-byte step stride. The baseline and individual captures are in [backups/tr6s-pattern-tests-20261128-N1qu3K/](backups/tr6s-pattern-tests-20261128-N1qu3K/).
+
+The follow-up tempo capture used the same pattern with playback stopped. In `PTN SETTING`, changing Tempo from **140.0 to 140.1 BPM** changed bytes 16–17 from `78 05` to `79 05`, matching little-endian tenths of a BPM. Only byte 16 changed. The `TempoSrc` setting was not recorded. Returning the panel to 140.0 BPM restored all 24,504 bytes. See [the tempo captures](backups/tr6s-tempo-tests-20261128-ENIq0v/).
+
+The shuffle test used the verified 140.0 BPM restore dump as its baseline. Changing `PTN SETTING` Shuffle from **0 to +1** changed only byte **32** from `80` to `81`, matching offset binary with `0x80` as zero. Returning Shuffle to 0 restored all 24,504 bytes. See [the shuffle captures](backups/tr6s-shuffle-tests-20261128-3UdJmb/).
+
+The scale test used the verified shuffle restore dump as its baseline. Changing `PTN SETTING` Scale from **16th to 32nd** changed only byte **19** from `02` to `03`. Returning Scale to 16th restored all 24,504 bytes. Triplet values still need panel captures. See [the scale captures](backups/tr6s-scale-tests-20261128-TYMXLj/).
+
+The kit reference test used the verified scale restore dump as its baseline. Changing kit **001 to 002** changed only byte **18** from `01` to `02`, matching the one-based panel kit number. Returning to kit 001 restored all 24,504 bytes. See [the kit reference captures](backups/tr6s-pattern-kit-tests-20261128-TVTcst/).
+
+The first motion test took a fresh stopped baseline on 1-01 after Motion was enabled. In TR-REC on variation A, adding Tune at **0** to **BD step 1** set bytes **916** and **919** from `00` to `80`. Changing the same Tune value to **+1** changed only byte 916 to `81`. Clearing Tune on that step returned both bytes to `00` and restored all 24,504 bytes. The observations identify the Tune value and its `0x80` presence bit for this step. See [the motion captures](backups/tr6s-motion-tests-20261128-8KVGop/).
+
+Adding Tune at **0** to **OH step 1** in A set only bytes **1236** and **1239** from `00` to `80`. That places OH five 64-byte lanes after BD, consistent with the compact TR-6S track order. Clearing Tune restored all 24,504 bytes to the original motion baseline. See [the cleared capture](backups/tr6s-motion-tests-20261128-8KVGop/1-01-A-OH-01-tune-cleared.bin).
+
+The Decay test used a fresh stopped baseline on 1-01, with A only selected and BD step 1 already lit. This baseline differed from the earlier Tune baseline by 12 bytes, so the restore was checked against the fresh dump. Two reads after the DECAY knob attempt matched the baseline and the step's DECAY page showed `---`. In TR-REC, holding BD step 1 and entering **120** on the DECAY page with the VALUE knob changed only byte **917** from `00` to `78` and byte **919** from `00` to `40`. Clearing Decay on that step restored all 24,504 bytes. The inspector and diff label byte 917 as `A_BD_motion_step00_decay`. [Baseline](backups/tr6s-decay-motion-tests-20261128-updKEh/1-01-baseline.bin) · [Decay 120](backups/tr6s-decay-motion-tests-20261128-updKEh/1-01-A-BD-01-decay-120-value-knob.bin) · [Cleared](backups/tr6s-decay-motion-tests-20261128-updKEh/1-01-A-BD-01-decay-cleared.bin)
+
+The capture files are local and gitignored. To replay the Decay check from the repo root, compare the baseline with the edited blob using `diff-pattern`, then confirm that the cleared blob matches with `cmp`.
+
+```sh
+capture=backups/tr6s-decay-motion-tests-20261128-updKEh
+PYTHONPATH=src python3 -m tr6s.cli diff-pattern "$capture/1-01-baseline.bin" "$capture/1-01-A-BD-01-decay-120-value-knob.bin"
+cmp "$capture/1-01-baseline.bin" "$capture/1-01-A-BD-01-decay-cleared.bin"
+```
+
+### Resume at the TR-6S
+
+1. Confirm the display slot after power-up, stop playback, and select A only. Confirm Motion is enabled and take a fresh baseline before editing. Pattern 1-01 is CLI slot 0. Use a new output filename for each `read-blob pattern` capture.
+2. In TR-REC, select BD and hold step 1. Use COPY or UTILITY to reach the CTRL page. If it shows `---`, enter one value with VALUE, release the pad, and capture the pattern. Record the displayed value and the CTRL assignment if shown. The expected value byte is 918 and the presence bits are expected in byte 919. After the capture, clear the CTRL entry on that step and compare the entire pattern with the fresh baseline.
+3. Promote only fields supported by the captures. Keep pattern bulk writes blocked pending broader layout coverage, backups, and a dedicated write test on a disposable slot. Upstream observed that even an uncommitted bulk send can alter a stored slot immediately.
 
 Kit work from the 2026-11-18 SysEx session (gain, LFO dest/depth, the mapped instrument/Inst FX parameter bytes, and kit-common header fields) is now in `kit.py`. Remaining high-value kit candidates are tone selection, Inst FX on/off (unsafe to poke without a restore plan), and any still-unmapped header or record gaps. CTRL remains assignment-dependent. Individual parameter RQ1 probes gave no reply; use bulk differential reads as the established method. Pattern header mapping still needs a way to identify the current slot without sending a select.
 

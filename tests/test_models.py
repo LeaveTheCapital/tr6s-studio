@@ -87,15 +87,12 @@ def test_pattern_header_roundtrip():
     assert p.tempo == 126.0
     assert p.kit == 0
     assert p.scale == "16"
-    with pytest.raises(PatternError, match="not verified"):
-        _ = p.shuffle
+    assert p.shuffle == 0
     p.name = "MELODIC"
     p.tempo = 174.0
     p.kit = 61
     p.scale = "32"
     assert (p.name, p.tempo, p.kit, p.scale) == ("MELODIC", 174.0, 61, "32")
-    with pytest.raises(PatternError, match="not verified"):
-        p.shuffle = -40
 
 
 def test_tempo_is_tenths_of_a_bpm():
@@ -110,13 +107,12 @@ def test_kit_reference_is_one_based_on_the_wire():
     assert p.raw[18] == 123
 
 
-@pytest.mark.skip(reason="not verified on TR-6S")
 def test_shuffle_is_offset_binary():
     p = blank_pattern()
-    p.shuffle = 100
-    assert p.raw[32] == 228   # 0x80 + 100, as the panel diff showed
-    p.shuffle = -128
-    assert p.raw[32] == 0
+    p.raw[32] = 0x81
+    assert p.shuffle == 1
+    p.raw[32] = 0
+    assert p.shuffle == -128
 
 
 def test_header_validation():
@@ -128,8 +124,6 @@ def test_header_validation():
         p.kit = 128
     with pytest.raises(PatternError):
         p.scale = "7"
-    with pytest.raises(PatternError, match="not verified"):
-        p.shuffle = 200
 
 
 @pytest.mark.skip(reason="not verified on TR-6S")
