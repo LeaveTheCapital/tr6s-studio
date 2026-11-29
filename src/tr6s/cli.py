@@ -1,4 +1,4 @@
-"""Read-only TR-6S inspection commands."""
+"""Inspect the TR-6S and edit verified kit parameters."""
 
 from __future__ import annotations
 
@@ -8,9 +8,9 @@ import subprocess
 import sys
 from pathlib import Path
 
-from .kit import Kit
+from .kit import TRACKS, Kit
 from .pattern import Pattern
-from .sequencer import SequencerTransport
+from .sequencer import KIT_EDIT_PARAMETERS, SequencerTransport
 from .transport import BLOB_SIZES, TransportError
 
 
@@ -19,6 +19,13 @@ def _slot(value: int, kind: str) -> int:
     if not 0 <= value <= top:
         raise ValueError(f"{kind} slot must be 0..{top}")
     return value
+
+
+def _raw_byte(value: str) -> int:
+    raw = int(value)
+    if not 0 <= raw <= 255:
+        raise argparse.ArgumentTypeError("enter a raw value from 0 to 255")
+    return raw
 
 
 def main(argv=None) -> int:
@@ -39,6 +46,13 @@ def main(argv=None) -> int:
     diff = commands.add_parser("diff-kit", help="compare two saved kit blobs")
     diff.add_argument("before", type=Path)
     diff.add_argument("after", type=Path)
+
+    edit = commands.add_parser("edit-kit", help="set one kit Tune or Decay value and verify it")
+    edit.add_argument("slot", type=int, help="zero-based kit slot")
+    edit.add_argument("track", type=str.upper, choices=TRACKS)
+    edit.add_argument("parameter", choices=KIT_EDIT_PARAMETERS)
+    edit.add_argument("value", type=_raw_byte, help="raw stored value from 0 to 255")
+    edit.add_argument("--expect", type=_raw_byte, help="require this raw value before editing")
 
     inspect_pattern = commands.add_parser(
         "inspect-pattern", help="inspect verified and candidate pattern fields")
@@ -82,6 +96,11 @@ def main(argv=None) -> int:
             changes = before.diff(after)
             result = {"before": str(args.before), "after": str(args.after),
                       "changed_bytes": len(changes), "changes": changes}
+        elif args.command == "edit-kit":
+            _slot(args.slot, "kit")
+            with SequencerTransport() as transport:
+                result = transport.edit_kit(args.slot, args.track, args.parameter,
+                                            args.value, expect=args.expect)
         elif args.command == "inspect-pattern":
             _slot(args.slot, "pattern")
             if args.file:

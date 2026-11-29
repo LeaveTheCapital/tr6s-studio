@@ -2,6 +2,8 @@
 
 This is a work-in-progress adaptation of [ideaCompany/tr8s-studio](https://github.com/ideaCompany/tr8s-studio) for the Roland TR-6S. The code snapshot comes from upstream commit `a62ae22c5f7816a75db61722fc006c536d4f096b` and retains its MIT license.
 
+The goal is a full TR-6S Studio with kit and pattern editing and Codex as the Studio assistant in place of upstream's Claude integration. See [the roadmap](next-plan.md#project-goal) for the current milestone.
+
 The first verified layer is read-only SysEx transport. The model ID is `00 00 00 6D`, and bulk reads return system 752 bytes, pattern 24,504 bytes, and kit 1,312 bytes on firmware 1.51 / revision 0BDE. The earlier larger sizes in the companion [TR-6S port notes](../oxi-e16-lua-scripts/docs/TR8S_STUDIO_PORT.md) came from an ALSA sequencer text-parser error; that parser has been corrected.
 
 ## Read a raw blob
@@ -35,7 +37,7 @@ The device must be stopped for a bulk read. The CLI uses the TR-6S MIDI 1 ALSA s
 
 `verified.shuffle` reports byte 32 and its decoded value, the raw byte minus `0x80`. A panel edit from 0 to +1 changed `80` to `81`. Returning to 0 restored the entire blob.
 
-`verified.scale` reports byte 19. The verified values are `02` for 16th and `03` for 32nd. Other codes are shown as raw bytes with `value` set to `null`.
+`verified.scale` reports byte 19. The verified values are `00` for 8th (T), `01` for 16th (T), `02` for 16th, and `03` for 32nd.
 
 The inspector also reports the raw variation selection at byte 48. Isolated panel tests produced `01` for A only, `02` for B only, `03` for A and B together, and `80` for H only. The bits for C–G remain unverified.
 
@@ -71,11 +73,23 @@ A later 2026-11-18 session, with the TR-6S already on kit 0 and no kit/pattern s
 
 A same-day live SysEx session on kit slot 0 (no kit or pattern select; every probe restored; final kit 0 matched the session baseline) paired documented DT1 addresses `10 00 <page> <param>` with blob offsets. Instrument gain is record +5 (SysEx `1@ 0A`), not +37; +37 is FM note (`1@ 47`). LFO dest/depth are +10/+11. Inst FX records start at byte 960 with a 32-byte stride (not 1024); parameter 1 is at record+5 (`2@ 09`). Kit-common reverb, delay, MFX, sidechain, kit LFO, kit level, and BD..OH colours landed in the header. Encodings, the address map, and the two unverified probes are in `next-plan.md`. Current pattern could not be read without a select, so pattern header writes were skipped.
 
+## Edit kit Tune and Decay
+
+Stop playback, then use `edit-kit` with a zero-based kit slot, a track, and an exact raw byte from 0 to 255. Slot 0 is kit 001 on the panel. Use `inspect-kit` to see the raw values before choosing an edit.
+
+```sh
+tr6s inspect-kit 0
+tr6s edit-kit 0 BD tune 125 --expect 124
+tr6s edit-kit 0 BD tune 124 --expect 125
+```
+
+Each edit sends a single parameter message and checks the entire kit on readback. The result includes the original raw value so you can undo the edit exactly. `--expect` checks the current value before sending the edit. Run one Studio MIDI operation at a time. The command does not send the hardware WRITE command.
+
 ## Current limits
 
 TR-8S Studio's pattern and kit editors still use TR-8S offsets. Bulk writes, commits, sample uploads, and tone deletion are disabled in the transport. The web interface and the remaining tool commands have yet to be adapted and validated for the TR-6S.
 
-The next motion parameter to check is CTRL. See [the pattern capture plan](next-plan.md#resume-at-the-tr-6s) for the baseline, diff, and restore checks. Kit tone selection remains a candidate. Native TR-6S CCs for tune, decay, and level edit the current kit on channel 10.
+See [the pattern capture plan](next-plan.md#resume-at-the-tr-6s) for the remaining mapping work. Kit tone selection remains a candidate. Native TR-6S CCs for tune, decay, and level edit the current kit on channel 10.
 
 Differential captures on kit slot 1 have confirmed raw Reverb Time at offset 69 (`08` to `09` for one increment) and raw Reverb Level at offset 70 (`00` to `01`). Each change affected exactly one byte, and the full blob matched its baseline after restoration. Both fields are exposed for reading; their display-value mappings remain to be verified.
 

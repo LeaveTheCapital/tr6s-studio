@@ -1,4 +1,4 @@
-"""Read-only TR-6S SysEx over ALSA sequencer, alongside existing MIDI routes."""
+"""TR-6S SysEx over the ALSA sequencer, alongside existing MIDI routes."""
 
 from __future__ import annotations
 
@@ -8,8 +8,26 @@ import subprocess
 import tempfile
 import time
 from pathlib import Path
+from typing import TypedDict
 
-from .transport import BLOB_SIZES, DT1, GET_OFFSETS, TransportError, checksum, encode7, make_sysex, unpack7
+from .kit import DECAY_RAW_OFFSETS, TRACKS, TUNE_RAW_OFFSETS
+from .transport import BLOB_SIZES, DT1, GET_OFFSETS, MAX_SLOT, TransportError, checksum, encode7, make_sysex, unpack7
+
+
+_KIT_EDIT_FIELDS = {
+    "tune": (0x04, TUNE_RAW_OFFSETS),
+    "decay": (0x06, DECAY_RAW_OFFSETS),
+}
+KIT_EDIT_PARAMETERS = tuple(_KIT_EDIT_FIELDS)
+
+
+class KitEditResult(TypedDict):
+    slot: int
+    track: str
+    parameter: str
+    before: int
+    after: int
+    changed: bool
 
 
 def find_port() -> str:
@@ -156,3 +174,48 @@ class SequencerTransport:
         return self._exchange((0x50, 0, 0, GET_OFFSETS[kind]),
                               bytes(encode7(slot, 4) + encode7(1, 4)),
                               BLOB_SIZES[kind])
+
+    def edit_kit(self, slot: int, track: str, parameter: str, value: int, *,
+                 expect: int | None = None) -> KitEditResult:
+        """Set one raw kit parameter and verify the edit by reading its slot."""
+        if not 0 <= slot <= MAX_SLOT:
+            raise ValueError(f"kit slot must be 0..{MAX_SLOT}")
+        if track not in TRACKS:
+            raise ValueError(f"unknown TR-6S track {track!r}")
+        if parameter not in _KIT_EDIT_FIELDS:
+            raise ValueError(f"editable kit parameters: {', '.join(KIT_EDIT_PARAMETERS)}")
+        if not 0 <= value <= 255 or (expect is not None and not 0 <= expect <= 255):
+            raise ValueError("kit parameter values must be raw bytes in 0..255")
+
+        address, offsets = _KIT_EDIT_FIELDS[parameter]
+        offset = offsets[track]
+        baseline = self.read_blob("kit", slot)
+        original = baseline[offset]
+        target = f"kit slot {slot} {track} {parameter}"
+        if expect is not None and original != expect:
+            raise TransportError(f"{target} is {original}, expected {expect}. No edit was sent")
+        result: KitEditResult = {"slot": slot, "track": track, "parameter": parameter,
+                                 "before": original, "after": value, "changed": original != value}
+        if original == value:
+            return result
+
+        message = make_sysex(DT1, (0x10, slot, 0x10 + TRACKS.index(track), address),
+                             divmod(value, 16))
+        try:
+            self._send(message)
+            observed = self.read_blob("kit", slot)
+        except (OSError, subprocess.SubprocessError, TransportError) as error:
+            raise TransportError(
+                f"could not confirm {target} after attempting {original} → {value}. "
+                f"Inspect the kit to see its current value. {error}"
+            ) from error
+
+        other_changes = [i for i, (old, new) in enumerate(zip(baseline, observed))
+                         if i != offset and old != new]
+        if observed[offset] != value or other_changes:
+            extra = f" Other changed byte offsets: {other_changes}." if other_changes else ""
+            raise TransportError(
+                f"could not verify {target}. Before: {original}, requested: {value}, "
+                f"observed: {observed[offset]}.{extra}"
+            )
+        return result

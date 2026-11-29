@@ -1,10 +1,74 @@
 # TR-6S Studio handoff — 2026-11-16
 
+## Project goal
+
+Build a full TR-6S Studio by porting [`ideaCompany/tr8s-studio`](https://github.com/ideaCompany/tr8s-studio) from upstream commit `a62ae22`. Bring the kit and pattern editors, Studio interface, and assistant workflows to the TR-6S. Use the owner's Codex as the Studio assistant, taking over the role served upstream by Claude Code and the Anthropic API fallback. The target workflow is to ask Codex about the connected device in natural language, apply a supported edit through Studio tools, and see the verified result in Studio.
+
+Start with Studio edits for Tune and Decay on a named kit slot and track. Verify the edit by reading the kit back. Use the same verified operation for the Studio interface and the Codex tool integration as those are brought online. Add other kit and pattern features as their workflows need them. Bulk uploads and hardware commits require their own verification.
+
+Panel mapping is parked. The user restored Scale to 16th. The pattern name test remains available when the editor needs it.
+
+## First Studio editing milestone
+
+`tr6s edit-kit SLOT TRACK PARAMETER VALUE` edits raw Tune or Decay on an explicit slot through the ALSA sequencer. It sends a slot-addressed DT1 and verifies the full kit on readback. The JSON result includes the prior raw byte for an exact undo. `--expect` checks that the value still matches before sending. Run one Studio MIDI operation at a time because bulk replies do not identify the requested slot.
+
+On 2026-11-29, the CLI verified kit 001 BD Tune **124 → 125 → 124** and Decay **0 → 1 → 0**. The full 1,312-byte kit matched the original after both restores. No kit selection or hardware WRITE was sent. The offline suite passed with 376 tests and 195 subtests, with 169 tests skipped. [Local hardware captures](backups/tr6s-studio-kit-edit-w6p2tl/)
+
+Next, connect the verified kit edit operation to the Studio interface and expose it to Codex through the Studio tool layer. Validate the same inspect, edit, and undo sequence through those entry points.
+
+## Handoff — 2026-11-29
+
+CTRL motion is verified on BD step 1 in variation A of 1-01 (`GCSES`). The panel changed from CTRL to Attack when the value was entered. Attack **128** changed only value byte **918** (`00` → `80`) and mask byte **919** (`00` → `06`). Clearing the entry restored all 24,504 bytes to the fresh baseline. The fresh baseline differed from the November 28 Decay restore by 12 bytes. The inspector and diff now label byte 918 as `A_BD_motion_step00_ctrl`. The meaning of `06` across other CTRL assignments still needs a capture. [Baseline](backups/tr6s-ctrl-motion-tests-20261129-MVc2QU/1-01-baseline.bin) · [Attack 128](backups/tr6s-ctrl-motion-tests-20261129-MVc2QU/1-01-A-BD-01-ctrl-attack-128.bin) · [Cleared](backups/tr6s-ctrl-motion-tests-20261129-MVc2QU/1-01-A-BD-01-ctrl-cleared.bin)
+
+On the same pattern and variation, SD step 5 showed **ReverbSend 128**. Only value byte **998** (`00` → `80`) and mask byte **999** (`00` → `02`) changed. Both captures stored the same value and produced different masks. Track, step, and assignment all differed, so the comparison leaves the source of the mask difference open. The inspector and diff now label both SD bytes. The user confirmed the panel clear, so the batch baseline can be reused. [Baseline](backups/tr6s-ctrl-comparison-auTR9B/1-01-baseline.bin) · [ReverbSend 128](backups/tr6s-ctrl-comparison-auTR9B/1-01-A-SD-05-ctrl-reverb-send-128.bin)
+
+Changing SD's kit CTRL assignment to **DelaySend** left the cleared pattern byte-for-byte identical to the batch baseline. Entering **DelaySend 128** at the same SD step 5 stored `80` at byte **998** and `03` at byte **999**. The two edited captures differ only at byte 999 (`02` for ReverbSend, `03` for DelaySend), confirming that the mask byte encodes the CTRL assignment for these two parameters. [DelaySend baseline](backups/tr6s-ctrl-comparison-auTR9B/1-01-A-SD-05-delay-send-baseline.bin) · [DelaySend 128](backups/tr6s-ctrl-comparison-auTR9B/1-01-A-SD-05-ctrl-delay-send-128.bin)
+
+The user confirmed that SD step 5 motion was cleared and SD's kit CTRL assignment was restored to ReverbSend. The batch baseline is available for the next panel edit.
+
+With SD assigned to ReverbSend again, adding **Tune 0** alongside **ReverbSend 128** on SD step 5 changed only byte **996** (`00` → `80`) and mask byte **999** (`02` → `82`) compared with ReverbSend alone. Byte **998** stayed at `80`. This confirms that the Tune bit `80` can coexist with the ReverbSend assignment code `02`. The user confirmed both entries were cleared on the panel. [Combined capture](backups/tr6s-ctrl-comparison-auTR9B/1-01-A-SD-05-tune-0-reverb-send-128.bin)
+
+Adding **Decay 120** to **Tune 0** and **ReverbSend 128** on SD step 5 changed only byte **997** (`00` → `78`) and mask byte **999** (`82` → `C2`). All three values coexist. The Decay bit `40`, Tune bit `80`, and ReverbSend code `02` are present together in the mask. After all three entries were cleared on the panel and B only was selected, the fresh read differed from the original A baseline only at variation selection byte **48** (`01` → `02`). [Three-control capture](backups/tr6s-ctrl-comparison-auTR9B/1-01-A-SD-05-tune-0-decay-120-reverb-send-128.bin) · [B baseline](backups/tr6s-ctrl-comparison-auTR9B/1-01-B-baseline.bin)
+
+In B, turning on SD step 5 and entering **Tune 0** changed only velocity byte **2664** (`00` → `50`), Tune byte **3432** (`00` → `80`), and mask byte **3435** (`00` → `80`). The Tune and mask bytes are exactly **2,436 bytes** after the matching A bytes at 996 and 999. [B Tune capture](backups/tr6s-ctrl-comparison-auTR9B/1-01-B-SD-05-tune-0.bin)
+
+On returning to A, changing SD step 5 **PROB** from `----` to **50%** moved byte **230** from `00` to `05`. The B step velocity had returned to `00`, while the Tune value and mask still held `80`. After a second panel clear in B, the **60%** capture in A differed from the original baseline only at byte **230**, now `04`. The inspector and diff label this verified probability byte. The two values fit descending codes in 10-point steps. Endpoints still need a capture. [50% capture](backups/tr6s-ctrl-comparison-auTR9B/1-01-A-SD-05-prob-50.bin) · [60% capture](backups/tr6s-ctrl-comparison-auTR9B/1-01-A-SD-05-prob-60.bin)
+
+The highest and lowest selectable **PROB** values were **90%** and **0%**. Each changed only byte **230**, to `01` and `0A` respectively. The four confirmed numeric values fit `(100 - percent) / 10`, with `00` observed for `----`. The remaining numeric codes are inferred. [90% capture](backups/tr6s-ctrl-comparison-auTR9B/1-01-A-SD-05-prob-90.bin) · [0% capture](backups/tr6s-ctrl-comparison-auTR9B/1-01-A-SD-05-prob-0.bin)
+
+After clearing PROB and setting **SUB PROB 50%** on the same step, byte **230** changed from `00` to `50` and byte **229** changed from `00` to `02`. The `50` fits the same probability code in the high nibble. The purpose of the adjacent byte change is still open. The inspector labels the shared probability byte. [SUB PROB 50% capture](backups/tr6s-ctrl-comparison-auTR9B/1-01-A-SD-05-sub-prob-50.bin)
+
+With **SUB PROB 50%** still set, adding **PROB 60%** changed only byte **230** from `50` to `54`, confirming that both codes coexist in that byte. Byte **229** stayed at `02`. Clear both probability settings and check whether byte 229 returns to its baseline along with byte 230. [Combined probability capture](backups/tr6s-ctrl-comparison-auTR9B/1-01-A-SD-05-prob-60-sub-prob-50.bin)
+
+Clearing both probability settings returned byte **230** to `00`. Byte **229** remained at `02` and was the only difference from the original baseline. Check SD step 5 in SUB mode for a subdivision and remove it if present. [Probability-clear capture](backups/tr6s-ctrl-comparison-auTR9B/1-01-A-SD-05-probabilities-cleared.bin)
+
+Turning off and re-adding SD step 5 returned the whole pattern to the original baseline. The pad changed from orange/yellow to normal red, and entering SUB mode showed `SUB STEP: 1/2`. An explicit 1/2 subdivision on this cleared step is the next capture to identify byte 229. [Restored pattern](backups/tr6s-ctrl-comparison-auTR9B/1-01-A-SD-05-readded.bin)
+
+In SUB mode with 1/2 selected, the first press of the red SD step 5 turned it off and the second created a yellow step. The read differed from the restored pattern only at **229** (`00` → `02`). This verifies the sub-step byte and confirms that setting SUB PROB on the original straight step added a 1/2 subdivision. [1/2 capture](backups/tr6s-ctrl-comparison-auTR9B/1-01-A-SD-05-sub-step-half.bin)
+
+Re-entering SD step 5 with **1/3** selected changed only byte **229** from `02` to `03`, confirming a second subdivision code. [1/3 capture](backups/tr6s-ctrl-comparison-auTR9B/1-01-A-SD-05-sub-step-third.bin)
+
+Re-entering SD step 5 with **1/4** selected changed only byte **229** from `03` to `04`. [1/4 capture](backups/tr6s-ctrl-comparison-auTR9B/1-01-A-SD-05-sub-step-quarter.bin)
+
+Re-entering SD step 5 with **FLAM** selected changed only byte **229** from `04` to `01`. The observed codes for this step are plain `00`, Flam `01`, 1/2 `02`, 1/3 `03`, and 1/4 `04`. [FLAM capture](backups/tr6s-ctrl-comparison-auTR9B/1-01-A-SD-05-sub-step-flam.bin)
+
+After restoring SD step 5 to a plain step, changing **PTN SETTING Flam Spacing** from **1 to 2** changed only header byte **72** (`01` → `02`) against the original batch baseline. The step is back at baseline. The inspector and diff now report raw Flam Spacing. [Flam Spacing capture](backups/tr6s-ctrl-comparison-auTR9B/1-01-flam-spacing-2.bin)
+
+After restoring Flam Spacing to 1, setting **PTN SETTING MstrProb** from **0% to +1%** changed only header byte **115** (`65` → `66`). The inspector and diff report the raw byte. The observed values fit a bias of 101, with negative values still unverified. [MstrProb capture](backups/tr6s-ctrl-comparison-auTR9B/1-01-master-prob-1.bin)
+
+After restoring MstrProb to 0%, setting **PTN SETTING ScatterType** from **1 to 2** changed only header byte **73** (`00` → `01`). The inspector and diff report the raw byte. [ScatterType capture](backups/tr6s-ctrl-comparison-auTR9B/1-01-scatter-type-2.bin)
+
+After restoring ScatterType to 1, setting **PTN SETTING ScatterDepth** from **1 to 2** changed only header byte **74** (`00` → `01`). The inspector and diff report the raw byte. [ScatterDepth capture](backups/tr6s-ctrl-comparison-auTR9B/1-01-scatter-depth-2.bin)
+
+After restoring ScatterDepth to 1, changing **PTN SETTING Scale** from **16th** to **16th (T)** changed only byte **19** (`02` → `01`). The inspector reports `16T` for this code. [16th triplet capture](backups/tr6s-ctrl-comparison-auTR9B/1-01-scale-16th-triplet.bin)
+
+Changing Scale to **8th (T)** changed only byte **19** against the original baseline (`02` → `00`). All four scale codes are now verified: `00` = 8th (T), `01` = 16th (T), `02` = 16th, `03` = 32nd. [8th triplet capture](backups/tr6s-ctrl-comparison-auTR9B/1-01-scale-8th-triplet.bin)
+
 ## Handoff — 2026-11-28
 
 Pattern inspection now reports the verified tempo, kit reference, shuffle, and two scale codes. The panel captures cover variation selection for A, B, A+B, and H, individual velocity bytes across all six tracks, and Tune and Decay motion at the captured positions. The [capture record](#pattern-panel-captures) has the individual offsets and restore results.
 
-The last hardware capture was stopped on **1-01 (`GCSES`), variation A only**. Clearing the BD step 1 Decay test restored all 24,504 bytes to the fresh Decay baseline. [Resume with CTRL motion](#resume-at-the-tr-6s) on that same step after taking a new baseline.
+The hardware capture ended stopped on **1-01 (`GCSES`), variation A only**. Clearing the BD step 1 Decay test restored all 24,504 bytes to the fresh Decay baseline.
 
 The offline suite passed with 373 tests and 195 subtests passing and 169 tests skipped. The run excluded `tests/hardware`.
 
@@ -127,13 +191,13 @@ RQ1 of `01 00 00 01` (TEMP_CURRENT_PATTERN), `01 00 00 02` (TEMP_NEXT_PATTERN), 
 
 - GitHub fork: `LeaveTheCapital/tr6s-studio`, based on `ideaCompany/tr8s-studio` commit `a62ae22`. `origin` points to the fork; `upstream` points to the TR-8S project. Current fork head before this handoff: `e7f486b`.
 - Companion protocol research: `../oxi-e16-lua-scripts/docs/TR8S_STUDIO_PORT.md` and `../oxi-e16-lua-scripts/tr6s-sysex-format.md`. Current companion head before this handoff: `3d7b559`.
-- This is a **read-only port**, not a working editor. The CLI supports `info`, `read-blob`, `inspect-kit`, `diff-kit`, `inspect-pattern`, and `diff-pattern`. The web UI, most tool commands, pattern steps, and bulk writes remain unported. `src/tr6s/transport.py` blocks bulk writes and commits; keep that guard in place until layouts and write behavior are verified.
-- The user uses **`y` to mean a requested panel action is done**. They are taking a break; do not ask for another panel action until they return.
+- The CLI supports `info`, `read-blob`, `inspect-kit`, `diff-kit`, `inspect-pattern`, `diff-pattern`, and the first scoped editor, `edit-kit`. The web UI, most tool commands, and pattern editing still need to be ported. `src/tr6s/transport.py` blocks bulk writes and commits.
+- The user uses **`y` to mean a requested panel action is done**.
 
 ## Verified transport and environment
 
 - Pi router: `/home/hellohenry/pi-midi-router`; service `midi-router.service`. Client numbers change after reconnecting. On 2026-11-18 the ports were TR-6S MIDI 1 `28:0` and OXI E16 MIDI 1 `24:0` (E16 output routed to the TR-6S).
-- The read-only CLI uses `aseqdump`/`aplaymidi` through `src/tr6s/sequencer.py` and automatically finds TR-6S MIDI 1. Override with `TR6S_SEQ_PORT=client:port`. This coexists with the router and E16. Avoid opening raw MIDI concurrently with the sequencer route.
+- The CLI uses `aseqdump`/`aplaymidi` through `src/tr6s/sequencer.py` and automatically finds TR-6S MIDI 1. Override with `TR6S_SEQ_PORT=client:port`. This coexists with the router and E16. Avoid opening raw MIDI concurrently with the sequencer route.
 - Firmware tested: `1.51`, revision `0BDE`. Model ID: `00 00 00 6D`. The utility bulk reads are DT1 requests with 4-byte 7-bit index and count. Confirmed blob sizes: system **752**, pattern **24,504**, kit **1,312** bytes.
 - Earlier claims that TR-6S blobs were 754/24,599/1,317 bytes were wrong: the old `aseqdump` parser counted the client number on each continuation line as payload. That parser and the docs were fixed in the companion repo. Independent raw MIDI and corrected sequencer reads agreed byte for byte.
 - `read-blob` checks playing status and refuses bulk reads while the machine is playing. Do not stop the sequencer or change routes automatically.
@@ -287,8 +351,10 @@ cmp "$capture/1-01-baseline.bin" "$capture/1-01-A-BD-01-decay-cleared.bin"
 
 ### Resume at the TR-6S
 
-1. Confirm the display slot after power-up, stop playback, and select A only. Confirm Motion is enabled and take a fresh baseline before editing. Pattern 1-01 is CLI slot 0. Use a new output filename for each `read-blob pattern` capture.
-2. In TR-REC, select BD and hold step 1. Use COPY or UTILITY to reach the CTRL page. If it shows `---`, enter one value with VALUE, release the pad, and capture the pattern. Record the displayed value and the CTRL assignment if shown. The expected value byte is 918 and the presence bits are expected in byte 919. After the capture, clear the CTRL entry on that step and compare the entire pattern with the fresh baseline.
+For routine single-setting panel tests, take one baseline per batch and capture each edit once. After the user confirms the clear or rollback, reuse the baseline for the next edit. Do a restore read if the captured diff includes unexpected changes or the panel rollback is uncertain.
+
+1. Confirm the display slot after power-up, stop playback, and select A only. Confirm Motion is enabled and take a baseline for the batch. Pattern 1-01 is CLI slot 0. Use a new output filename for each `read-blob pattern` capture.
+2. When panel mapping resumes, change only the first letter in PTN SETTING NAME from G to H (`GCSES` → `HCSES`) and capture without saving through WRITE.
 3. Promote only fields supported by the captures. Keep pattern bulk writes blocked pending broader layout coverage, backups, and a dedicated write test on a disposable slot. Upstream observed that even an uncommitted bulk send can alter a stored slot immediately.
 
 Kit work from the 2026-11-18 SysEx session (gain, LFO dest/depth, the mapped instrument/Inst FX parameter bytes, and kit-common header fields) is now in `kit.py`. Remaining high-value kit candidates are tone selection, Inst FX on/off (unsafe to poke without a restore plan), and any still-unmapped header or record gaps. CTRL remains assignment-dependent. Individual parameter RQ1 probes gave no reply; use bulk differential reads as the established method. Pattern header mapping still needs a way to identify the current slot without sending a select.

@@ -1,7 +1,12 @@
-"""Checks for the measured, read-only part of the TR-6S port."""
+"""Checks for the measured TR-6S transport and parameter layout."""
 
+import io
+import json
 import unittest
+from contextlib import redirect_stdout
+from unittest.mock import patch
 
+from tr6s.cli import main
 from tr6s.kit import Kit, KitError
 from tr6s.pattern import Pattern, PatternError
 from tr6s.sequencer import SequencerTransport
@@ -53,3 +58,44 @@ class TR6SPortTests(unittest.TestCase):
         message = transport._parse_line(
             " 24:0   System exclusive   00 00 6D F7")
         self.assertEqual(message, bytes.fromhex("F0 41 10 00 00 6D F7"))
+
+    def test_edit_kit_cli_sends_an_addressed_decay_value_and_reports_readback(self):
+        before = bytes(1312)
+        after = bytearray(before)
+        after[651] = 141  # OH Decay
+        transport = SequencerTransport(port="24:0")
+        output = io.StringIO()
+        with patch("tr6s.cli.SequencerTransport") as opener, redirect_stdout(output):
+            opener.return_value.__enter__.return_value = transport
+            with patch.object(transport, "read_blob", side_effect=[before, bytes(after)]) as read:
+                with patch.object(transport, "_send") as send:
+                    self.assertEqual(main(["edit-kit", "7", "oh", "decay", "141"]), 0)
+            self.assertEqual([call.args for call in read.call_args_list], [("kit", 7)] * 2)
+            send.assert_called_once_with(bytes.fromhex(
+                "F0 41 10 00 00 00 6D 12 10 07 15 06 08 0D 39 F7"
+            ))
+        self.assertEqual(json.loads(output.getvalue()), {
+            "slot": 7, "track": "OH", "parameter": "decay",
+            "before": 0, "after": 141, "changed": True,
+        })
+
+    def test_equal_value_or_failed_expectation_does_not_write(self):
+        transport = SequencerTransport(port="24:0")
+        with patch.object(transport, "read_blob", return_value=bytes(1312)):
+            with patch.object(transport, "_send") as send:
+                self.assertFalse(transport.edit_kit(0, "BD", "tune", 0)["changed"])
+                with self.assertRaisesRegex(TransportError, "expected 7. No edit was sent"):
+                    transport.edit_kit(0, "BD", "tune", 1, expect=7)
+        send.assert_not_called()
+
+    def test_readback_rejects_an_unrelated_change(self):
+        before = bytes(1312)
+        after = bytearray(before)
+        after[390] = 129  # BD Tune
+        after[392] = 3    # BD Level
+        transport = SequencerTransport(port="24:0")
+        with patch.object(transport, "read_blob", side_effect=[before, bytes(after)]):
+            with patch.object(transport, "_send") as send:
+                with self.assertRaisesRegex(TransportError, r"observed: 129.*\[392\]"):
+                    transport.edit_kit(0, "BD", "tune", 129)
+        send.assert_called_once()

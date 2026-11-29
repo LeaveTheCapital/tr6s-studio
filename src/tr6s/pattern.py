@@ -2,10 +2,12 @@
 Layer 2 — TR-6S pattern blob.
 
 Panel diffs verify pattern tempo (16..17, little-endian tenths of a BPM),
-kit reference (18, one-based), scale (19, 16th and 32nd), shuffle (32,
+kit reference (18, one-based), all four scale codes (19), shuffle (32,
 offset binary), the raw variation selection, and individual step bytes in
-variations A, B, and H. Separate captures verify Tune and its presence bit
-for BD and OH step 1 in A, and Decay and its presence bit for BD step 1 in A.
+variations A, B, and H, plus the sub-step and probability bytes for SD step 5 in A.
+Motion captures in variation A verify Tune for BD
+and OH step 1 and SD step 5, and Decay and CTRL for BD step 1 and SD step 5.
+Variation B also verifies Tune for SD step 5.
 The full step and motion layouts remain provisional.
 
 Candidate layout, inherited from the TR-8S (docs/PROTOCOL.md):
@@ -40,6 +42,10 @@ OFF_KIT = 18
 OFF_SCALE = 19
 OFF_SHUFFLE = 32
 OFF_VARIATION_SELECTION = 48
+OFF_FLAM_SPACING = 72
+OFF_SCATTER_TYPE = 73
+OFF_SCATTER_DEPTH = 74
+OFF_MASTER_PROBABILITY = 115
 
 VERIFIED_HEADER_OFFSETS = {
     OFF_TEMPO: "tempo",
@@ -47,6 +53,10 @@ VERIFIED_HEADER_OFFSETS = {
     OFF_KIT: "kit",
     OFF_SCALE: "scale",
     OFF_SHUFFLE: "shuffle",
+    OFF_FLAM_SPACING: "flam_spacing",
+    OFF_SCATTER_TYPE: "scatter_type",
+    OFF_SCATTER_DEPTH: "scatter_depth",
+    OFF_MASTER_PROBABILITY: "master_probability",
 }
 
 # Inherited TR-8S instrument order, used for labels at unverified offsets.
@@ -58,6 +68,8 @@ VERIFIED_RAW_OFFSETS = {
     OFF_VARIATION_SELECTION: "variation_selection",
     164: "A_BD_step04_velocity",
     220: "A_SD_step02_velocity",
+    229: "A_SD_step04_sub_step",
+    230: "A_SD_step04_probabilities",
     284: "A_LT_step02_velocity",
     348: "A_HC_step02_velocity",
     464: "A_CH_step15_velocity",
@@ -65,16 +77,23 @@ VERIFIED_RAW_OFFSETS = {
     480: "A_OH_step03_velocity",
     916: "A_BD_motion_step00_tune",
     917: "A_BD_motion_step00_decay",
+    918: "A_BD_motion_step00_ctrl",
     919: "A_BD_motion_step00_mask",
+    996: "A_SD_motion_step04_tune",
+    997: "A_SD_motion_step04_decay",
+    998: "A_SD_motion_step04_ctrl",
+    999: "A_SD_motion_step04_mask",
     1236: "A_OH_motion_step00_tune",
     1239: "A_OH_motion_step00_mask",
+    2664: "B_SD_step04_velocity",
     2912: "B_OH_step02_velocity",
+    3432: "B_SD_motion_step04_tune",
+    3435: "B_SD_motion_step04_mask",
     17528: "H_OH_step02_velocity",
 }
 
 SCALES = {"8T": 0, "16T": 1, "16": 2, "32": 3}
 SCALE_NAMES = {v: k for k, v in SCALES.items()}
-VERIFIED_SCALE_NAMES = {0x02: "16", 0x03: "32"}
 
 VELOCITY = {"X": 112, "x": 100, "o": 55}
 MOTION_TUNE_LANE_BASE = 12
@@ -349,13 +368,33 @@ class Pattern:
                     "offset": OFF_SCALE,
                     "length": 1,
                     "raw": scale_raw,
-                    "value": VERIFIED_SCALE_NAMES.get(scale_raw),
+                    "value": SCALE_NAMES.get(scale_raw),
                 },
                 "shuffle": {
                     "offset": OFF_SHUFFLE,
                     "length": 1,
                     "raw": self.raw[OFF_SHUFFLE],
                     "value": self.shuffle,
+                },
+                "flam_spacing": {
+                    "offset": OFF_FLAM_SPACING,
+                    "length": 1,
+                    "raw": self.raw[OFF_FLAM_SPACING],
+                },
+                "scatter_type": {
+                    "offset": OFF_SCATTER_TYPE,
+                    "length": 1,
+                    "raw": self.raw[OFF_SCATTER_TYPE],
+                },
+                "scatter_depth": {
+                    "offset": OFF_SCATTER_DEPTH,
+                    "length": 1,
+                    "raw": self.raw[OFF_SCATTER_DEPTH],
+                },
+                "master_probability": {
+                    "offset": OFF_MASTER_PROBABILITY,
+                    "length": 1,
+                    "raw": self.raw[OFF_MASTER_PROBABILITY],
                 },
                 **{
                     field: {"offset": offset, "raw": self.raw[offset]}
@@ -405,7 +444,14 @@ class Pattern:
                         "motion_note": (
                             "BD and OH step 1 in A confirm Tune and its 0x80 "
                             "presence bit in motion lanes 1 and 6. BD step 1 "
-                            "in A confirms Decay at byte 1 with presence bit 0x40."
+                            "in A confirms Decay at byte 1 with presence bit 0x40 "
+                            "and CTRL at byte 2 with mask 0x06 for Attack. "
+                            "SD step 5 in A confirms CTRL at byte 2 with "
+                            "mask 0x02 for ReverbSend and 0x03 for DelaySend. "
+                            "Adding Tune to ReverbSend on SD step 5 sets "
+                            "the Tune bit, producing mask 0x82. Adding Decay "
+                            "sets 0x40 and produces mask 0xC2. The SD step 5 "
+                            "Tune value and mask in B are 2436 bytes after A."
                         ),
                     },
                 },

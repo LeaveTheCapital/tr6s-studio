@@ -78,6 +78,8 @@ class PatternInspectTests(unittest.TestCase):
             48: "variation_selection",
             164: "A_BD_step04_velocity",
             220: "A_SD_step02_velocity",
+            229: "A_SD_step04_sub_step",
+            230: "A_SD_step04_probabilities",
             284: "A_LT_step02_velocity",
             348: "A_HC_step02_velocity",
             464: "A_CH_step15_velocity",
@@ -85,10 +87,18 @@ class PatternInspectTests(unittest.TestCase):
             480: "A_OH_step03_velocity",
             916: "A_BD_motion_step00_tune",
             917: "A_BD_motion_step00_decay",
+            918: "A_BD_motion_step00_ctrl",
             919: "A_BD_motion_step00_mask",
+            996: "A_SD_motion_step04_tune",
+            997: "A_SD_motion_step04_decay",
+            998: "A_SD_motion_step04_ctrl",
+            999: "A_SD_motion_step04_mask",
             1236: "A_OH_motion_step00_tune",
             1239: "A_OH_motion_step00_mask",
+            2664: "B_SD_step04_velocity",
             2912: "B_OH_step02_velocity",
+            3432: "B_SD_motion_step04_tune",
+            3435: "B_SD_motion_step04_mask",
             17528: "H_OH_step02_velocity",
         })
         self.assertEqual(CANDIDATE_TR8S_TRACKS, [
@@ -100,21 +110,34 @@ class PatternInspectTests(unittest.TestCase):
         before.raw[48] = 0x01
         after = before.copy()
         after.raw[48] = 0x02
-        for offset in (164, 220, 284, 348, 464, 476, 480, 2912, 17528):
+        for offset in (164, 220, 284, 348, 464, 476, 480, 2664, 2912, 17528):
             after.raw[offset] = 0x50
+        after.raw[229] = 0x02
+        after.raw[230] = 0x54
         after.raw[916] = 0x81
         after.raw[917] = 0x78
+        after.raw[918] = 0x80
         after.raw[919] = 0xC0
-        for offset in (1236, 1239):
+        after.raw[996] = 0x80
+        after.raw[997] = 0x78
+        after.raw[998] = 0x80
+        after.raw[999] = 0xC2
+        for offset in (1236, 1239, 3432, 3435):
             after.raw[offset] = 0x80
         self.assertEqual(after.inspect()["verified"], {
             "tempo": {"offset": 16, "length": 2, "raw": 0, "bpm": 0.0},
             "kit": {"offset": 18, "length": 1, "raw": 0, "index": -1, "panel": 0},
-            "scale": {"offset": 19, "length": 1, "raw": 0, "value": None},
+            "scale": {"offset": 19, "length": 1, "raw": 0, "value": "8T"},
             "shuffle": {"offset": 32, "length": 1, "raw": 0, "value": -128},
+            "flam_spacing": {"offset": 72, "length": 1, "raw": 0},
+            "scatter_type": {"offset": 73, "length": 1, "raw": 0},
+            "scatter_depth": {"offset": 74, "length": 1, "raw": 0},
+            "master_probability": {"offset": 115, "length": 1, "raw": 0},
             "variation_selection": {"offset": 48, "raw": 0x02},
             "A_BD_step04_velocity": {"offset": 164, "raw": 0x50},
             "A_SD_step02_velocity": {"offset": 220, "raw": 0x50},
+            "A_SD_step04_sub_step": {"offset": 229, "raw": 0x02},
+            "A_SD_step04_probabilities": {"offset": 230, "raw": 0x54},
             "A_LT_step02_velocity": {"offset": 284, "raw": 0x50},
             "A_HC_step02_velocity": {"offset": 348, "raw": 0x50},
             "A_CH_step15_velocity": {"offset": 464, "raw": 0x50},
@@ -122,16 +145,25 @@ class PatternInspectTests(unittest.TestCase):
             "A_OH_step03_velocity": {"offset": 480, "raw": 0x50},
             "A_BD_motion_step00_tune": {"offset": 916, "raw": 0x81},
             "A_BD_motion_step00_decay": {"offset": 917, "raw": 0x78},
+            "A_BD_motion_step00_ctrl": {"offset": 918, "raw": 0x80},
             "A_BD_motion_step00_mask": {"offset": 919, "raw": 0xC0},
+            "A_SD_motion_step04_tune": {"offset": 996, "raw": 0x80},
+            "A_SD_motion_step04_decay": {"offset": 997, "raw": 0x78},
+            "A_SD_motion_step04_ctrl": {"offset": 998, "raw": 0x80},
+            "A_SD_motion_step04_mask": {"offset": 999, "raw": 0xC2},
             "A_OH_motion_step00_tune": {"offset": 1236, "raw": 0x80},
             "A_OH_motion_step00_mask": {"offset": 1239, "raw": 0x80},
+            "B_SD_step04_velocity": {"offset": 2664, "raw": 0x50},
             "B_OH_step02_velocity": {"offset": 2912, "raw": 0x50},
+            "B_SD_motion_step04_tune": {"offset": 3432, "raw": 0x80},
+            "B_SD_motion_step04_mask": {"offset": 3435, "raw": 0x80},
             "H_OH_step02_velocity": {"offset": 17528, "raw": 0x50},
         })
         rows = before.diff(after)
         self.assertEqual(
             [row["offset"] for row in rows],
-            [48, 164, 220, 284, 348, 464, 476, 480, 916, 917, 919, 1236, 1239, 2912, 17528],
+            [48, 164, 220, 229, 230, 284, 348, 464, 476, 480, 916, 917, 918, 919,
+             996, 997, 998, 999, 1236, 1239, 2664, 2912, 3432, 3435, 17528],
         )
         for row in rows:
             self.assertEqual(row["verified_field"], VERIFIED_RAW_OFFSETS[row["offset"]])
@@ -277,7 +309,7 @@ class PatternInspectTests(unittest.TestCase):
             at(7, 10, 15, 3): "H_RC_step15_byte3",
             at(0, MOTION_TUNE_LANE_BASE, 1, 0): "A_BD_motion_step01_tune",
             at(0, MOTION_TUNE_LANE_BASE, 1, 1): "A_BD_motion_step01_decay",
-            at(0, MOTION_TUNE_LANE_BASE, 0, 2): "A_BD_motion_step00_ctrl",
+            at(0, MOTION_TUNE_LANE_BASE, 1, 2): "A_BD_motion_step01_ctrl",
             at(0, MOTION_TUNE_LANE_BASE, 1, 3): "A_BD_motion_step01_mask",
             at(0, MOTION_TUNE_LANE_BASE + oh, 1, 3): "A_OH_motion_step01_mask",
             at(8, 0): "block8_BD_step00_velocity",
