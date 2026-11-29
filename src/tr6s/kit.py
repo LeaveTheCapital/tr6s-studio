@@ -216,6 +216,7 @@ INST_FX_PARAM1_RAW_OFFSETS = {
 COLOR_RAW_OFFSETS = {track: 42 + index for index, track in enumerate(TRACKS)}  # 00 42..47 byte1
 
 VERIFIED_RAW_OFFSETS.update({
+    REC_BASE: "BD_tone_id_low",
     KIT_LEVEL_RAW_OFFSET: "kit_level_raw",
     REVERB_TYPE_RAW_OFFSET: "reverb_type_raw",
     REVERB_PREDELAY_RAW_OFFSET: "reverb_predelay_raw",
@@ -744,8 +745,8 @@ class Kit:
 
         Tune, decay, level, gain, pan, both sends, LFO dest/depth, and the
         SysEx-mapped instrument/Inst FX parameter bytes are verified on every
-        track. Tone ID stays a candidate and must not be used to construct a
-        device write.
+        track. The BD tone low byte is verified. The combined two-byte tone ID
+        remains a candidate.
         """
         if inst not in TRACKS:
             raise KitError(f"unknown TR-6S track {inst!r}")
@@ -779,6 +780,7 @@ class Kit:
         return {
             "verified": {
                 "name": self.name,
+                "bd_tone_id_low": self.raw[REC_BASE],
                 "reverb_time_raw": self.reverb_time_raw,
                 "reverb_level_raw": self.reverb_level_raw,
                 "bd_decay_raw": self.bd_decay_raw,

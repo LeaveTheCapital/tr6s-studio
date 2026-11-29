@@ -22,6 +22,7 @@ from tr6s.kit import SIZE, VERIFIED_RAW_OFFSETS, Kit, KitError
 
 # Diff labels published by VERIFIED_RAW_OFFSETS. Track prefixes stay uppercase.
 EXPECTED_VERIFIED = {
+    388: "BD_tone_id_low",
     69: "reverb_time_raw",
     70: "reverb_level_raw",
     390: "BD_tune_raw",
@@ -181,6 +182,10 @@ EXPECTED_VERIFIED = {
 # both the verified summary and the BD candidate record must follow the byte,
 # under verified key names.
 INSPECT_PATHS = {
+    388: (
+        ("verified", "bd_tone_id_low"),
+        ("candidates", "tracks", "BD", "tone_id_candidate"),
+    ),
     69: (("verified", "reverb_time_raw"),),
     70: (("verified", "reverb_level_raw"),),
     390: (
@@ -773,6 +778,7 @@ def expected_report() -> dict:
     return {
         "verified": {
             "name": "SLOT ONE",
+            "bd_tone_id_low": 0x34,
             "reverb_time_raw": 0x08,
             "reverb_level_raw": 0x00,
             "bd_decay_raw": 0x00,
@@ -960,7 +966,10 @@ class KitInspectTests(unittest.TestCase):
                 paths = INSPECT_PATHS[offset]
                 self.assertEqual(set(changed_paths(before, after)), set(paths))
                 for path in paths:
-                    self.assertEqual(dig(after, path), updated)
+                    reported = dig(after, path)
+                    if path[-1] == "tone_id_candidate":
+                        reported &= 0xFF
+                    self.assertEqual(reported, updated)
                     self.assertNotEqual(dig(before, path), updated)
                 self.assertEqual(kit.diff(changed), [{
                     "offset": offset,
@@ -1004,7 +1013,8 @@ class KitInspectTests(unittest.TestCase):
                         self.assertEqual(dig(after, path), updated)
         # Six tracks, eight listed slots, minus decay, level,
         # pan/reverb/delay, and LFO depth on every track (6*6 = 36).
-        self.assertEqual(seen, 6 * len(CANDIDATE_FIELDS) - 36)
+        # The BD tone low byte is also verified.
+        self.assertEqual(seen, 6 * len(CANDIDATE_FIELDS) - 37)
 
     def test_diff_leaves_unmapped_bytes_unlabelled(self):
         blob = kit_blob()

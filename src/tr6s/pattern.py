@@ -66,6 +66,13 @@ CANDIDATE_TR8S_TRACKS = [
 # Panel captures from pattern 1-01. Step labels are zero-based.
 VERIFIED_RAW_OFFSETS = {
     OFF_VARIATION_SELECTION: "variation_selection",
+    49: "A_last_step_raw",
+    57: "BD_last_step_raw",
+    59: "LT_last_step_raw",
+    62: "OH_last_step_raw",
+    70: "track_last_step_override_mask",
+    144: "A_accent_steps_01_08",
+    145: "A_accent_steps_09_16",
     164: "A_BD_step04_velocity",
     220: "A_SD_step02_velocity",
     229: "A_SD_step04_sub_step",

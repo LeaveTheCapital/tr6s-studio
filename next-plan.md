@@ -1,12 +1,22 @@
-# TR-6S Studio handoff — 2026-11-16
+# TR-6S Studio handoff
 
 ## Project goal
 
 Build a full TR-6S Studio by porting [`ideaCompany/tr8s-studio`](https://github.com/ideaCompany/tr8s-studio) from upstream commit `a62ae22`. Bring the kit and pattern editors, Studio interface, and assistant workflows to the TR-6S. Use the owner's Codex as the Studio assistant, taking over the role served upstream by Claude Code and the Anthropic API fallback. The target workflow is to ask Codex about the connected device in natural language, apply a supported edit through Studio tools, and see the verified result in Studio.
 
-Start with Studio edits for Tune and Decay on a named kit slot and track. Verify the edit by reading the kit back. Use the same verified operation for the Studio interface and the Codex tool integration as those are brought online. Add other kit and pattern features as their workflows need them. Bulk uploads and hardware commits require their own verification.
+Finish mapping the fields needed by the kit and pattern editors before wiring up the browser controls. For each field, record the confirmed raw read, the decoded panel values, and any verified write and restore. The existing slot-addressed Tune and Decay operation is the first verified Studio write. Bulk uploads and hardware commits require their own verification.
 
-Panel mapping is parked. The user restored Scale to 16th. The pattern name test remains available when the editor needs it.
+## Resume after the 2026-11-29 session
+
+The TR-6S was left stopped on pattern 1-01 (`GCSES`), variation A, with kit 001 (`TR-909_GCSES`). A ends at step 16. OH has the only enabled track override and ends at step 3. BD is back on `909 Attack Bass`. The pattern and kit both matched their full baselines after the tests. The inspector and diff now label the confirmed Tone ID low byte, Last Step bytes, override mask, and variation A Accent bytes. The offline suite passed with 376 tests and 195 subtests, with 169 skipped. [Hardware captures](#tone-last-step-and-accent-captures-2026-11-29)
+
+Continue with fresh stopped baselines. Change one panel control at a time and compare the restored dump with its baseline before moving on.
+
+1. **Accent.** Repeat the pad 11 test in variation B to check the block stride. Capture Accent level separately from the pad test.
+2. **Last Step.** Capture a second variation's length and the remaining SD, HC, and CH track lengths and override bits. In the LAST STEP screen, verify that the intended track is blinking before pressing CLEAR.
+3. **Tone ID.** Capture a tone change that exercises the candidate high byte, then check the record start on another track. Record both panel tone names and verify the full kit after restoring the original tone.
+
+The capture files are local and Git ignores them. Pattern writes remain disabled. The pattern name capture is also pending.
 
 ## First Studio editing milestone
 
@@ -14,7 +24,18 @@ Panel mapping is parked. The user restored Scale to 16th. The pattern name test 
 
 On 2026-11-29, the CLI verified kit 001 BD Tune **124 → 125 → 124** and Decay **0 → 1 → 0**. The full 1,312-byte kit matched the original after both restores. No kit selection or hardware WRITE was sent. The offline suite passed with 376 tests and 195 subtests, with 169 tests skipped. [Local hardware captures](backups/tr6s-studio-kit-edit-w6p2tl/)
 
-Next, connect the verified kit edit operation to the Studio interface and expose it to Codex through the Studio tool layer. Validate the same inspect, edit, and undo sequence through those entry points.
+When the editor work resumes, connect the verified kit edit operation to the Studio interface and expose it to Codex through the Studio tool layer. Validate the same inspect, edit, and undo sequence through those entry points.
+
+## Tone, Last Step, and Accent captures (2026-11-29)
+
+The baseline is stopped pattern 1-01 (`GCSES`), variation A, with kit 001 (`TR-909_GCSES`). [Pattern baseline](backups/tr6s-tone-last-step-accent-20261129-A6BrIh/pattern-1-01-baseline.bin) · [Kit baseline](backups/tr6s-tone-last-step-accent-20261129-A6BrIh/kit-001-baseline.bin)
+
+- **BD tone.** Moving from `909 Attack Bass` to `909 Low Bass` changed only byte 388 from `1C` to `1D`. Returning to `909 Attack Bass` restored all 1,312 bytes. The high byte and the other tracks still need direct captures. [Tone change](backups/tr6s-tone-last-step-accent-20261129-A6BrIh/kit-001-bd-909-low-bass.bin) · [Kit restore](backups/tr6s-tone-last-step-accent-20261129-A6BrIh/kit-001-restore-check.bin)
+- **Last Step.** After setting variation A to 15 and all six tracks to 16, byte 49 changed from `0F` to `0E`. Bytes 59 and 62 changed from `0B` and `02` to `0F`. Byte 70 changed from `20` to `3F`. The track values fit LT and OH, with step numbers stored minus one. The bitmap fits a baseline OH override and six enabled overrides after the edit. In the earlier capture with BD at 15, byte 57 was `0E`. It returned to `0F` in the capture with BD at 16. [BD at 15](backups/tr6s-tone-last-step-accent-20261129-A6BrIh/pattern-1-01-last-step-check.bin) · [All tracks at 16](backups/tr6s-tone-last-step-accent-20261129-A6BrIh/pattern-1-01-last-step-reread.bin)
+
+The restore checks confirmed byte 59 holds LT's length and byte 62 holds OH's length. With LT at 12 and OH at 3, their two override bits gave byte 70 the value `24`. Clearing OH changed only byte 70 to `04`. Clearing LT and re-enabling OH at 3 restored the mask to `20` and matched all 24,504 baseline bytes. CLEAR changes whether the track uses its saved length. LT follows the variation's length while its override is off, and byte 59 still holds `0B`. [LT and OH enabled](backups/tr6s-tone-last-step-accent-20261129-A6BrIh/pattern-1-01-restore-before-lt.bin) · [OH cleared](backups/tr6s-tone-last-step-accent-20261129-A6BrIh/pattern-1-01-restore-after-lt.bin) · [Full pattern restore](backups/tr6s-tone-last-step-accent-20261129-A6BrIh/pattern-1-01-last-step-restored.bin)
+
+- **Accent.** In variation A, adding Accent on pad 3 changed only byte 144 from `11` to `15`. Turning pad 3 off and adding Accent to pad 11 changed only byte 145 from `11` to `15` against the baseline. Each pad set bit `04` in its byte. The two captures support two eight-step masks at the start of variation A, with the lowest step in each group at the low bit. Turning pad 11 off restored all 24,504 baseline bytes. Accent level and the other variations still need direct captures. [Pad 3 capture](backups/tr6s-tone-last-step-accent-20261129-A6BrIh/pattern-1-01-accent-check.bin) · [Pad 11 capture](backups/tr6s-tone-last-step-accent-20261129-A6BrIh/pattern-1-01-accent-pad11.bin) · [Accent restore](backups/tr6s-tone-last-step-accent-20261129-A6BrIh/pattern-1-01-accent-restored.bin)
 
 ## Handoff — 2026-11-29
 
