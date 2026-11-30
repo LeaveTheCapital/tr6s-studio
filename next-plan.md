@@ -30,6 +30,20 @@ BD Gain at −0.5 dB, +0.0 dB, and +0.5 dB reads `50` (80), `51` (81), and `52` 
 
 The panel Level change from 255 to 254 changed only BD instrument Level at byte 392 (`FF` to `FE`). Overall Kit Level at byte 16 stayed at `7F`. The same dump confirmed Gain had returned to +0.0 dB. The owner confirmed the panel restore to 255. [BD Level 254 capture](backups/tr6s-params-20261130-zZs4ys/kit-000-panel-level-254.bin)
 
+On the main KIT page for kit 001, one VALUE click down from the maximum changed overall Level from +10.0 dB to +9.6 dB. Only byte 16 changed, from `7F` (127) to `7E` (126), across the 1,312-byte kit. A repeat at +9.6 dB matched the first capture byte for byte. The owner confirmed restoring +10.0 dB after the repeat. [Kit Level baseline](backups/tr6s-kit-level-20261130-DPM8lZ/kit-001-baseline.bin) · [+9.6 dB capture](backups/tr6s-kit-level-20261130-DPM8lZ/kit-001-plus-9-6-db-repeat.bin)
+
+Setting overall Kit Level to 0.0 dB changed only byte 16 from `7F` (127) to `6B` (107) against the +10.0 dB baseline. The −0.5 dB dump reads `6A` (106) at byte 16 and matches both preceding dumps at every other byte. The owner confirmed restoring +10.0 dB after each capture. [0.0 dB capture](backups/tr6s-kit-level-20261130-DPM8lZ/kit-001-zero-db.bin) · [−0.5 dB capture](backups/tr6s-kit-level-20261130-DPM8lZ/kit-001-minus-0-5-db.bin)
+
+Setting overall Kit Level to +0.5 dB changed only byte 16 from `6B` (107) to `6C` (108) against the 0.0 dB dump. The three captures around 0.0 dB show a half-decibel step per count. The owner confirmed restoring +10.0 dB. [+0.5 dB capture](backups/tr6s-kit-level-20261130-DPM8lZ/kit-001-plus-0-5-db.bin)
+
+Setting overall Kit Level to −INF changed only byte 16 from `7F` (127) to `00` (0) against the +10.0 dB baseline. The owner confirmed restoring +10.0 dB. [+10.0 dB baseline](backups/tr6s-kit-level-20261130-DPM8lZ/kit-001-baseline.bin) · [−INF capture](backups/tr6s-kit-level-20261130-DPM8lZ/kit-001-minus-inf.bin)
+
+One click above −INF displayed −53.0 dB. Only byte 16 changed, from `00` (0) to `01` (1). After the owner restored +10.0 dB, the fresh stopped dump for SD Reverb Send matched all 1,312 bytes of the Kit Level baseline. SD Reverb Send reads `00` at byte 447 in that dump. [−53.0 dB capture](backups/tr6s-kit-level-20261130-DPM8lZ/kit-001-minus-53-db.bin) · [SD Reverb Send baseline](backups/tr6s-sd-reverb-send-20261130-haf89y/kit-001-baseline.bin)
+
+In INST Edit on kit 001, setting SD ReverbSend from 0 to 1 changed only byte 447 from `00` to `01`. The owner confirmed restoring 0 on the panel. [SD ReverbSend 1 capture](backups/tr6s-sd-reverb-send-20261130-haf89y/kit-001-sd-reverb-send-1.bin)
+
+Setting SD ReverbSend to 135 changed only byte 447 from `00` to `87`. This reproduces the SD Reverb Send byte from the fresh Tone ID baseline. After the owner restored 0 on the panel, the readback matched all 1,312 bytes of the stopped baseline. [SD ReverbSend 135 capture](backups/tr6s-sd-reverb-send-20261130-haf89y/kit-001-sd-reverb-send-135.bin) · [Restore readback](backups/tr6s-sd-reverb-send-20261130-haf89y/kit-001-sd-reverb-send-restored.bin)
+
 ## Accent and Last Step captures (2026-11-30)
 
 The stopped pattern 1-01 (`GCSES`) matched the previous session's full baseline. Selecting B changed only byte 48 from `01` to `02`. [Variation A baseline](backups/tr6s-params-20261130-zZs4ys/pattern-1-01-initial.bin) · [Variation B baseline](backups/tr6s-params-20261130-zZs4ys/pattern-1-01-B-baseline.bin)
@@ -55,6 +69,16 @@ The fresh Tone ID baseline is panel kit 001 (`TR-909_GCSES`), CLI slot 0. The BD
 Changing BD from `909 Attack Bass` to `106 Kick` changed the Tone ID low byte at 388 from `1C` to `C8`. The candidate high byte at 389 stayed `00`. Seven other BD bytes changed at offsets 416, 417, 418, 421, 423, 425, and 428. [106 Kick capture](backups/tr6s-params-20261130-zZs4ys/kit-000-bd-106-kick.bin)
 
 Reselecting `909 Attack Bass` restored its Tone ID bytes to `1C 00`. Seven BD parameter bytes still differed from the fresh baseline. Offsets 418, 419, 423, 425, 426, 427, and 428 went from `00` to `64`, `32`, `FF`, `C8`, `3C`, `0A`, and `40`, respectively. [Kit readback after reselecting 909 Attack Bass](backups/tr6s-params-20261130-zZs4ys/kit-000-bd-106-kick-restored.bin)
+
+On kit 001, the owner scrolled through BD INST Edit after LFO Depth. The next item was FX Type, set to COMPRESSOR. The remaining items were Balance, Attack, Release, Thre, Gain, Ratio, and Knee. These are compressor controls.
+
+In scratch kit 031 (`FM House`), LT exposes Flt Cutoff at 105. Setting it to 106 changed only byte 529, from `69` to `6A`. This is offset +37 in the instrument record, the same position as residual BD byte 425 in kit 001. The current inspector calls the LT byte `LT_fm_note_raw`. This capture verifies its Flt Cutoff meaning for the selected LT tone. After restoring 105, the readback matched all 1,312 bytes of the baseline. [LT baseline](backups/tr6s-lt-filter-20261130-9xbRMx/kit-031-baseline.bin) · [Flt Cutoff 106 capture](backups/tr6s-lt-filter-20261130-9xbRMx/kit-031-lt-flt-cutoff-106.bin) · [Restore readback](backups/tr6s-lt-filter-20261130-9xbRMx/kit-031-lt-flt-cutoff-restored.bin)
+
+Use the tone or FX type when interpreting type-specific fields. The LT capture verifies the Flt Cutoff label at +37 for that tone. A second capture under another tone or FX type is needed to establish which meanings share a slot. Panel menu order alone gives no address mapping.
+
+On the same LT tone in kit 031, changing Flt Reso from 20 to 21 changed only byte 530, from `14` to `15`. This verifies Flt Reso at instrument record offset +38 for this tone. The inspector currently labels the byte `LT_pitch_env_raw`. The owner confirmed restoring 20 on the panel. [Flt Reso 21 capture](backups/tr6s-lt-filter-20261130-9xbRMx/kit-031-lt-flt-reso-21.bin)
+
+The LT filter batch changed four controls with distinct before-and-after values. Flt Attack changed byte 531 from 0 to 1, Flt Decay changed byte 532 from 22 to 23, Flt Env changed byte 533 from 0 to 2, and Flt Velo changed byte 534 from 0 to 3. These are instrument record offsets +39 through +42. All other bytes matched the baseline, including Flt Cutoff at 105 and Flt Reso at 20. After the owner restored all four values, the readback matched all 1,312 bytes of the baseline. [LT filter batch](backups/tr6s-lt-filter-20261130-9xbRMx/kit-031-lt-filter-batch.bin) · [Restore readback](backups/tr6s-lt-filter-20261130-9xbRMx/kit-031-lt-filter-batch-restored.bin)
 
 After reloading the saved `GCSES` pattern, kit 001 still had the same seven BD differences. The only further change was SD Reverb Send at byte 447, which read `00` instead of `87` in the fresh tone baseline. [Kit readback after reloading the pattern](backups/tr6s-params-20261130-zZs4ys/kit-000-gcses-saved-reload.bin)
 
