@@ -4,7 +4,9 @@ This is a work-in-progress adaptation of [ideaCompany/tr8s-studio](https://githu
 
 The goal is a fully featured Studio for the TR-6S's six instrument tracks (BD, SD, LT, HC, CH, OH), with kit and pattern editing, live controls, and Codex as the Studio assistant. See [the roadmap](next-plan.md#project-goal) for the current milestone.
 
-The first verified layer is read-only SysEx transport. The model ID is `00 00 00 6D`, and bulk reads return system 752 bytes, pattern 24,504 bytes, and kit 1,312 bytes on firmware 1.51 / revision 0BDE. The earlier larger sizes in the companion [TR-6S port notes](../oxi-e16-lua-scripts/docs/TR8S_STUDIO_PORT.md) came from an ALSA sequencer text-parser error; that parser has been corrected.
+Find Roland's manual, parameter guide, and MIDI chart in the [shared TR-6S reference](../tda/docs/reference/roland-tr6s/README.md) in the sibling `tda` checkout.
+
+The first verified layer is read-only SysEx transport. The model ID is `00 00 00 6D`, and bulk reads return system 752 bytes, pattern 24,504 bytes, and kit 1,312 bytes on firmware 1.51 / revision 0BDE. The earlier larger sizes in the [TR-6S port notes](docs/TR8S_STUDIO_PORT.md) came from an ALSA sequencer text-parser error; that parser has been corrected.
 
 ## Read a raw blob
 

@@ -590,14 +590,17 @@ Measured directly, by sending messages and listening:
   one changed nothing audible. `Rx Prog Chg` was presumably off; `Tx` was on.
   Transmit and receive are separate settings.
 
-**[V] Every instrument transmits a note when it sounds**, from the MIDI
-Implementation Chart (v1.10) and confirmed on the wire:
+**[V] Every instrument transmits a note when it sounds** in these TR-8S
+captures. The TR-8S MIDI Implementation Chart v1.10 lists these defaults:
 
 | BD | SD | LT | MT | HT | RS | HC | CH | OH | CC | RC |
 |---|---|---|---|---|---|---|---|---|---|---|
 | 36 | 38 | 43 | 47 | 50 | 37 | 39 | 42 | 46 | 49 | 51 |
 
 Remappable at `UTILITY:MIDI:Inst Note`.
+
+The [TR-6S MIDI reference](../../tda/docs/reference/roland-tr6s/README.md#midi-lookup)
+lists the six TR-6S tracks and their Roland-documented default notes.
 
 ## [V] The A–H variation is never announced — but it can be heard
 

@@ -6,6 +6,82 @@ Build a fully featured TR-6S Studio by porting [`ideaCompany/tr8s-studio`](https
 
 Build the editors around verified device operations. For each field, record the confirmed raw read, the decoded panel values, and any verified write and restore. The slot-addressed Tune and Decay operation is the first verified Studio write. Bulk uploads and hardware commits require their own verification.
 
+## Resume kit 031 captures (2026-11-30)
+
+Use scratch kit 031 (`FM House`, CLI slot 30). Keep playback stopped and leave WRITE untouched. The [last dump](backups/tr6s-lt-filter-20261130-9xbRMx/kit-031-sd-inst-fx-saturator-type-sense-gain-batch.bin) still contains the four SD Saturator edits below. The owner plans to restore them in the next session.
+
+1. In SD INST Edit, restore **Post2Type** to **HSV**, **Post3Type** to **PKG**, **Sense** to **−48 dB**, and **PostGain** to **0 dB**.
+2. Set **PreType** from **THRU** to **LSV**. Record **PreGain**, then turn it up one VALUE click. Report both PreGain values and leave the two edits in place for a single kit dump.
+3. Compare with the last dump. Account for the four restores and the two new edits. Then restore PreGain first and PreType second.
+
+Use panel confirmation after routine restores. For a batch, record the exact before and after values and use distinct click counts where possible. Isolate a control in a separate capture if the batch diff is ambiguous.
+
+The owner chose to keep BD Tune at raw 26 and BD Morph at +10 (raw 138). Kit Delay Level remains at raw 2 and LT Tune at raw 25. Use the latest kit dump so these values do not appear as new changes.
+
+## Kit 031 panel captures (2026-11-30)
+
+All offsets are zero-based positions in the 1,312-byte kit dump. The session ran on firmware 1.51, revision 0BDE. The panel supplied before and after values, and read-only dumps supplied the raw values. Capture links point to local files ignored by Git. For panel labels and ranges, see the [shared Roland TR-6S reference](../tda/docs/reference/roland-tr6s/README.md).
+
+### LT sample controls and BD Morph
+
+| Control | Offset | Panel values | Raw values | Capture |
+| --- | ---: | --- | --- | --- |
+| LT Coarse Tune | 520 | 0 → +1 | 24 → 25 | [Sample batch](backups/tr6s-lt-filter-20261130-9xbRMx/kit-031-lt-sample-batch.bin) |
+| LT Rate | 521 | +1.00 → +0.99 | 200 → 199 | Same batch |
+| LT Spread | 522 | +8 → +9 | 58 → 59 | Same batch |
+| LT Bit Reduce | 523 | 0 → 2 | 0 → 2 | Same batch |
+| LT sample Attack | 524 | 0 → 3 | 0 → 3 | Same batch |
+| LT Hold Mode | 525 | Whole, Time, Step | 0, 1, 2 | [Step](backups/tr6s-lt-filter-20261130-9xbRMx/kit-031-lt-hold-mode-step.bin), [Whole](backups/tr6s-lt-filter-20261130-9xbRMx/kit-031-lt-hold-mode-whole.bin) |
+| LT Hold Time | 526 | 0 → 1 | 0 → 1 | [Time](backups/tr6s-lt-filter-20261130-9xbRMx/kit-031-lt-hold-time-one.bin) |
+| LT Hold Step | 527 | 1.0 → 1.5 | 1 → 2 | [Step count](backups/tr6s-lt-filter-20261130-9xbRMx/kit-031-lt-hold-step-one-point-five.bin) |
+| LT Flt Type | 528 | LPF → HPF | 0 → 1 | [Sample batch](backups/tr6s-lt-filter-20261130-9xbRMx/kit-031-lt-sample-batch.bin) |
+| BD Morph on FM Taste | 416 | −128, −127, 0 | 0, 1, 128 | [−127](backups/tr6s-lt-filter-20261130-9xbRMx/kit-031-bd-fm-morph-minus-127.bin), [0](backups/tr6s-lt-filter-20261130-9xbRMx/kit-031-bd-fm-morph-zero.bin) |
+
+All six LT sample batch controls returned to their original bytes. Two other changes persisted through the restore. Kit Delay Level at byte 110 went from 0 to 2, and LT Tune at byte 494 went from 62 to 25. The cause is unknown. [Sample restore](backups/tr6s-lt-filter-20261130-9xbRMx/kit-031-lt-sample-batch-restored.bin)
+
+BD Morph fits `raw = displayed Morph + 128` at the three measured values. BD Morph was still at 0 during the Hold Mode Whole capture. The later LFO Depth capture confirmed its return to −128 and LT Hold Mode's return to Time. [Restore within the LFO capture](backups/tr6s-lt-filter-20261130-9xbRMx/kit-031-bd-lfo-depth-plus-one.bin)
+
+### Instrument and kit LFO
+
+| Control | Offset | Panel values | Raw values | Capture |
+| --- | ---: | --- | --- | --- |
+| BD LFO Depth | 399 | −1, 0, +1 | 127, 128, 129 | [−1](backups/tr6s-lt-filter-20261130-9xbRMx/kit-031-bd-lfo-depth-minus-one.bin), [+1](backups/tr6s-lt-filter-20261130-9xbRMx/kit-031-bd-lfo-depth-plus-one.bin) |
+| BD LFO destination | 398 | Tune, Decay, Level, Pan | 1, 2, 3, 4 | [Tune baseline](backups/tr6s-lt-filter-20261130-9xbRMx/kit-031-lt-hold-mode-restored.bin), [Decay](backups/tr6s-lt-filter-20261130-9xbRMx/kit-031-bd-lfo-dest-decay.bin), [Level](backups/tr6s-lt-filter-20261130-9xbRMx/kit-031-bd-lfo-dest-level.bin), [Pan](backups/tr6s-lt-filter-20261130-9xbRMx/kit-031-bd-lfo-dest-pan.bin) |
+| BD LFO destination | 398 | ReverbSend, DelaySend, InstFX, Morph | 5, 6, 7, 36 | [ReverbSend](backups/tr6s-lt-filter-20261130-9xbRMx/kit-031-bd-lfo-dest-reverb-send.bin), [DelaySend](backups/tr6s-lt-filter-20261130-9xbRMx/kit-031-bd-lfo-dest-delay-send.bin), [InstFX](backups/tr6s-lt-filter-20261130-9xbRMx/kit-031-bd-lfo-dest-inst-fx.bin), [Morph](backups/tr6s-lt-filter-20261130-9xbRMx/kit-031-bd-lfo-dest-morph.bin) |
+| LT LFO destination | 502 | Tune → Coarse | 1 → 11 | [Coarse](backups/tr6s-lt-filter-20261130-9xbRMx/kit-031-lt-lfo-dest-coarse.bin) |
+| Kit LFO Waveform | 248 | SIN, TRI, S&H | 0, 1, 4 | [TRI](backups/tr6s-lt-filter-20261130-9xbRMx/kit-031-lfo-waveform-tri.bin), [S&H](backups/tr6s-lt-filter-20261130-9xbRMx/kit-031-lfo-waveform-sample-hold.bin) |
+| Kit LFO Rate with Tempo Sync on | 249 | 32.00 → 31.75 steps | 128 → 129 | [Synced Rate](backups/tr6s-lt-filter-20261130-9xbRMx/kit-031-lfo-rate-31p75-step.bin) |
+| Kit LFO Rate with Tempo Sync off | 249 | 128 → 129 | 128 → 129 | [Unsynced Rate](backups/tr6s-lt-filter-20261130-9xbRMx/kit-031-lfo-rate-unsynced-129.bin) |
+| Kit LFO Tempo Sync | 250 | ON → OFF | 1 → 0 | [Tempo Sync OFF](backups/tr6s-lt-filter-20261130-9xbRMx/kit-031-lfo-tempo-sync-off.bin) |
+
+BD LFO Depth fits `raw = displayed depth + 128` around zero. LFO destination codes depend on the option and can skip values. Between the Pan and ReverbSend captures, BD Tune at byte 390 changed from raw 96 to 26, and BD Morph at byte 416 changed from raw 0 to 138. The owner was adjusting the panel and chose to keep both values. BD and LT LFO destinations later returned to Tune. Kit LFO ended at SIN with Tempo Sync on and Rate at 32.00 steps. [Baseline after the panel changes](backups/tr6s-lt-filter-20261130-9xbRMx/kit-031-lfo-baseline-check.bin)
+
+### Instrument FX
+
+The first FX record byte read 8 at byte 960 with BD set to L BOOST and 13 at byte 992 with SD set to Saturator. Both FX types stayed fixed during the captures. Record offset +5 held Boost for L BOOST and Drive for Saturator. Saturator PreType appeared before Drive on the panel and was stored at +6.
+
+| Track and FX control | Offset | Panel values | Raw values | Capture |
+| --- | ---: | --- | --- | --- |
+| BD L BOOST Boost | 965 | 128 → 129 | 128 → 129 | [Boost](backups/tr6s-lt-filter-20261130-9xbRMx/kit-031-bd-inst-fx-l-boost-129.bin) |
+| BD L BOOST Frequency | 966 | 128 → 129 | 128 → 129 | [Frequency](backups/tr6s-lt-filter-20261130-9xbRMx/kit-031-bd-inst-fx-l-frequency-129.bin) |
+| SD Saturator Drive | 997 | 11 → 12 dB | 11 → 12 | [Drive](backups/tr6s-lt-filter-20261130-9xbRMx/kit-031-sd-inst-fx-saturator-drive-12.db.bin) |
+| SD Saturator PreType | 998 | THRU → LPF | 0 → 1 | [PreType](backups/tr6s-lt-filter-20261130-9xbRMx/kit-031-sd-inst-fx-saturator-pretype-lpf.bin) |
+| SD Saturator PreFreq | 999 | 55.6 → 57.1 Hz | 39 → 40 | [PreFreq](backups/tr6s-lt-filter-20261130-9xbRMx/kit-031-sd-inst-fx-saturator-prefreq-57p1.bin) |
+| SD Saturator Post1Type | 1001 | LSV → HSV | 3 → 4 | [Post1Type](backups/tr6s-lt-filter-20261130-9xbRMx/kit-031-sd-inst-fx-saturator-post1type-hsv.bin) |
+| SD Saturator Post1Freq | 1002 | 201 → 206 Hz | 88 → 89 | [Post1Freq](backups/tr6s-lt-filter-20261130-9xbRMx/kit-031-sd-inst-fx-saturator-post1freq-206.bin) |
+| SD Saturator Post1Gain | 1003 | −1, 0, +1 dB | 23, 24, 25 | [−1 dB](backups/tr6s-lt-filter-20261130-9xbRMx/kit-031-sd-inst-fx-saturator-post1gain-minus-one.bin), [+1 dB](backups/tr6s-lt-filter-20261130-9xbRMx/kit-031-sd-inst-fx-saturator-post1gain-plus-one.bin) |
+| SD Saturator Post2Type | 1004 | HSV → LPF | 4 → 1 | [Type, Sense, and PostGain batch](backups/tr6s-lt-filter-20261130-9xbRMx/kit-031-sd-inst-fx-saturator-type-sense-gain-batch.bin) |
+| SD Saturator Post2Freq | 1005 | 96.4 → 99 Hz | 60 → 61 | [Post2Freq](backups/tr6s-lt-filter-20261130-9xbRMx/kit-031-sd-inst-fx-saturator-post2freq-99.bin) |
+| SD Saturator Post2Gain | 1006 | 0 → +2 dB | 24 → 26 | [Post-filter batch](backups/tr6s-lt-filter-20261130-9xbRMx/kit-031-sd-inst-fx-saturator-post-batch.bin) |
+| SD Saturator Post3Type | 1007 | PKG → HPF | 4 → 2 | Type, Sense, and PostGain batch |
+| SD Saturator Post3Freq | 1008 | 994 → 1020 Hz | 149 → 150 | Post-filter batch |
+| SD Saturator Post3Gain | 1009 | −1 → −4 dB | 23 → 20 | Post-filter batch |
+| SD Saturator Post3Q | 1010 | 0.5 → 0.9 | 5 → 9 | Post-filter batch |
+| SD Saturator Sense | 1011 | −48 → −43 dB | 12 → 7 | Type, Sense, and PostGain batch |
+| SD Saturator PostGain | 1012 | 0 → +2 dB | 48 → 50 | Type, Sense, and PostGain batch |
+
+The measured Post1Gain, Post2Gain, and Post3Gain values fit `raw = gain in dB + 24`. Sense moved in the opposite direction from the displayed value. PreGain still needs a panel capture.
+
 ## Resume after the 2026-11-29 session
 
 The TR-6S was left stopped on pattern 1-01 (`GCSES`), variation A, with kit 001 (`TR-909_GCSES`). A ends at step 16. OH has the only enabled track override and ends at step 3. BD is back on `909 Attack Bass`. The pattern and kit both matched their full baselines after the tests. The inspector and diff now label the confirmed Tone ID low byte, Last Step bytes, override mask, and variation A Accent bytes. The offline suite passed with 376 tests and 195 subtests, with 169 skipped. [Hardware captures](#tone-last-step-and-accent-captures-2026-11-29)
@@ -289,7 +365,7 @@ RQ1 of `01 00 00 01` (TEMP_CURRENT_PATTERN), `01 00 00 02` (TEMP_NEXT_PATTERN), 
 ## Where the work stands
 
 - GitHub fork: `LeaveTheCapital/tr6s-studio`, based on `ideaCompany/tr8s-studio` commit `a62ae22`. `origin` points to the fork; `upstream` points to the TR-8S project. Current fork head before this handoff: `e7f486b`.
-- Companion protocol research: `../oxi-e16-lua-scripts/docs/TR8S_STUDIO_PORT.md` and `../oxi-e16-lua-scripts/tr6s-sysex-format.md`. Current companion head before this handoff: `3d7b559`.
+- See the [TR-6S Studio porting notes](docs/TR8S_STUDIO_PORT.md) and [OXI SysEx format reference](../oxi/tr6s-sysex-format.md) for protocol research. Current companion head before this handoff: `3d7b559`.
 - The CLI supports `info`, `read-blob`, `inspect-kit`, `diff-kit`, `inspect-pattern`, `diff-pattern`, and the first scoped editor, `edit-kit`. The web UI, most tool commands, and pattern editing still need to be ported. `src/tr6s/transport.py` blocks bulk writes and commits.
 - The user uses **`y` to mean a requested panel action is done**.
 
