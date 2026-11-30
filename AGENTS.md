@@ -1,6 +1,8 @@
 # Running TR-6S Studio
 
-Run from the repository root. Use `PYTHONPATH=src python3 -m tr6s.cli <command>` for the CLI.
+Run from the repository root. Use `env PYTHONPATH=src python3 -m tr6s.cli <command>` for every TR-6S CLI invocation so Codex can match the approval prefix.
+
+For panel captures, take a stopped baseline and capture one parameter change at a time. When the user confirms they restored the original panel setting, proceed to the next parameter. Compare a restore dump when the panel value is uncertain or the capture shows unexpected changes.
 
 Run the offline suite with `PYTHONPATH=src .venv/bin/python -m pytest tests --ignore=tests/hardware`. To set up the test environment once, run `python3 -m venv .venv` and `.venv/bin/python -m pip install -e '.[dev]'`.
 

@@ -215,8 +215,12 @@ INST_FX_PARAM1_RAW_OFFSETS = {
 }  # 2@ 09 nibble2
 COLOR_RAW_OFFSETS = {track: 42 + index for index, track in enumerate(TRACKS)}  # 00 42..47 byte1
 
+VERIFIED_TONE_ID_OFFSETS = {"BD": REC_BASE, "SD": REC_BASE + REC_STRIDE}
+for _track, _offset in VERIFIED_TONE_ID_OFFSETS.items():
+    VERIFIED_RAW_OFFSETS[_offset] = f"{_track}_tone_id_low"
+    VERIFIED_RAW_OFFSETS[_offset + 1] = f"{_track}_tone_id_high"
+
 VERIFIED_RAW_OFFSETS.update({
-    REC_BASE: "BD_tone_id_low",
     KIT_LEVEL_RAW_OFFSET: "kit_level_raw",
     REVERB_TYPE_RAW_OFFSET: "reverb_type_raw",
     REVERB_PREDELAY_RAW_OFFSET: "reverb_predelay_raw",
@@ -357,7 +361,7 @@ class Kit:
 
     @property
     def bd_tune_raw(self) -> int:
-        """BD Tune's stored byte; TR-6S signed/display mapping is unverified."""
+        """BD Tune's stored byte, biased by 128 from the panel value."""
         return self.raw[BD_TUNE_RAW_OFFSET]
 
     @property
@@ -394,7 +398,7 @@ class Kit:
 
     @property
     def bd_decay_raw(self) -> int:
-        """BD Decay's stored byte; display mapping is not yet established."""
+        """BD Decay's stored byte, equal to the observed panel values."""
         return self.raw[BD_DECAY_RAW_OFFSET]
 
     def decay_raw(self, inst: str) -> int:
@@ -745,15 +749,13 @@ class Kit:
 
         Tune, decay, level, gain, pan, both sends, LFO dest/depth, and the
         SysEx-mapped instrument/Inst FX parameter bytes are verified on every
-        track. The BD tone low byte is verified. The combined two-byte tone ID
-        remains a candidate.
+        track. The two-byte tone ID is verified on BD and SD.
         """
         if inst not in TRACKS:
             raise KitError(f"unknown TR-6S track {inst!r}")
         base = REC_BASE + TRACKS.index(inst) * REC_STRIDE
-        return {
+        record = {
             "record_offset": base,
-            "tone_id_candidate": struct.unpack_from("<H", self.raw, base)[0],
             "tune_raw_verified": self.tune_raw(inst),
             "decay_raw_verified": self.decay_raw(inst),
             "level_raw_verified": self.level_raw(inst),
@@ -774,6 +776,9 @@ class Kit:
             "reverb_send_raw_verified": self.raw[base + 7],
             "delay_send_raw_verified": self.raw[base + 8],
         }
+        if inst not in VERIFIED_TONE_ID_OFFSETS:
+            record["tone_id_candidate"] = struct.unpack_from("<H", self.raw, base)[0]
+        return record
 
     def inspect(self) -> dict:
         """Return verified reads and separately labelled bulk-layout candidates."""
@@ -781,6 +786,11 @@ class Kit:
             "verified": {
                 "name": self.name,
                 "bd_tone_id_low": self.raw[REC_BASE],
+                "tone_id_by_track": {
+                    track: struct.unpack_from("<H", self.raw, offset)[0]
+                    for track, offset in VERIFIED_TONE_ID_OFFSETS.items()
+                },
+                "bd_tune": self.bd_tune_raw - 128,
                 "reverb_time_raw": self.reverb_time_raw,
                 "reverb_level_raw": self.reverb_level_raw,
                 "bd_decay_raw": self.bd_decay_raw,

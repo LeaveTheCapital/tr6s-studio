@@ -48,6 +48,7 @@ OFF_SCATTER_DEPTH = 74
 OFF_MASTER_PROBABILITY = 115
 
 VERIFIED_HEADER_OFFSETS = {
+    **dict.fromkeys(range(OFF_NAME.start, OFF_NAME.stop), "name"),
     OFF_TEMPO: "tempo",
     OFF_TEMPO + 1: "tempo",
     OFF_KIT: "kit",
@@ -67,10 +68,15 @@ CANDIDATE_TR8S_TRACKS = [
 VERIFIED_RAW_OFFSETS = {
     OFF_VARIATION_SELECTION: "variation_selection",
     49: "A_last_step_raw",
+    50: "B_last_step_raw",
     57: "BD_last_step_raw",
+    58: "SD_last_step_raw",
     59: "LT_last_step_raw",
+    60: "HC_last_step_raw",
+    61: "CH_last_step_raw",
     62: "OH_last_step_raw",
     70: "track_last_step_override_mask",
+    113: "accent_level",
     144: "A_accent_steps_01_08",
     145: "A_accent_steps_09_16",
     164: "A_BD_step04_velocity",
@@ -92,6 +98,7 @@ VERIFIED_RAW_OFFSETS = {
     999: "A_SD_motion_step04_mask",
     1236: "A_OH_motion_step00_tune",
     1239: "A_OH_motion_step00_mask",
+    2581: "B_accent_steps_09_16",
     2664: "B_SD_step04_velocity",
     2912: "B_OH_step02_velocity",
     3432: "B_SD_motion_step04_tune",
@@ -131,8 +138,6 @@ def candidate_field(offset: int) -> str | None:
     if offset < 0 or offset >= SIZE:
         return None
     if offset < HEADER:
-        if offset < 16:
-            return "name"
         return None
     block, within = divmod(offset - HEADER, BLOCK)
     if within < TRACK_BASE:
@@ -358,6 +363,11 @@ class Pattern:
         scale_raw = self.raw[OFF_SCALE]
         return {
             "verified": {
+                "name": {
+                    "offset": OFF_NAME.start,
+                    "length": OFF_NAME.stop - OFF_NAME.start,
+                    "value": self.name,
+                },
                 "tempo": {
                     "offset": OFF_TEMPO,
                     "length": 2,
@@ -409,17 +419,7 @@ class Pattern:
                 },
             },
             "candidates": {
-                "source": (
-                    "TR-8S pattern header and step geometry."
-                ),
-                "header": {
-                    "name": {
-                        "status": "candidate",
-                        "offset": 0,
-                        "length": 16,
-                        "value": self.name,
-                    },
-                },
+                "source": "TR-8S pattern step geometry.",
                 "not_verified": {
                     "steps": "not verified",
                     "variations": "not verified",

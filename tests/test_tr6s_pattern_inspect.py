@@ -77,10 +77,15 @@ class PatternInspectTests(unittest.TestCase):
         self.assertEqual(VERIFIED_RAW_OFFSETS, {
             48: "variation_selection",
             49: "A_last_step_raw",
+            50: "B_last_step_raw",
             57: "BD_last_step_raw",
+            58: "SD_last_step_raw",
             59: "LT_last_step_raw",
+            60: "HC_last_step_raw",
+            61: "CH_last_step_raw",
             62: "OH_last_step_raw",
             70: "track_last_step_override_mask",
+            113: "accent_level",
             144: "A_accent_steps_01_08",
             145: "A_accent_steps_09_16",
             164: "A_BD_step04_velocity",
@@ -102,6 +107,7 @@ class PatternInspectTests(unittest.TestCase):
             999: "A_SD_motion_step04_mask",
             1236: "A_OH_motion_step00_tune",
             1239: "A_OH_motion_step00_mask",
+            2581: "B_accent_steps_09_16",
             2664: "B_SD_step04_velocity",
             2912: "B_OH_step02_velocity",
             3432: "B_SD_motion_step04_tune",
@@ -132,6 +138,7 @@ class PatternInspectTests(unittest.TestCase):
         for offset in (1236, 1239, 3432, 3435):
             after.raw[offset] = 0x80
         self.assertEqual(after.inspect()["verified"], {
+            "name": {"offset": 0, "length": 16, "value": "\0" * 16},
             "tempo": {"offset": 16, "length": 2, "raw": 0, "bpm": 0.0},
             "kit": {"offset": 18, "length": 1, "raw": 0, "index": -1, "panel": 0},
             "scale": {"offset": 19, "length": 1, "raw": 0, "value": "8T"},
@@ -142,10 +149,15 @@ class PatternInspectTests(unittest.TestCase):
             "master_probability": {"offset": 115, "length": 1, "raw": 0},
             "variation_selection": {"offset": 48, "raw": 0x02},
             "A_last_step_raw": {"offset": 49, "raw": 0},
+            "B_last_step_raw": {"offset": 50, "raw": 0},
             "BD_last_step_raw": {"offset": 57, "raw": 0},
+            "SD_last_step_raw": {"offset": 58, "raw": 0},
             "LT_last_step_raw": {"offset": 59, "raw": 0},
+            "HC_last_step_raw": {"offset": 60, "raw": 0},
+            "CH_last_step_raw": {"offset": 61, "raw": 0},
             "OH_last_step_raw": {"offset": 62, "raw": 0},
             "track_last_step_override_mask": {"offset": 70, "raw": 0},
+            "accent_level": {"offset": 113, "raw": 0},
             "A_accent_steps_01_08": {"offset": 144, "raw": 0},
             "A_accent_steps_09_16": {"offset": 145, "raw": 0},
             "A_BD_step04_velocity": {"offset": 164, "raw": 0x50},
@@ -167,6 +179,7 @@ class PatternInspectTests(unittest.TestCase):
             "A_SD_motion_step04_mask": {"offset": 999, "raw": 0xC2},
             "A_OH_motion_step00_tune": {"offset": 1236, "raw": 0x80},
             "A_OH_motion_step00_mask": {"offset": 1239, "raw": 0x80},
+            "B_accent_steps_09_16": {"offset": 2581, "raw": 0},
             "B_SD_step04_velocity": {"offset": 2664, "raw": 0x50},
             "B_OH_step02_velocity": {"offset": 2912, "raw": 0x50},
             "B_SD_motion_step04_tune": {"offset": 3432, "raw": 0x80},
@@ -185,11 +198,9 @@ class PatternInspectTests(unittest.TestCase):
 
     def test_inspect_reports_verified_and_provisional_header_fields(self):
         report = Pattern.from_bytes(pattern_blob()).inspect()
-        header = report["candidates"]["header"]
-        self.assertEqual(header["name"], {
-            "status": "candidate", "offset": 0, "length": 16, "value": "PANEL CHECK",
+        self.assertEqual(report["verified"]["name"], {
+            "offset": 0, "length": 16, "value": "PANEL CHECK",
         })
-        self.assertNotIn("tempo", header)
         self.assertEqual(report["verified"]["tempo"], {
             "offset": 16, "length": 2, "raw": 1340, "bpm": 134.0,
         })
@@ -224,7 +235,7 @@ class PatternInspectTests(unittest.TestCase):
         with self.assertRaisesRegex(PatternError, "not verified"):
             pattern.get_steps("A", "BD")
 
-    def test_diff_labels_header_candidates(self):
+    def test_diff_labels_verified_pattern_name(self):
         blob = pattern_blob()
         pattern = Pattern.from_bytes(blob)
         expected = {
@@ -240,8 +251,8 @@ class PatternInspectTests(unittest.TestCase):
                     "after": [updated[offset]],
                     "before_hex": f"{blob[offset]:02X}",
                     "after_hex": f"{updated[offset]:02X}",
-                    "verified_field": None,
-                    "candidate_field": label,
+                    "verified_field": label,
+                    "candidate_field": None,
                 }])
 
     def test_diff_groups_a_run_and_splits_on_a_different_label(self):
@@ -256,8 +267,8 @@ class PatternInspectTests(unittest.TestCase):
                 "after": [updated[0], updated[1]],
                 "before_hex": f"{blob[0]:02X} {blob[1]:02X}",
                 "after_hex": f"{updated[0]:02X} {updated[1]:02X}",
-                "verified_field": None,
-                "candidate_field": "name",
+                "verified_field": "name",
+                "candidate_field": None,
             },
             {
                 "offset": 16,
@@ -306,7 +317,7 @@ class PatternInspectTests(unittest.TestCase):
         changed, _updated = flip(blob, 0, 2)
         rows = Pattern.from_bytes(blob).diff(changed)
         self.assertEqual([row["offset"] for row in rows], [0, 2])
-        self.assertTrue(all(row["candidate_field"] == "name" for row in rows))
+        self.assertTrue(all(row["verified_field"] == "name" for row in rows))
         self.assertTrue(all(row["length"] == 1 for row in rows))
 
     def test_diff_labels_inherited_step_and_motion_geometry(self):
@@ -444,13 +455,11 @@ class PatternInspectCliTests(unittest.TestCase):
         self.assertEqual(report["changed_bytes"], 0)
         self.assertEqual(report["ranges"], [])
 
-    def test_saved_fixtures_share_the_sakura_candidate_header(self):
+    def test_saved_fixtures_share_the_sakura_name(self):
         self.assertEqual(FIXTURE.read_bytes(), NOTES_FIXTURE.read_bytes())
         code, out, err = run_cli(["inspect-pattern", "0", "--file", str(FIXTURE)])
         report = self.assert_success(code, out, err)
-        header = report["candidates"]["header"]
-        self.assertEqual(header["name"]["value"], "Sakura")
-        self.assertEqual(header["name"]["status"], "candidate")
+        self.assertEqual(report["verified"]["name"]["value"], "Sakura")
         self.assertEqual(report["verified"]["tempo"]["bpm"], 190.0)
         self.assertEqual(report["verified"]["tempo"]["raw"], 1900)
         self.assertEqual(report["verified"]["kit"]["raw"], 90)

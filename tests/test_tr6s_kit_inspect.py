@@ -23,6 +23,9 @@ from tr6s.kit import SIZE, VERIFIED_RAW_OFFSETS, Kit, KitError
 # Diff labels published by VERIFIED_RAW_OFFSETS. Track prefixes stay uppercase.
 EXPECTED_VERIFIED = {
     388: "BD_tone_id_low",
+    389: "BD_tone_id_high",
+    440: "SD_tone_id_low",
+    441: "SD_tone_id_high",
     69: "reverb_time_raw",
     70: "reverb_level_raw",
     390: "BD_tune_raw",
@@ -184,11 +187,15 @@ EXPECTED_VERIFIED = {
 INSPECT_PATHS = {
     388: (
         ("verified", "bd_tone_id_low"),
-        ("candidates", "tracks", "BD", "tone_id_candidate"),
+        ("verified", "tone_id_by_track", "BD"),
     ),
+    389: (("verified", "tone_id_by_track", "BD"),),
+    440: (("verified", "tone_id_by_track", "SD"),),
+    441: (("verified", "tone_id_by_track", "SD"),),
     69: (("verified", "reverb_time_raw"),),
     70: (("verified", "reverb_level_raw"),),
     390: (
+        ("verified", "bd_tune"),
         ("verified", "tune_raw_by_track", "BD"),
         ("candidates", "tracks", "BD", "tune_raw_verified"),
     ),
@@ -753,7 +760,7 @@ def expected_report() -> dict:
     def record(base, tone, tune, decay, level, pan, reverb, delay, lfo, *, verified=()):
         return {
             "record_offset": base,
-            "tone_id_candidate": tone,
+            **({"tone_id_candidate": tone} if tone is not None else {}),
             "tune_raw_verified": tune,
             "decay_raw_verified": decay,
             "level_raw_verified": level,
@@ -779,6 +786,8 @@ def expected_report() -> dict:
         "verified": {
             "name": "SLOT ONE",
             "bd_tone_id_low": 0x34,
+            "tone_id_by_track": {"BD": 0x1234, "SD": 0x2111},
+            "bd_tune": -4,
             "reverb_time_raw": 0x08,
             "reverb_level_raw": 0x00,
             "bd_decay_raw": 0x00,
@@ -867,9 +876,9 @@ def expected_report() -> dict:
         "candidates": {
             "source": "TR-8S bulk field offsets in confirmed compact TR-6S records",
             "tracks": {
-                "BD": record(388, 0x1234, 0x7C, 0x00, 0x64, 0x80, 0x00, 0x00, 0x03,
+                "BD": record(388, None, 0x7C, 0x00, 0x64, 0x80, 0x00, 0x00, 0x03,
                              verified=("decay", "level", "pan", "reverb_send", "delay_send")),
-                "SD": record(440, 0x2111, 0x80, 0x31, 0x41, 0x51, 0x61, 0x71, 0x06,
+                "SD": record(440, None, 0x80, 0x31, 0x41, 0x51, 0x61, 0x71, 0x06,
                              verified=("decay", "level", "pan", "reverb_send", "delay_send")),
                 "LT": record(492, 0x2212, 0x80, 0x32, 0x42, 0x52, 0x62, 0x72, 0x07,
                              verified=("decay", "level", "pan", "reverb_send", "delay_send")),
@@ -944,7 +953,7 @@ class KitInspectTests(unittest.TestCase):
             self.assertNotIn("reverb_send_raw_candidate", record)
             self.assertNotIn("delay_send_raw_candidate", record)
             self.assertIn("tune_raw_verified", record)
-            self.assertIn("tone_id_candidate", record)
+            self.assertEqual("tone_id_candidate" in record, name not in ("BD", "SD"))
             self.assertIn("decay_raw_verified", record)
             self.assertIn("level_raw_verified", record)
             self.assertIn("lfo_depth_raw_verified", record)
@@ -967,10 +976,14 @@ class KitInspectTests(unittest.TestCase):
                 self.assertEqual(set(changed_paths(before, after)), set(paths))
                 for path in paths:
                     reported = dig(after, path)
-                    if path[-1] == "tone_id_candidate":
-                        reported &= 0xFF
+                    self.assertNotEqual(dig(before, path), reported)
+                    if path[1] == "tone_id_by_track":
+                        base = TRACK_BASES[path[-1]]
+                        shift = 8 * (offset - base)
+                        reported = (reported >> shift) & 0xFF
+                    elif path[-1] == "bd_tune":
+                        reported += 128
                     self.assertEqual(reported, updated)
-                    self.assertNotEqual(dig(before, path), updated)
                 self.assertEqual(kit.diff(changed), [{
                     "offset": offset,
                     "before": blob[offset],
@@ -1013,8 +1026,8 @@ class KitInspectTests(unittest.TestCase):
                         self.assertEqual(dig(after, path), updated)
         # Six tracks, eight listed slots, minus decay, level,
         # pan/reverb/delay, and LFO depth on every track (6*6 = 36).
-        # The BD tone low byte is also verified.
-        self.assertEqual(seen, 6 * len(CANDIDATE_FIELDS) - 37)
+        # Both tone ID bytes are also verified for BD and SD.
+        self.assertEqual(seen, 6 * len(CANDIDATE_FIELDS) - 40)
 
     def test_diff_leaves_unmapped_bytes_unlabelled(self):
         blob = kit_blob()

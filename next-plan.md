@@ -10,13 +10,63 @@ Finish mapping the fields needed by the kit and pattern editors before wiring up
 
 The TR-6S was left stopped on pattern 1-01 (`GCSES`), variation A, with kit 001 (`TR-909_GCSES`). A ends at step 16. OH has the only enabled track override and ends at step 3. BD is back on `909 Attack Bass`. The pattern and kit both matched their full baselines after the tests. The inspector and diff now label the confirmed Tone ID low byte, Last Step bytes, override mask, and variation A Accent bytes. The offline suite passed with 376 tests and 195 subtests, with 169 skipped. [Hardware captures](#tone-last-step-and-accent-captures-2026-11-29)
 
-Continue with fresh stopped baselines. Change one panel control at a time and compare the restored dump with its baseline before moving on.
+On 2026-11-30, the Accent and variation B Last Step tests each restored the full pattern to the B baseline. The TR-6S was left stopped on 1-01 with B selected. [Hardware captures](#accent-and-last-step-captures-2026-11-30)
 
-1. **Accent.** Repeat the pad 11 test in variation B to check the block stride. Capture Accent level separately from the pad test.
-2. **Last Step.** Capture a second variation's length and the remaining SD, HC, and CH track lengths and override bits. In the LAST STEP screen, verify that the intended track is blinking before pressing CLEAR.
-3. **Tone ID.** Capture a tone change that exercises the candidate high byte, then check the record start on another track. Record both panel tone names and verify the full kit after restoring the original tone.
+Continue with fresh stopped baselines and change one panel control at a time. Use panel confirmation for routine restores. Read back the restore if the original value is uncertain or the capture shows unexpected changes.
 
-The capture files are local and Git ignores them. Pattern writes remain disabled. The pattern name capture is also pending.
+1. **Kit 001.** Resolve the seven residual BD bytes and the SD Reverb Send difference with the owner. Reloading the saved `GCSES` pattern left the seven BD differences in place.
+
+The capture files are local and Git ignores them. Pattern writes remain disabled.
+
+## BD instrument panel values (2026-11-30)
+
+In kit 001 (`TR-909_GCSES`), the BD Tune display values −4, 0, and +4 read `7C` (124), `80` (128), and `84` (132). Each capture matched the baseline outside byte 390. All three values fit `raw = displayed Tune + 128`. The owner confirmed the panel restore to −4. The same batch baseline holds raw BD Decay `00` at byte 391 for the next display-value capture. [−4 baseline](backups/tr6s-params-20261130-zZs4ys/kit-000-bd-tune-panel-baseline.bin) · [0 capture](backups/tr6s-params-20261130-zZs4ys/kit-000-bd-tune-panel-zero.bin) · [+4 capture](backups/tr6s-params-20261130-zZs4ys/kit-000-bd-tune-panel-plus4.bin)
+
+The BD Decay display values 0, 1, and 128 read `00`, `01`, and `80` at byte 391. Both edited captures matched the baseline outside byte 391 and confirmed that Tune returned to raw 124. The owner confirmed the panel restore to 0. [Decay 1 capture](backups/tr6s-params-20261130-zZs4ys/kit-000-bd-decay-panel-one.bin) · [Decay 128 capture](backups/tr6s-params-20261130-zZs4ys/kit-000-bd-decay-panel-128.bin)
+
+BD Pan at `L2`, `L1`, centre, and `R1` reads `7D`, `7E`, `80`, and `81` at byte 394. The edits changed only that byte. These panel settings leave `7F` unobserved. The owner confirmed the panel restore to centre. [Pan L2 capture](backups/tr6s-params-20261130-zZs4ys/kit-000-bd-pan-l2.bin) · [Pan L1 capture](backups/tr6s-params-20261130-zZs4ys/kit-000-bd-pan-one-left.bin) · [Pan R1 capture](backups/tr6s-params-20261130-zZs4ys/kit-000-bd-pan-r1.bin)
+
+BD Gain at −0.5 dB, +0.0 dB, and +0.5 dB reads `50` (80), `51` (81), and `52` (82) at byte 393. These values fit `dB = (raw - 81) / 2` around zero. Both edited captures matched the baseline outside byte 393 and confirmed Pan was at centre. The owner confirmed the panel restore to +0.0 dB. [Gain −0.5 dB capture](backups/tr6s-params-20261130-zZs4ys/kit-000-bd-gain-minus-half-db.bin) · [Gain +0.5 dB capture](backups/tr6s-params-20261130-zZs4ys/kit-000-bd-gain-plus-half-db.bin)
+
+The panel Level change from 255 to 254 changed only BD instrument Level at byte 392 (`FF` to `FE`). Overall Kit Level at byte 16 stayed at `7F`. The same dump confirmed Gain had returned to +0.0 dB. The owner confirmed the panel restore to 255. [BD Level 254 capture](backups/tr6s-params-20261130-zZs4ys/kit-000-panel-level-254.bin)
+
+## Accent and Last Step captures (2026-11-30)
+
+The stopped pattern 1-01 (`GCSES`) matched the previous session's full baseline. Selecting B changed only byte 48 from `01` to `02`. [Variation A baseline](backups/tr6s-params-20261130-zZs4ys/pattern-1-01-initial.bin) · [Variation B baseline](backups/tr6s-params-20261130-zZs4ys/pattern-1-01-B-baseline.bin)
+
+After the owner reloaded the saved pattern 1-01, the pattern matched all 24,504 bytes of the session's initial dump. Bytes 0–15 held the panel name `GCSES` followed by ASCII spaces. The owner also confirmed that pattern 1-02 displayed `MUGS GAME`, which the dump stored at the same offset with the same padding. Both captures verify the 16-byte pattern name field. [Saved 1-01 readback](backups/tr6s-params-20261130-zZs4ys/pattern-1-01-saved-reload.bin) · [1-02 name check](backups/tr6s-params-20261130-zZs4ys/pattern-1-02-name-check.bin)
+
+Setting `GCSES` MstrProb from 0% to −1% changed only byte 115 from `65` to `64`. The three observed values at −1%, 0%, and +1% fit a bias of 101. The owner confirmed the panel restore to 0%. Kit 001 matched its preceding dump during the −1% capture. [0% baseline](backups/tr6s-params-20261130-zZs4ys/pattern-1-01-gcses-selected.bin) · [−1% capture](backups/tr6s-params-20261130-zZs4ys/pattern-1-01-mstrprob-next.bin)
+
+Adding Accent on pad 11 in B changed only byte 2581 from `00` to `04`. The matching byte in A is 145, which confirms the 2,436-byte stride for this Accent mask. Turning the pad back off restored all 24,504 bytes to the B baseline. [Pad 11 capture](backups/tr6s-params-20261130-zZs4ys/pattern-1-01-B-accent-pad11.bin) · [Pad restore](backups/tr6s-params-20261130-zZs4ys/pattern-1-01-B-accent-restored.bin)
+
+Setting Accent level to 136 changed only pattern header byte 113 from `1E` to `88`. Setting the level back to 30 restored all 24,504 bytes to the B baseline. [Level 136 capture](backups/tr6s-params-20261130-zZs4ys/pattern-1-01-B-accent-level-136.bin) · [Level restore](backups/tr6s-params-20261130-zZs4ys/pattern-1-01-B-accent-level-restored.bin)
+
+Setting variation B's Last Step to 15 changed only byte 50 from `0F` to `0E`. The values match variation A's encoding, which stores the last step minus one. Setting B back to 16 restored all 24,504 bytes to the B baseline. [B Last Step 15 capture](backups/tr6s-params-20261130-zZs4ys/pattern-1-01-B-last-step-15.bin) · [B Last Step restore](backups/tr6s-params-20261130-zZs4ys/pattern-1-01-B-last-step-restored.bin)
+
+Setting SD's Last Step to 15 changed byte 58 from `0F` to `0E` and the track override mask at byte 70 from `20` to `22`. Bit `02` enables the SD override. The capture matched the B baseline at every other byte. [SD Last Step 15 capture](backups/tr6s-params-20261130-zZs4ys/pattern-1-01-B-sd-last-step-15.bin)
+
+After SD was restored, setting HC's Last Step to 15 changed byte 60 from `0F` to `0E` and the track override mask at byte 70 from `20` to `28`. Bit `08` enables the HC override. The capture matched the B baseline at every other byte and confirmed the SD restore. [HC Last Step 15 capture](backups/tr6s-params-20261130-zZs4ys/pattern-1-01-B-hc-last-step-15.bin)
+
+After HC was restored, setting CH's Last Step to 15 changed byte 61 from `0F` to `0E` and the track override mask at byte 70 from `20` to `30`. Bit `10` enables the CH override. The capture matched the B baseline at every other byte and confirmed the HC restore. The user restored CH on the panel. [CH Last Step 15 capture](backups/tr6s-params-20261130-zZs4ys/pattern-1-01-B-ch-last-step-15.bin)
+
+The fresh Tone ID baseline is panel kit 001 (`TR-909_GCSES`), CLI slot 0. The BD record starts with `1C 00` at byte 388. MFX Rate, SD Reverb Send, and LT Level differ from the previous session's kit dump. Use the fresh dump for the tone comparison. [Tone ID baseline](backups/tr6s-params-20261130-zZs4ys/kit-000-tone-baseline.bin)
+
+Changing BD from `909 Attack Bass` to `106 Kick` changed the Tone ID low byte at 388 from `1C` to `C8`. The candidate high byte at 389 stayed `00`. Seven other BD bytes changed at offsets 416, 417, 418, 421, 423, 425, and 428. [106 Kick capture](backups/tr6s-params-20261130-zZs4ys/kit-000-bd-106-kick.bin)
+
+Reselecting `909 Attack Bass` restored its Tone ID bytes to `1C 00`. Seven BD parameter bytes still differed from the fresh baseline. Offsets 418, 419, 423, 425, 426, 427, and 428 went from `00` to `64`, `32`, `FF`, `C8`, `3C`, `0A`, and `40`, respectively. [Kit readback after reselecting 909 Attack Bass](backups/tr6s-params-20261130-zZs4ys/kit-000-bd-106-kick-restored.bin)
+
+After reloading the saved `GCSES` pattern, kit 001 still had the same seven BD differences. The only further change was SD Reverb Send at byte 447, which read `00` instead of `87` in the fresh tone baseline. [Kit readback after reloading the pattern](backups/tr6s-params-20261130-zZs4ys/kit-000-gcses-saved-reload.bin)
+
+The owner reported that the BD reload shortcut was used while pattern 1-02 was selected. After switching back to `GCSES`, both pattern 1-01 and kit 001 matched their dumps from immediately after the saved pattern reload. This leaves the BD reload on kit 001 unverified. The fresh pattern dump reads `65` at byte 115 for the upcoming negative MstrProb test. [Kit 001 with GCSES selected](backups/tr6s-params-20261130-zZs4ys/kit-000-gcses-selected.bin) · [MstrProb baseline](backups/tr6s-params-20261130-zZs4ys/pattern-1-01-gcses-selected.bin)
+
+In scratch kit 031 (`FM House`, CLI slot 30), changing BD from `FM Taste` to `Soft Pad` changed offsets 388–389 from `56 00` to `B3 01`. This confirms byte 389 as the BD Tone ID high byte. The pair reads as IDs 86 and 435 in little-endian order. Two other BD bytes changed at offsets 416 (`00` to `18`) and 417 (`18` to `C8`). [FM Taste baseline](backups/tr6s-params-20261130-zZs4ys/kit-030-bd-fm-taste-baseline.bin) · [Soft Pad capture](backups/tr6s-params-20261130-zZs4ys/kit-030-bd-soft-pad.bin)
+
+Reselecting `FM Taste` restored its Tone ID and bytes 416–417. Eight other BD bytes differed from the original scratch-kit baseline at offsets 418, 419, 421, 423, 425, 426, 427, and 428. The new values matched the values at those offsets after reselecting `909 Attack Bass` in kit 001. [Kit readback after reselecting FM Taste](backups/tr6s-params-20261130-zZs4ys/kit-030-bd-fm-taste-reselected.bin)
+
+In the same kit, changing SD from `Toned` to `Soft Pad` changed offsets 440–441 from `67 00` to `B3 01`. The SD Tone ID starts 52 bytes after BD's and stores the same little-endian ID 435 for `Soft Pad`. The only other changes were SD bytes 468 (`FC` to `18`) and 469 (`18` to `C8`). [SD Soft Pad capture](backups/tr6s-params-20261130-zZs4ys/kit-030-sd-soft-pad.bin)
+
+Reselecting `Toned` restored its Tone ID and bytes 468–469. Compared with the SD test baseline, eight other SD bytes differed at offsets 470, 473–479. Scratch kit 031 is back on its original BD and SD tone selections and still has the BD and SD parameter differences recorded above. [Kit readback after reselecting Toned](backups/tr6s-params-20261130-zZs4ys/kit-030-sd-toned-reselected.bin)
 
 ## First Studio editing milestone
 
@@ -234,13 +284,13 @@ Captures are ignored by Git and **not uploaded to GitHub**. They stay on this Pi
 
 ```sh
 cd /home/hellohenry/code/tr6s-studio
-PYTHONPATH=src python3 -m tr6s.cli info
-PYTHONPATH=src python3 -m tr6s.cli read-blob kit 1 /tmp/kit-001-new.bin
-PYTHONPATH=src python3 -m tr6s.cli inspect-kit 1
-PYTHONPATH=src python3 -m tr6s.cli inspect-kit 1 --file backups/tr6s-baseline-20261116/kit-001-candidate-baseline.bin
-PYTHONPATH=src python3 -m tr6s.cli diff-kit backups/tr6s-baseline-20261116/kit-001-candidate-baseline.bin /tmp/kit-001-new.bin
-PYTHONPATH=src python3 -m tr6s.cli inspect-pattern 0 --file backups/tr6s-baseline-20261116/pattern-000.bin
-PYTHONPATH=src python3 -m tr6s.cli diff-pattern backups/tr6s-baseline-20261116/pattern-000.bin /tmp/pattern-000-new.bin
+env PYTHONPATH=src python3 -m tr6s.cli info
+env PYTHONPATH=src python3 -m tr6s.cli read-blob kit 1 /tmp/kit-001-new.bin
+env PYTHONPATH=src python3 -m tr6s.cli inspect-kit 1
+env PYTHONPATH=src python3 -m tr6s.cli inspect-kit 1 --file backups/tr6s-baseline-20261116/kit-001-candidate-baseline.bin
+env PYTHONPATH=src python3 -m tr6s.cli diff-kit backups/tr6s-baseline-20261116/kit-001-candidate-baseline.bin /tmp/kit-001-new.bin
+env PYTHONPATH=src python3 -m tr6s.cli inspect-pattern 0 --file backups/tr6s-baseline-20261116/pattern-000.bin
+env PYTHONPATH=src python3 -m tr6s.cli diff-pattern backups/tr6s-baseline-20261116/pattern-000.bin /tmp/pattern-000-new.bin
 PYTHONPATH=src python3 -m unittest discover -s tests -p 'test_tr6s*.py' -q
 PYTHONPATH=src python3 -m pytest tests --ignore=tests/hardware -q
 ```
