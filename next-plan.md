@@ -2,9 +2,9 @@
 
 ## Project goal
 
-Build a full TR-6S Studio by porting [`ideaCompany/tr8s-studio`](https://github.com/ideaCompany/tr8s-studio) from upstream commit `a62ae22`. Bring the kit and pattern editors, Studio interface, and assistant workflows to the TR-6S. Use the owner's Codex as the Studio assistant, taking over the role served upstream by Claude Code and the Anthropic API fallback. The target workflow is to ask Codex about the connected device in natural language, apply a supported edit through Studio tools, and see the verified result in Studio.
+Build a fully featured TR-6S Studio by porting [`ideaCompany/tr8s-studio`](https://github.com/ideaCompany/tr8s-studio) from upstream commit `a62ae22`. Adapt the kit editor, pattern editor, live Studio interface, and assistant workflows to the TR-6S's six instrument tracks (BD, SD, LT, HC, CH, OH). Include the TR-6S kit-wide controls, variations, fills, and motion as their operations are verified. Use Codex as the Studio assistant. The target workflow is to ask Codex about the connected device in natural language, apply a supported edit through Studio tools, and see the verified result in Studio.
 
-Finish mapping the fields needed by the kit and pattern editors before wiring up the browser controls. For each field, record the confirmed raw read, the decoded panel values, and any verified write and restore. The existing slot-addressed Tune and Decay operation is the first verified Studio write. Bulk uploads and hardware commits require their own verification.
+Build the editors around verified device operations. For each field, record the confirmed raw read, the decoded panel values, and any verified write and restore. The slot-addressed Tune and Decay operation is the first verified Studio write. Bulk uploads and hardware commits require their own verification.
 
 ## Resume after the 2026-11-29 session
 
@@ -74,7 +74,11 @@ Reselecting `Toned` restored its Tone ID and bytes 468–469. Compared with the 
 
 On 2026-11-29, the CLI verified kit 001 BD Tune **124 → 125 → 124** and Decay **0 → 1 → 0**. The full 1,312-byte kit matched the original after both restores. No kit selection or hardware WRITE was sent. The offline suite passed with 376 tests and 195 subtests, with 169 tests skipped. [Local hardware captures](backups/tr6s-studio-kit-edit-w6p2tl/)
 
-When the editor work resumes, connect the verified kit edit operation to the Studio interface and expose it to Codex through the Studio tool layer. Validate the same inspect, edit, and undo sequence through those entry points.
+Start the first six-track kit editor with `env PYTHONPATH=src python3 -m tr6s.server --kit-editor`. The browser and Codex share `kit.read_parameters` and `kit.edit_parameter`. Enter the panel kit number in the browser. Tool calls use the zero-based slot. An edit checks the last read value, sends the addressed parameter change, and verifies the whole kit. Undo uses the same operation with the before and after values reversed.
+
+The kit-editor mode uses ALSA sequencer access and leaves legacy raw MIDI monitoring off. Extend this verified path as more kit fields and pattern operations become available. Bring the live monitor onto a compatible transport before merging the editor with live Studio controls.
+
+In Chromium, the browser edited BD Tune from −32 to −31 and OH Decay from 127 to 128 on scratch kit 031. Independent kit dumps showed only the targeted byte changed. Each undo restored all 1,312 bytes. Live kit 001 matched its pre-test dump. [Hardware captures](backups/tr6s-studio-ui-cLG9JD/)
 
 ## Tone, Last Step, and Accent captures (2026-11-29)
 

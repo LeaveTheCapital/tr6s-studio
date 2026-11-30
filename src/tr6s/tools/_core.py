@@ -129,7 +129,8 @@ def _capture_for_undo(name: str, args: dict):
     because history failed would be worse.
     """
     spec = REGISTRY[name]
-    if not spec.get("mutates_device") or name.startswith("history."):
+    if (not spec.get("mutates_device") or name.startswith("history.")
+            or name == "kit.edit_parameter"):
         return
     kind = "kit" if name.startswith("kit.") else "pattern"
     raw = args.get("slot")

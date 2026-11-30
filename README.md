@@ -2,7 +2,7 @@
 
 This is a work-in-progress adaptation of [ideaCompany/tr8s-studio](https://github.com/ideaCompany/tr8s-studio) for the Roland TR-6S. The code snapshot comes from upstream commit `a62ae22c5f7816a75db61722fc006c536d4f096b` and retains its MIT license.
 
-The goal is a full TR-6S Studio with kit and pattern editing and Codex as the Studio assistant in place of upstream's Claude integration. See [the roadmap](next-plan.md#project-goal) for the current milestone.
+The goal is a fully featured Studio for the TR-6S's six instrument tracks (BD, SD, LT, HC, CH, OH), with kit and pattern editing, live controls, and Codex as the Studio assistant. See [the roadmap](next-plan.md#project-goal) for the current milestone.
 
 The first verified layer is read-only SysEx transport. The model ID is `00 00 00 6D`, and bulk reads return system 752 bytes, pattern 24,504 bytes, and kit 1,312 bytes on firmware 1.51 / revision 0BDE. The earlier larger sizes in the companion [TR-6S port notes](../oxi-e16-lua-scripts/docs/TR8S_STUDIO_PORT.md) came from an ALSA sequencer text-parser error; that parser has been corrected.
 
@@ -75,6 +75,16 @@ A same-day live SysEx session on kit slot 0 (no kit or pattern select; every pro
 
 ## Edit kit Tune and Decay
 
+To edit a kit in the browser, stop playback and start Studio in kit-editor mode.
+
+```sh
+env PYTHONPATH=src python3 -m tr6s.server --kit-editor
+```
+
+Open `http://127.0.0.1:8733` and load a kit by its panel number. The six rows show signed Tune and raw Decay values. Apply one field at a time. **Undo last kit edit** restores the last verified change in the current browser session if the device value still matches the edit. Codex can use the same operations through `kit_read_parameters` and `kit_edit_parameter` in the Studio MCP server.
+
+Use kit-editor mode on its own while editing. It uses the ALSA sequencer and keeps the legacy raw MIDI monitor off.
+
 Stop playback, then use `edit-kit` with a zero-based kit slot, a track, and an exact raw byte from 0 to 255. Slot 0 is kit 001 on the panel. Use `inspect-kit` to see the raw values before choosing an edit.
 
 ```sh
@@ -87,7 +97,7 @@ Each edit sends a single parameter message and checks the entire kit on readback
 
 ## Current limits
 
-TR-8S Studio's pattern and kit editors still use TR-8S offsets. Bulk writes, commits, sample uploads, and tone deletion are disabled in the transport. The web interface and the remaining tool commands have yet to be adapted and validated for the TR-6S.
+The verified kit-editor mode supports Tune and Decay. The inherited live and pattern workflows still need TR-6S adaptation. Bulk writes, commits, sample uploads, and tone deletion are disabled in the transport.
 
 See [the pattern capture plan](next-plan.md#resume-at-the-tr-6s) for the remaining mapping work. Kit tone selection remains a candidate. Native TR-6S CCs for tune, decay, and level edit the current kit on channel 10.
 

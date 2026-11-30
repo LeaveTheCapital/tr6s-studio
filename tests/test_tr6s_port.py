@@ -10,6 +10,7 @@ from tr6s.cli import main
 from tr6s.kit import Kit, KitError
 from tr6s.pattern import Pattern, PatternError
 from tr6s.sequencer import SequencerTransport
+from tr6s.tools import ToolError, call
 from tr6s.transport import (BLOB_SIZES, DT1, MODEL_TR6S, Transport,
                             TransportError, checksum, encode7, make_sysex,
                             unpack7)
@@ -87,6 +88,35 @@ class TR6SPortTests(unittest.TestCase):
                 with self.assertRaisesRegex(TransportError, "expected 7. No edit was sent"):
                     transport.edit_kit(0, "BD", "tune", 1, expect=7)
         send.assert_not_called()
+
+    def test_kit_tools_use_panel_values_and_undo_without_bulk_history(self):
+        baseline = bytearray(1312)
+        baseline[:16] = b"FM House".ljust(16)
+        baseline[390] = 124
+        kit = baseline.copy()
+        wire = SequencerTransport(port="24:0")
+
+        def send(message):
+            self.assertEqual(message[8:12], bytes((0x10, 30, 0x10, 0x04)))
+            kit[390] = message[12] * 16 + message[13]
+
+        with (patch("tr6s.tools.kit.SequencerTransport") as opener,
+              patch("tr6s.tools._core.device", side_effect=AssertionError("raw MIDI opened")),
+              patch.object(wire, "read_blob", side_effect=lambda kind, slot: bytes(kit)),
+              patch.object(wire, "_send", side_effect=send) as writes):
+            opener.return_value.__enter__.return_value = wire
+            read = call("kit.read_parameters", {"slot": 30})
+            self.assertEqual((read["panel"], read["name"]), (31, "FM House"))
+            self.assertEqual(list(read["tracks"]), ["BD", "SD", "LT", "HC", "CH", "OH"])
+            self.assertEqual(read["tracks"]["BD"]["tune"], -4)
+            target = {"slot": 30, "instrument": "BD", "parameter": "tune"}
+            edited = call("kit.edit_parameter", {**target, "value": 0, "expect": -4})
+            self.assertEqual((edited["before"], edited["after"], kit[390]), (-4, 0, 128))
+            with self.assertRaisesRegex(ToolError, "No edit was sent"):
+                call("kit.edit_parameter", {**target, "value": 1, "expect": -4})
+            call("kit.edit_parameter", {**target, "value": edited["before"], "expect": edited["after"]})
+            self.assertEqual(kit, baseline)
+            self.assertEqual(writes.call_count, 2)
 
     def test_readback_rejects_an_unrelated_change(self):
         before = bytes(1312)

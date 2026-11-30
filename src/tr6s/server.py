@@ -48,6 +48,7 @@ from .tools import close as _tool_close
 from .tools import close as tool_close
 from .tools import device as tool_device
 from .tools import schemas
+from .tools.kit import KIT_PARAMETER_TOOLS
 
 WEB = Path(__file__).parent / "web"
 DEFAULT_PORT = 8733
@@ -1774,6 +1775,7 @@ def _log_tool_change(source: str, name: str, args: dict, result):
 
 class Handler(BaseHTTPRequestHandler):
     server_version = "tr6s-studio"
+    kit_editor_only = False
 
     def log_message(self, fmt, *args):
         pass          # quiet; errors are reported explicitly
@@ -1856,13 +1858,14 @@ class Handler(BaseHTTPRequestHandler):
         p = self.path.split("?")[0]
         try:
             if p in ("/", "/index.html"):
-                return self._static("index.html")
+                return self._static("kit-editor.html" if self.kit_editor_only else "index.html")
             if p.startswith("/static/"):
                 return self._static(p[len("/static/"):])
             if p == "/api/state":
                 return self._json(STUDIO.state())
             if p == "/api/tools":
-                return self._json(schemas())
+                return self._json([schema for schema in schemas()
+                                   if (schema["name"] in KIT_PARAMETER_TOOLS) == self.kit_editor_only])
             if p == "/api/events":
                 return self._events()
             self._send(404, b"not found", "text/plain")
@@ -1902,6 +1905,10 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
         p = self.path.split("?")[0]
         try:
+            if self.kit_editor_only and p != "/api/tool":
+                return self._json({"error": "Only kit parameter tools are available"}, 404)
+            if self.kit_editor_only and self.headers.get_content_type() != "application/json":
+                return self._json({"error": "Expected an application/json request"}, 415)
             if p == "/api/upload":
                 # raw bytes, not JSON: handled before _body() would try to parse it
                 return self._upload()
@@ -1911,10 +1918,14 @@ class Handler(BaseHTTPRequestHandler):
                 args = body.get("args") or {}
                 if not name:
                     return self._json({"error": "missing 'name'"}, 400)
+                if (name in KIT_PARAMETER_TOOLS) != self.kit_editor_only:
+                    return self._json({"error": "Tool unavailable in this Studio mode"}, 400)
                 try:
                     result = tool_call(name, args)
                 except ToolError as e:
                     return self._json({"error": str(e)}, 400)
+                if self.kit_editor_only:
+                    return self._json({"result": result})
                 _log_tool_change("studio", name, args, result)
                 # a write may have changed what is on screen. A kit write
                 # changes the strips and the SOUND bar; without this the view
@@ -2104,17 +2115,7 @@ class Handler(BaseHTTPRequestHandler):
             self._json({"error": f"{type(e).__name__}: {e}"}, 500)
 
 
-def main(argv=None):
-    import argparse
-    ap = argparse.ArgumentParser(prog="tr6s-studio")
-    ap.add_argument("--port", type=int, default=DEFAULT_PORT)
-    ap.add_argument("--host", default="127.0.0.1")
-    ap.add_argument("--slot", default=None,
-                    help="pattern to show on startup, e.g. 8-07")
-    ap.add_argument("--offline", action="store_true",
-                    help="run against an in-memory TR-8S, with no hardware")
-    args = ap.parse_args(argv)
-
+def _start_legacy_studio(args):
     if args.offline:
         from . import demo
         demo.install()
@@ -2155,9 +2156,31 @@ def main(argv=None):
         except Exception as e:
             print(f"pattern: could not read {start_slot}: {e}", flush=True)
 
-    srv = ThreadingHTTPServer((args.host, args.port), Handler)
+
+class KitEditorHandler(Handler):
+    kit_editor_only = True
+
+
+def main(argv=None):
+    import argparse
+    ap = argparse.ArgumentParser(prog="tr6s-studio")
+    ap.add_argument("--port", type=int, default=DEFAULT_PORT)
+    ap.add_argument("--host", default="127.0.0.1")
+    ap.add_argument("--slot", default=None,
+                    help="pattern to show on startup in legacy mode, e.g. 8-07")
+    mode = ap.add_mutually_exclusive_group()
+    mode.add_argument("--offline", action="store_true",
+                      help="run against an in-memory TR-8S, with no hardware")
+    mode.add_argument("--kit-editor", action="store_true",
+                      help="edit TR-6S kit parameters over the ALSA sequencer")
+    args = ap.parse_args(argv)
+
+    if not args.kit_editor:
+        _start_legacy_studio(args)
+    handler = KitEditorHandler if args.kit_editor else Handler
+    srv = ThreadingHTTPServer((args.host, args.port), handler)
     srv.daemon_threads = True
-    print(f"\n  tr6s studio -> http://{args.host}:{args.port}\n", flush=True)
+    print(f"\n  tr6s studio -> http://{args.host}:{srv.server_port}\n", flush=True)
     try:
         srv.serve_forever()
     except KeyboardInterrupt:

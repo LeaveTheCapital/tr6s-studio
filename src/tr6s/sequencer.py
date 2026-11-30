@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import fcntl
 import os
 import re
 import subprocess
@@ -10,6 +11,7 @@ import time
 from pathlib import Path
 from typing import TypedDict
 
+from . import config
 from .kit import DECAY_RAW_OFFSETS, TRACKS, TUNE_RAW_OFFSETS
 from .transport import BLOB_SIZES, DT1, GET_OFFSETS, MAX_SLOT, TransportError, checksum, encode7, make_sysex, unpack7
 
@@ -70,24 +72,39 @@ class SequencerTransport:
         self._pending = bytearray()
 
     def __enter__(self):
-        self.process = subprocess.Popen(
-            ["stdbuf", "-oL", "aseqdump", "-p", self.port],
-            stdout=subprocess.PIPE, stderr=subprocess.PIPE,
-        )
-        os.set_blocking(self.process.stdout.fileno(), False)
-        time.sleep(0.05)
-        if self.process.poll() is not None:
-            raise TransportError(self.process.stderr.read().decode(errors="replace").strip())
+        self._session_lock = (config.data_dir() / "sequencer.lock").open("a")
+        try:
+            # Bulk replies do not identify their slot. Keep the full edit and
+            # its readback together, even across CLI and Studio processes.
+            fcntl.flock(self._session_lock, fcntl.LOCK_EX)
+            self.process = subprocess.Popen(
+                ["stdbuf", "-oL", "aseqdump", "-p", self.port],
+                stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+            )
+            os.set_blocking(self.process.stdout.fileno(), False)
+            time.sleep(0.05)
+            if self.process.poll() is not None:
+                raise TransportError(self.process.stderr.read().decode(errors="replace").strip())
+        except BaseException:
+            self.__exit__()
+            raise
         return self
 
     def __exit__(self, *_):
-        if self.process is not None:
-            self.process.terminate()
-            try:
-                self.process.wait(timeout=1)
-            except subprocess.TimeoutExpired:
-                self.process.kill()
-                self.process.wait()
+        try:
+            if self.process is not None:
+                self.process.terminate()
+                try:
+                    self.process.wait(timeout=1)
+                except subprocess.TimeoutExpired:
+                    self.process.kill()
+                    self.process.wait()
+                finally:
+                    self.process.stdout.close()
+                    self.process.stderr.close()
+                    self.process = None
+        finally:
+            self._session_lock.close()
 
     def _send(self, message: bytes):
         with tempfile.TemporaryDirectory(prefix="tr6s-midi-") as directory:

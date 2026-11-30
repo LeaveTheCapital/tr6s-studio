@@ -17,10 +17,58 @@ from ..melody import MelodyError
 from ..melody import read as melody_read
 from ..melody import write as melody_write
 from ..pattern import VARIATIONS, Pattern
+from ..sequencer import KIT_EDIT_PARAMETERS, SequencerTransport
 from ..tones import Catalog
+from ..transport import TransportError
 from ._core import (DEFAULT_KEYS, DEFAULT_LINE, REGISTRY, ToolError,
                     _library_dir, _slot, opt, tool)
 from ._core import device as _device_helper
+
+KIT_PARAMETER_TOOLS = ("kit.read_parameters", "kit.edit_parameter")
+
+
+@tool("kit.read_parameters", "Read Tune and Decay on all six tracks of a "
+      "TR-6S kit. Playback must be stopped.",
+      {"slot": {"type": "integer", "minimum": 0, "maximum": 127}})
+def kit_read_parameters(slot=None):
+    if type(slot) is not int:
+        raise ToolError("kit slot must be an integer from 0 to 127")
+    slot = _slot(slot, "kit")
+    try:
+        with SequencerTransport() as transport:
+            kit = Kit.from_bytes(transport.read_blob("kit", slot))
+    except (OSError, subprocess.SubprocessError, TransportError) as error:
+        raise ToolError(str(error)) from error
+    return {"slot": slot, "panel": slot + 1, "name": kit.name,
+            "tracks": {track: {"tune": kit.tune_raw(track) - 128,
+                               "decay": kit.decay_raw(track)} for track in TRACKS}}
+
+
+@tool("kit.edit_parameter", "Set one Tune or Decay panel value and verify the "
+      "whole kit. Playback must be stopped. Undo by setting the returned "
+      "before value with the returned after value as expect.",
+      {"slot": {"type": "integer", "minimum": 0, "maximum": 127},
+       "instrument": {"type": "string", "enum": TRACKS},
+       "parameter": {"type": "string", "enum": KIT_EDIT_PARAMETERS},
+       "value": {"type": "integer", "description": "Tune −128 to 127 or Decay 0 to 255"},
+       "expect": {"type": "integer", "description": "Previously read panel value"}},
+      mutates=True)
+def kit_edit_parameter(slot=None, instrument=None, parameter=None, value=None, expect=None):
+    if type(slot) is not int:
+        raise ToolError("kit slot must be an integer from 0 to 127")
+    slot = _slot(slot, "kit")
+    if instrument not in TRACKS or parameter not in KIT_EDIT_PARAMETERS:
+        raise ToolError("select a TR-6S track and Tune or Decay")
+    bias = 128 if parameter == "tune" else 0
+    if any(type(v) is not int or not 0 <= v + bias <= 255 for v in (value, expect)):
+        raise ToolError(f"{parameter} values must be integers from {-bias} to {255 - bias}")
+    try:
+        with SequencerTransport() as transport:
+            result = transport.edit_kit(slot, instrument, parameter, value + bias,
+                                        expect=expect + bias)
+    except (OSError, subprocess.SubprocessError, TransportError) as error:
+        raise ToolError(str(error)) from error
+    return {**result, "before": result["before"] - bias, "after": result["after"] - bias}
 
 @tool("kit.set_color",
       "Set an instrument's fader colour on the machine. The TR-8S lights each "
