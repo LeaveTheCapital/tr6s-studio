@@ -39,6 +39,7 @@ from ..melody import MelodyError
 from ..melody import read as melody_read
 from ..melody import write as melody_write
 from ..pattern import VARIATIONS, Pattern
+from ..sequencer import SequencerTransport
 from ..tones import Catalog
 
 REGISTRY: dict[str, dict] = {}
@@ -98,7 +99,7 @@ def close():
         _session = None
 
 
-def call(name: str, args: dict | None = None):
+def call(name: str, args: dict | None = None, *, transport: SequencerTransport | None = None):
     if name not in REGISTRY:
         raise ToolError(f"unknown tool {name!r}; available: {sorted(REGISTRY)}")
     fn = REGISTRY[name]["fn"]
@@ -107,13 +108,15 @@ def call(name: str, args: dict | None = None):
     accepts_any = any(p.kind is inspect.Parameter.VAR_KEYWORD
                       for p in sig.parameters.values())
     if not accepts_any:
-        unknown = set(args) - set(sig.parameters)
+        allowed = set(sig.parameters) - {"transport"}
+        unknown = set(args) - allowed
         if unknown:
-            allowed = sorted(k for k in sig.parameters)
             raise ToolError(
                 f"{name}: unexpected arguments {sorted(unknown)}; "
-                f"accepts {allowed}")
+                f"accepts {sorted(allowed)}")
     _capture_for_undo(name, args)
+    if transport is not None:
+        args["transport"] = transport
     try:
         return fn(**args)
     except (DeviceError, MelodyError, ValueError) as e:

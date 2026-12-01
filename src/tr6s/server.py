@@ -26,6 +26,7 @@ import queue
 import threading
 import time
 import traceback
+from functools import partial
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
@@ -42,6 +43,7 @@ from .fingerprint import Index, heard_set
 from .monitor import detect_edits
 from .midilog import MidiLog
 from .pattern import TRACKS, VARIATIONS, Pattern
+from .sequencer import SequencerTransport
 from .tools import REGISTRY, STUDIO_TOOLS, ToolError
 from .tools import call as tool_call
 from .tools import close as _tool_close
@@ -1775,6 +1777,7 @@ def _log_tool_change(source: str, name: str, args: dict, result):
 class Handler(BaseHTTPRequestHandler):
     server_version = "tr6s-studio"
     verified_studio = False
+    tool_transport: SequencerTransport | None = None
 
     def log_message(self, fmt, *args):
         pass          # quiet; errors are reported explicitly
@@ -1857,9 +1860,9 @@ class Handler(BaseHTTPRequestHandler):
         p = self.path.split("?")[0]
         try:
             if p in ("/", "/index.html"):
-                return self._static("kit-editor.html" if self.verified_studio else "index.html")
+                return self._static("studio.html" if self.verified_studio else "index.html")
             if self.verified_studio and p == "/patterns":
-                return self._static("pattern-preview.html")
+                return self._send(302, b"", "text/plain", {"Location": "/"})
             if p.startswith("/static/"):
                 return self._static(p[len("/static/"):])
             if p == "/api/tools":
@@ -1923,7 +1926,7 @@ class Handler(BaseHTTPRequestHandler):
                 if (name in STUDIO_TOOLS) != self.verified_studio:
                     return self._json({"error": "Tool unavailable in this Studio mode"}, 400)
                 try:
-                    result = tool_call(name, args)
+                    result = tool_call(name, args, transport=self.tool_transport)
                 except ToolError as e:
                     return self._json({"error": str(e)}, 400)
                 if self.verified_studio:
@@ -2118,26 +2121,14 @@ class Handler(BaseHTTPRequestHandler):
 
 
 def _start_legacy_studio(args):
-    if args.offline:
-        from . import demo
-        demo.install()
-        if args.slot is None:
-            args.slot = demo.default_slot()
-        print("device: OFFLINE -- an in-memory TR-8S. Edits go nowhere real.",
-              flush=True)
-
     ok = STUDIO.connect()
-    # the watchdog exists to re-open a physical port; offline there is none
-    if not args.offline:
-        STUDIO.start_watchdog()
+    STUDIO.start_watchdog()
     STUDIO.start_follower()
     STUDIO.start_after_stop_reader()
     STUDIO.start_listener()
     CHANGELOG.bind(config.data_dir() / "session-changelog.jsonl")
-    if not args.offline:
-        print(f"device: {'connected ' + str(STUDIO.info) if ok else STUDIO.info}",
-              flush=True)
-    if not ok and not args.offline:
+    print(f"device: {'connected ' + str(STUDIO.info) if ok else STUDIO.info}", flush=True)
+    if not ok:
         print("        (watchdog will keep retrying; the UI still loads)",
               flush=True)
     STUDIO.init_chat()
@@ -2162,6 +2153,10 @@ def _start_legacy_studio(args):
 class VerifiedStudioHandler(Handler):
     verified_studio = True
 
+    def __init__(self, *args, transport: SequencerTransport | None = None, **kwargs):
+        self.tool_transport = transport
+        super().__init__(*args, **kwargs)
+
 
 def main(argv=None):
     import argparse
@@ -2172,17 +2167,24 @@ def main(argv=None):
                     help="pattern to show on startup in legacy mode, e.g. 8-07")
     mode = ap.add_mutually_exclusive_group()
     mode.add_argument("--offline", action="store_true",
-                      help="run against an in-memory TR-8S, with no hardware")
+                      help="open the TR-6S Studio with in-memory fixtures")
     mode.add_argument("--kit-editor", action="store_true",
                       help="open the TR-6S Studio (the default)")
     mode.add_argument("--legacy", action="store_true",
                       help="open the inherited TR-8S Studio on hardware")
     args = ap.parse_args(argv)
 
-    legacy = args.offline or args.legacy or (args.slot is not None and not args.kit_editor)
-    if legacy:
+    legacy = args.legacy or (args.slot is not None and not (args.kit_editor or args.offline))
+    if args.offline:
+        from .offline import OfflineTransport
+
+        handler = partial(VerifiedStudioHandler, transport=OfflineTransport())
+        print("device: offline TR-6S fixtures", flush=True)
+    elif legacy:
         _start_legacy_studio(args)
-    handler = Handler if legacy else VerifiedStudioHandler
+        handler = Handler
+    else:
+        handler = VerifiedStudioHandler
     srv = ThreadingHTTPServer((args.host, args.port), handler)
     srv.daemon_threads = True
     print(f"\n  tr6s studio -> http://{args.host}:{srv.server_port}\n", flush=True)
@@ -2192,7 +2194,8 @@ def main(argv=None):
         print("\nshutting down")
     finally:
         srv.server_close()
-        tool_close()
+        if legacy:
+            tool_close()
     return 0
 
 

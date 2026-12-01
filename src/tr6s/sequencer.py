@@ -211,6 +211,11 @@ class SequencerTransport:
                               bytes(encode7(slot, 4) + encode7(1, 4)),
                               BLOB_SIZES[kind])
 
+    def _write_kit_parameter(self, slot: int, track: str, field: KitParameter,
+                             value: int):
+        self._send(make_sysex(DT1, (0x10, slot, 0x10 + TRACKS.index(track), field.address),
+                              divmod(value, 16)))
+
     def edit_kit(self, slot: int, track: str, parameter: str, value: int, *,
                  expect: int | None = None) -> KitEditResult:
         """Set one raw kit parameter and verify the edit by reading its slot."""
@@ -236,10 +241,8 @@ class SequencerTransport:
         if original == value:
             return result
 
-        message = make_sysex(DT1, (0x10, slot, 0x10 + TRACKS.index(track), field.address),
-                             divmod(value, 16))
         try:
-            self._send(message)
+            self._write_kit_parameter(slot, track, field, value)
             observed = self.read_blob("kit", slot)
         except (OSError, subprocess.SubprocessError, TransportError) as error:
             raise TransportError(

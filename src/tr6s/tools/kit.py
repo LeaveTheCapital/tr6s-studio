@@ -31,12 +31,12 @@ KIT_PARAMETER_TOOLS = ("kit.read_parameters", "kit.edit_parameter")
       "and Delay Send on all six tracks of a TR-6S kit. Gain and Pan are raw "
       "bytes. Playback must be stopped.",
       {"slot": {"type": "integer", "minimum": 0, "maximum": 127}})
-def kit_read_parameters(slot=None):
+def kit_read_parameters(slot=None, *, transport: SequencerTransport | None = None):
     if type(slot) is not int:
         raise ToolError("kit slot must be an integer from 0 to 127")
     slot = _slot(slot, "kit")
     try:
-        with SequencerTransport() as transport:
+        with (transport if transport is not None else SequencerTransport()) as transport:
             kit = Kit.from_bytes(transport.read_blob("kit", slot))
     except (OSError, subprocess.SubprocessError, TransportError) as error:
         raise ToolError(str(error)) from error
@@ -64,7 +64,8 @@ def kit_read_parameters(slot=None):
        "value": {"type": "integer", "description": "Tune −128 to 127, raw Gain 0 to 170, other parameters 0 to 255."},
        "expect": {"type": "integer", "description": "Value from kit.read_parameters"}},
       mutates=True)
-def kit_edit_parameter(slot=None, instrument=None, parameter=None, value=None, expect=None):
+def kit_edit_parameter(slot=None, instrument=None, parameter=None, value=None, expect=None,
+                       *, transport: SequencerTransport | None = None):
     if type(slot) is not int:
         raise ToolError("kit slot must be an integer from 0 to 127")
     slot = _slot(slot, "kit")
@@ -79,7 +80,7 @@ def kit_edit_parameter(slot=None, instrument=None, parameter=None, value=None, e
     if type(expect) is not int or not 0 <= expect + bias <= 255:
         raise ToolError(f"expect must be an integer from {-bias} to {255 - bias}")
     try:
-        with SequencerTransport() as transport:
+        with (transport if transport is not None else SequencerTransport()) as transport:
             result = transport.edit_kit(slot, instrument, parameter, value + bias,
                                         expect=expect + bias)
     except (OSError, subprocess.SubprocessError, TransportError) as error:

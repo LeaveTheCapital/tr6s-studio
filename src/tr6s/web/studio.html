@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en" data-theme="phosphor">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TR-6S Studio</title>
+  <link rel="stylesheet" href="/static/app.css">
+  <script src="/static/studio.js" defer></script>
+</head>
+<body>
+  <header class="bar">
+    <div class="brand"><span class="logo" aria-hidden="true">▚▞</span>TR-6S / STUDIO</div>
+  </header>
+
+  <main class="studio">
+    <section class="panel machine" aria-labelledby="pattern-title">
+      <div class="panel-head">
+        <h1 id="pattern-title">Pattern</h1>
+        <form class="slotpick" id="pattern-picker">
+          <label for="pattern-slot">Pattern slot</label>
+          <input id="pattern-slot" value="1-01" size="5" pattern="[1-8]-(0?[1-9]|1[0-6])"
+                 title="Enter a pattern slot from 1-01 to 8-16" spellcheck="false" autocomplete="off" required>
+          <button id="pattern-load">Load pattern</button>
+          <button type="button" id="pattern-refresh" disabled>Refresh pattern</button>
+        </form>
+      </div>
+      <p class="studio-status" id="studio-status" role="status">Stop TR-6S playback, then load a pattern slot to preview it and edit its kit.</p>
+      <div id="pattern-data" hidden>
+        <div class="ptn-meta">
+          <h2 id="m-name"></h2>
+          <span id="m-detail"></span>
+        </div>
+        <div class="variations" id="variations" role="group" aria-label="Variation"></div>
+        <div class="grid-wrap" tabindex="0" role="region" aria-label="Pattern grid">
+          <div role="table" aria-label="Step velocities" aria-describedby="pattern-caption">
+            <div class="ruler" id="ruler" role="row">
+              <span role="columnheader">Track</span>
+            </div>
+            <div class="grid" id="grid" role="rowgroup"></div>
+          </div>
+          <p id="pattern-caption">Step velocities · read-only preview</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="kit-panel" aria-labelledby="kit-name" hidden>
+      <div class="panel-head"><h2 id="kit-name"></h2></div>
+      <div class="strips" id="strips" role="group" aria-label="Instrument tracks"></div>
+      <fieldset id="kit-controls" disabled hidden>
+        <legend id="track-name"></legend>
+        <div class="studio-fields" id="kit-fields"></div>
+        <button id="kit-undo" type="button" disabled>Undo last kit edit</button>
+      </fieldset>
+    </section>
+  </main>
+</body>
+</html>

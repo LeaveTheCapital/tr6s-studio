@@ -83,13 +83,13 @@ Stop playback and start Studio on the machine connected to the TR-6S.
 env PYTHONPATH=src python3 -m tr6s.server
 ```
 
-Open `http://127.0.0.1:8733`. On **Kit**, load a kit by its panel number. All six tracks have Tune, Decay, Level, Gain, Pan, Reverb Send, and Delay Send. Gain and Pan use raw byte values. Apply one field at a time. **Undo last kit edit** restores the last verified change in the current tab if the device value still matches the edit. Selecting a kit on the panel can refresh its track levels from the physical faders.
+Open `http://127.0.0.1:8733` and load a pattern slot such as `1-01`. Studio reads the pattern and its assigned kit without selecting either on the TR-6S. Switch between variations A–H to preview step velocities for all six tracks.
 
-On **Patterns**, load a panel slot such as `1-01` and switch between variations A–H. The six-track grid previews raw velocities using the layout inferred from panel captures. The kit link opens the Kit page with the assigned kit number filled in. Loading either page reads the requested slot without selecting it on the device.
+Select an instrument strip to edit Tune, Decay, Level, Gain, Pan, Reverb Send, or Delay Send for that track. Gain and Pan use raw values. **Undo last kit edit** restores the last verified change in the current tab if the device value still matches the edit. Selecting a kit on the hardware can refresh its track levels from the physical faders.
 
 To expose the same operations to Codex, run `env PYTHONPATH=src python3 -m tr6s.mcp_server` from this checkout as a stdio MCP server. It exposes `kit_read_parameters`, `kit_edit_parameter`, and `pattern_read_preview`.
 
-Studio uses the ALSA sequencer. `--kit-editor` remains an alias for this interface. The inherited Studio is available through `--offline` for the demo or `--legacy` for its original hardware path.
+Studio uses the ALSA sequencer. Start it with `--offline` to try the same screen and edit an in-memory kit without a connected TR-6S. `--kit-editor` remains an alias for the default interface. `--legacy` opens the original upstream hardware path.
 
 Stop playback, then use `edit-kit` with a zero-based kit slot, a track, and an exact raw value. Gain accepts 0 to 170. The other controls accept 0 to 255. Slot 0 is kit 001 on the panel. Use `inspect-kit` to see the raw values before choosing an edit.
 
