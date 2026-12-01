@@ -2,23 +2,36 @@ const $ = (id) => document.getElementById(id);
 const TRACKS = ["BD", "SD", "LT", "HC", "CH", "OH"];
 const VARIATIONS = ["A", "B", "C", "D", "E", "F", "G", "H"];
 const SCALE_LABELS = { "8T": "8th triplet", "16T": "16th triplet", "16": "16th", "32": "32nd" };
+const CHAT_HISTORY_LIMIT = 12;
+const CHAT_ROLES = {
+  user: ["you", "You"],
+  assistant: ["bot", "Codex"],
+  edit: ["", "Verified kit edit"],
+  error: ["err", "Error"],
+};
 const state = {
   pattern: null,
   kit: null,
   variation: "A",
   track: "BD",
   lastEdit: null,
-  busy: false,
+  operation: null,
   needsRefresh: false,
+  chat: { view: null, history: [] },
 };
 
-async function tool(name, args) {
-  const response = await fetch("/api/tool", {
+async function post(path, body) {
+  const response = await fetch(path, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ name, args }),
+    body: JSON.stringify(body),
   });
   const data = await response.json().catch(() => null);
+  return { response, data };
+}
+
+async function tool(name, args) {
+  const { response, data } = await post("/api/tool", { name, args });
   if (!response.ok || data?.error) throw new Error(data?.error || `HTTP ${response.status}`);
   if (!data?.result) throw new Error("Studio returned an empty tool result.");
   return data.result;
@@ -80,16 +93,27 @@ function undoableEdit() {
 }
 
 function updateControls() {
-  const { busy, needsRefresh, pattern, kit } = state;
+  const { operation, needsRefresh, pattern, kit } = state;
+  const busy = operation !== null;
   const lastEdit = undoableEdit();
   $("pattern-load").disabled = $("pattern-slot").disabled = busy;
   $("pattern-refresh").disabled = busy || !pattern;
   $("kit-controls").disabled = busy || needsRefresh || !kit;
-  $("kit-undo").disabled = !lastEdit;
+  $("kit-undo").disabled = busy || needsRefresh || !lastEdit;
   $("kit-undo").title = lastEdit ? `Restore ${lastEdit.track} ${kit.parameters[lastEdit.parameter].label}` : "";
-  for (const button of document.querySelectorAll("#strips button")) {
+  for (const button of document.querySelectorAll("#variations button, #strips button")) {
     button.disabled = busy;
   }
+
+  $("chat-input").readOnly = busy || needsRefresh || !pattern;
+  $("chat-send").disabled = $("chat-input").readOnly || !$("chat-input").value.trim();
+  let chatStatus = "";
+  if (operation === "chat") chatStatus = "Waiting for Codex…";
+  else if (busy) chatStatus = "Waiting for Studio…";
+  else if (needsRefresh && pattern) chatStatus = "Refresh the pattern to continue.";
+  else if (!pattern) chatStatus = "Load a pattern to chat with Codex.";
+  else if (!kit) chatStatus = "Kit unavailable. You can ask Codex about the pattern.";
+  if ($("chat-status").textContent !== chatStatus) $("chat-status").textContent = chatStatus;
 }
 
 function renderFields() {
@@ -123,9 +147,9 @@ function renderFields() {
 }
 
 async function loadPattern(slot) {
-  if (state.busy) return;
+  if (state.operation) return;
   const previous = state.pattern;
-  state.busy = true;
+  state.operation = "load";
   state.kit = null;
   $("pattern-data").hidden = $("kit-panel").hidden = $("kit-controls").hidden = true;
   updateControls();
@@ -138,6 +162,13 @@ async function loadPattern(slot) {
     }
     state.pattern = pattern;
     renderPattern();
+    state.needsRefresh = false;
+    const view = `${pattern.slot}/${pattern.kit}`;
+    if (view !== state.chat.view) {
+      state.chat = { view, history: [] };
+      $("chat-log").replaceChildren();
+      $("chat-input").value = "";
+    }
   } catch (error) {
     state.pattern = null;
     $("pattern-data").hidden = true;
@@ -158,7 +189,6 @@ async function loadPattern(slot) {
       $("kit-name").textContent = `Kit ${panelKit} ${state.kit.name}`;
       renderFaders();
       renderFields();
-      state.needsRefresh = false;
       $("kit-panel").hidden = $("kit-controls").hidden = false;
       $("studio-status").textContent = `Pattern ${state.pattern.panel} and kit ${panelKit} loaded.`;
     } catch (error) {
@@ -166,27 +196,32 @@ async function loadPattern(slot) {
       $("studio-status").textContent = `Could not load kit ${panelKit}. ${error.message}`;
     }
   }
-  state.busy = false;
+  state.operation = null;
   updateControls();
 }
 
+function applyKitEdit(result, undo = false) {
+  const { track, parameter, after, changed } = result;
+  state.kit.tracks[track][parameter] = after;
+  if (track === state.track) $(`kit-${parameter}`).value = after;
+  if (undo) state.lastEdit = null;
+  else if (changed) state.lastEdit = result;
+  renderFaders();
+}
+
 async function edit(track, parameter, value, undo = false) {
-  const { kit, busy, needsRefresh } = state;
-  if (busy || needsRefresh || !kit) return;
+  const { kit, operation, needsRefresh } = state;
+  if (operation || needsRefresh || !kit) return;
   const expect = kit.tracks[track][parameter];
   const label = `${track} ${kit.parameters[parameter].label}`;
-  state.busy = true;
+  state.operation = "edit";
   updateControls();
   $("studio-status").textContent = `Verifying ${label}…`;
   try {
     const result = await tool("kit.edit_parameter", {
       slot: kit.slot, instrument: track, parameter, value, expect,
     });
-    kit.tracks[track][parameter] = result.after;
-    if (track === state.track) $(`kit-${parameter}`).value = result.after;
-    if (undo) state.lastEdit = null;
-    else if (result.changed) state.lastEdit = result;
-    renderFaders();
+    applyKitEdit(result, undo);
     $("studio-status").textContent = result.changed
       ? `${label} ${result.before} → ${result.after} verified.`
       : `${label} is already ${result.after}.`;
@@ -194,8 +229,84 @@ async function edit(track, parameter, value, undo = false) {
     state.needsRefresh = true;
     $("studio-status").textContent = `${error.message} Refresh the pattern before editing.`;
   } finally {
-    state.busy = false;
+    state.operation = null;
     updateControls();
+  }
+}
+
+function addChatMessage(role, text) {
+  const [kind, label] = CHAT_ROLES[role];
+  const message = document.createElement("div");
+  message.className = `msg ${kind}`;
+  const sender = document.createElement("strong");
+  sender.textContent = label;
+  message.append(sender, document.createTextNode(text));
+  const log = $("chat-log");
+  log.append(message);
+  log.scrollTop = log.scrollHeight;
+}
+
+async function sendChat() {
+  const { operation, needsRefresh, pattern, variation, kit, track, chat } = state;
+  const input = $("chat-input");
+  const message = input.value.trim();
+  if (operation || needsRefresh || !pattern || !message) return;
+  const restoreFocus = document.activeElement === $("chat-send");
+
+  state.operation = "chat";
+  input.value = "";
+  addChatMessage("user", message);
+  updateControls();
+  try {
+    const { response, data } = await post("/api/chat", {
+      message,
+      context: {
+        pattern_slot: pattern.slot,
+        variation,
+        kit_slot: kit?.slot ?? null,
+        track,
+        tracks: kit?.tracks ?? null,
+      },
+      history: chat.history,
+    });
+    if (!response.ok && response.status < 500 && data?.error) {
+      addChatMessage("error", data.error);
+      return;
+    }
+    if (!response.ok || typeof data?.reply !== "string" ||
+        !Array.isArray(data.edits) || !Array.isArray(data.errors) ||
+        typeof data.needs_refresh !== "boolean") {
+      throw new Error(data?.error || "Studio did not receive a complete chat result.");
+    }
+    state.needsRefresh = data.needs_refresh;
+    const reply = data.reply.trim();
+    if (reply) {
+      addChatMessage("assistant", reply);
+      const recentReply = Array.from(reply).slice(0, input.maxLength).join("");
+      chat.history = [...chat.history, { role: "user", text: message }, { role: "assistant", text: recentReply }]
+        .slice(-CHAT_HISTORY_LIMIT);
+    }
+    for (const result of data.edits) {
+      if (!kit || result.slot !== kit.slot ||
+          !Object.hasOwn(kit.tracks, result.track) || !Object.hasOwn(kit.parameters, result.parameter)) {
+        state.needsRefresh = true;
+        addChatMessage("error", "A verified kit edit could not be matched to the displayed kit.");
+        continue;
+      }
+      applyKitEdit(result);
+      const label = `${result.track} ${kit.parameters[result.parameter].label}`;
+      addChatMessage("edit", result.changed
+        ? `${label} ${result.before} → ${result.after}.`
+        : `${label} is already ${result.after}.`);
+    }
+    for (const error of data.errors) addChatMessage("error", error);
+  } catch (error) {
+    state.needsRefresh = kit !== null;
+    addChatMessage("error", error.message);
+  } finally {
+    state.operation = null;
+    updateControls();
+    if (restoreFocus && document.activeElement === document.body && !input.readOnly) input.focus();
   }
 }
 
@@ -215,6 +326,7 @@ for (const variation of VARIATIONS) {
   button.textContent = variation;
   button.setAttribute("aria-label", `Variation ${variation}`);
   button.addEventListener("click", () => {
+    if (state.operation) return;
     state.variation = variation;
     renderVariation();
   });
@@ -230,7 +342,7 @@ for (const track of TRACKS) {
   button.className = "ibtn";
   button.textContent = track;
   button.addEventListener("click", () => {
-    if (track === state.track) return;
+    if (state.operation || track === state.track) return;
     state.track = track;
     renderFaders();
     renderFields();
@@ -255,4 +367,9 @@ $("pattern-refresh").addEventListener("click", () => loadPattern(state.pattern.p
 $("kit-undo").addEventListener("click", () => {
   const lastEdit = undoableEdit();
   if (lastEdit) edit(lastEdit.track, lastEdit.parameter, lastEdit.before, true);
+});
+$("chat-input").addEventListener("input", updateControls);
+$("chat-form").addEventListener("submit", (event) => {
+  event.preventDefault();
+  sendChat();
 });

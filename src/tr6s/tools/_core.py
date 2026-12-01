@@ -29,6 +29,7 @@ import inspect
 import re
 import subprocess
 from pathlib import Path
+from typing import ContextManager
 
 from .. import config
 from ..device import Device, DeviceError, panel_to_slot, slot_to_panel
@@ -99,7 +100,8 @@ def close():
         _session = None
 
 
-def call(name: str, args: dict | None = None, *, transport: SequencerTransport | None = None):
+def call(name: str, args: dict | None = None, *,
+         transport: ContextManager[SequencerTransport] | None = None):
     if name not in REGISTRY:
         raise ToolError(f"unknown tool {name!r}; available: {sorted(REGISTRY)}")
     fn = REGISTRY[name]["fn"]

@@ -87,7 +87,11 @@ Open `http://127.0.0.1:8733` and load a pattern slot such as `1-01`. Studio read
 
 Select an instrument strip to edit Tune, Decay, Level, Gain, Pan, Reverb Send, or Delay Send for that track. Gain and Pan use raw values. **Undo last kit edit** restores the last verified change in the current tab if the device value still matches the edit. Selecting a kit on the hardware can refresh its track levels from the physical faders.
 
-To expose the same operations to Codex, run `env PYTHONPATH=src python3 -m tr6s.mcp_server` from this checkout as a stdio MCP server. It exposes `kit_read_parameters`, `kit_edit_parameter`, and `pattern_read_preview`.
+### Ask Codex in Studio
+
+Install the Codex CLI on the machine running Studio and sign in there. Open Studio through `http://127.0.0.1:8733` or `http://localhost:8733`. Load a pattern, then ask Codex to “turn BD Tune up one on this kit.” Codex receives the pattern, viewed variation, assigned kit, and selected track. Verified edits appear in the kit controls and can be undone there. To try the workflow with an in-memory kit, start Studio with `--offline`.
+
+To connect a separate Codex session, run `env PYTHONPATH=src python3 -m tr6s.mcp_server` from this checkout as a stdio MCP server. It exposes `kit_read_parameters`, `kit_edit_parameter`, and `pattern_read_preview`.
 
 Studio uses the ALSA sequencer. Start it with `--offline` to try the same screen and edit an in-memory kit without a connected TR-6S. `--kit-editor` remains an alias for the default interface. `--legacy` opens the original upstream hardware path.
 

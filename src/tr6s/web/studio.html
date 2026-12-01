@@ -13,7 +13,7 @@
   </header>
 
   <main class="studio">
-    <section class="panel machine" aria-labelledby="pattern-title">
+    <section class="panel machine" id="pattern-panel" aria-labelledby="pattern-title">
       <div class="panel-head">
         <h1 id="pattern-title">Pattern</h1>
         <form class="slotpick" id="pattern-picker">
@@ -51,6 +51,18 @@
         <div class="studio-fields" id="kit-fields"></div>
         <button id="kit-undo" type="button" disabled>Undo last kit edit</button>
       </fieldset>
+    </section>
+
+    <section class="panel chat studio-chat" id="chat-panel" aria-labelledby="chat-title">
+      <div class="panel-head"><h2 id="chat-title">Codex assistant</h2></div>
+      <div class="log" id="chat-log" role="log" aria-label="Conversation" tabindex="0"></div>
+      <p class="studio-status" id="chat-status" role="status">Load a pattern to chat with Codex.</p>
+      <form class="composer" id="chat-form">
+        <label for="chat-input">Message Codex</label>
+        <input id="chat-input" maxlength="4000" autocomplete="off"
+               aria-describedby="chat-status" required readonly>
+        <button id="chat-send" disabled>Send</button>
+      </form>
     </section>
   </main>
 </body>

@@ -51,6 +51,17 @@ class KitEditResult(TypedDict):
     changed: bool
 
 
+class KitValueConflict(TransportError):
+    def __init__(self, target: str, actual: int, expected: int):
+        self.actual = actual
+        self.expected = expected
+        super().__init__(f"{target} is {actual}, expected {expected}. No edit was sent")
+
+
+class KitVerificationError(TransportError):
+    pass
+
+
 def find_port() -> str:
     override = os.environ.get("TR6S_SEQ_PORT")
     if override:
@@ -235,7 +246,7 @@ class SequencerTransport:
         original = baseline[offset]
         target = f"kit slot {slot} {track} {parameter}"
         if expect is not None and original != expect:
-            raise TransportError(f"{target} is {original}, expected {expect}. No edit was sent")
+            raise KitValueConflict(target, original, expect)
         result: KitEditResult = {"slot": slot, "track": track, "parameter": parameter,
                                  "before": original, "after": value, "changed": original != value}
         if original == value:
@@ -245,7 +256,7 @@ class SequencerTransport:
             self._write_kit_parameter(slot, track, field, value)
             observed = self.read_blob("kit", slot)
         except (OSError, subprocess.SubprocessError, TransportError) as error:
-            raise TransportError(
+            raise KitVerificationError(
                 f"could not confirm {target} after attempting {original} → {value}. "
                 f"Inspect the kit to see its current value. {error}"
             ) from error
@@ -254,7 +265,7 @@ class SequencerTransport:
                          if i != offset and old != new]
         if observed[offset] != value or other_changes:
             extra = f" Other changed byte offsets: {other_changes}." if other_changes else ""
-            raise TransportError(
+            raise KitVerificationError(
                 f"could not verify {target}. Before: {original}, requested: {value}, "
                 f"observed: {observed[offset]}.{extra}"
             )

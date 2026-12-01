@@ -7,6 +7,7 @@ import re
 import subprocess
 import wave
 from pathlib import Path
+from typing import ContextManager
 
 from .. import config
 from ..device import Device, DeviceError, panel_to_slot, slot_to_panel
@@ -17,7 +18,7 @@ from ..melody import MelodyError
 from ..melody import read as melody_read
 from ..melody import write as melody_write
 from ..pattern import VARIATIONS, Pattern
-from ..sequencer import KIT_EDIT_PARAMETERS, KIT_PARAMETERS, SequencerTransport
+from ..sequencer import KIT_EDIT_PARAMETERS, KIT_PARAMETERS, KitValueConflict, SequencerTransport
 from ..tones import Catalog
 from ..transport import TransportError
 from ._core import (DEFAULT_KEYS, DEFAULT_LINE, REGISTRY, ToolError,
@@ -31,7 +32,7 @@ KIT_PARAMETER_TOOLS = ("kit.read_parameters", "kit.edit_parameter")
       "and Delay Send on all six tracks of a TR-6S kit. Gain and Pan are raw "
       "bytes. Playback must be stopped.",
       {"slot": {"type": "integer", "minimum": 0, "maximum": 127}})
-def kit_read_parameters(slot=None, *, transport: SequencerTransport | None = None):
+def kit_read_parameters(slot=None, *, transport: ContextManager[SequencerTransport] | None = None):
     if type(slot) is not int:
         raise ToolError("kit slot must be an integer from 0 to 127")
     slot = _slot(slot, "kit")
@@ -65,7 +66,7 @@ def kit_read_parameters(slot=None, *, transport: SequencerTransport | None = Non
        "expect": {"type": "integer", "description": "Value from kit.read_parameters"}},
       mutates=True)
 def kit_edit_parameter(slot=None, instrument=None, parameter=None, value=None, expect=None,
-                       *, transport: SequencerTransport | None = None):
+                       *, transport: ContextManager[SequencerTransport] | None = None):
     if type(slot) is not int:
         raise ToolError("kit slot must be an integer from 0 to 127")
     slot = _slot(slot, "kit")
@@ -83,6 +84,11 @@ def kit_edit_parameter(slot=None, instrument=None, parameter=None, value=None, e
         with (transport if transport is not None else SequencerTransport()) as transport:
             result = transport.edit_kit(slot, instrument, parameter, value + bias,
                                         expect=expect + bias)
+    except KitValueConflict as error:
+        raise ToolError(
+            f"Kit {slot + 1:03d} {instrument} {field.label} is {error.actual - bias}, "
+            f"expected {error.expected - bias}. No edit was sent"
+        ) from error
     except (OSError, subprocess.SubprocessError, TransportError) as error:
         raise ToolError(str(error)) from error
     return {**result, "before": result["before"] - bias, "after": result["after"] - bias}

@@ -57,7 +57,7 @@ def test_offline_studio_reads_edits_and_undoes_through_http():
 
             status, body = call("kit.edit_parameter", **target, value=before + 2, expect=before)
             assert status == 400
-            assert "No edit was sent" in body["error"]
+            assert f"BD Tune is {before + 1}, expected {before}. No edit was sent" in body["error"]
             assert transport.read_blob("kit", slot) == expected
 
             status, body = call("kit.edit_parameter", **target, value=edit["before"], expect=edit["after"])

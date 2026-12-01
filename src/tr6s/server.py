@@ -14,7 +14,7 @@ Routes
     GET  /api/events            SSE stream: transport, pattern, chat events
     GET  /api/tools             tool schemas
     POST /api/tool              {name, args} -> result
-    POST /api/chat              {message} -> {reply}; progress arrives via SSE
+    POST /api/chat              Verified Studio turn; legacy chat progress arrives via SSE
     POST /api/select            {slot} -> read that pattern and cache it
 """
 
@@ -28,6 +28,7 @@ import time
 import traceback
 from functools import partial
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from ipaddress import ip_address
 from pathlib import Path
 
 from . import config
@@ -53,6 +54,7 @@ from .tools import schemas
 
 WEB = Path(__file__).parent / "web"
 DEFAULT_PORT = 8733
+MAX_CHAT_BODY = 256 * 1024
 
 
 class Hub:
@@ -1910,6 +1912,8 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
         p = self.path.split("?")[0]
         try:
+            if self.verified_studio and p == "/api/chat":
+                return self._verified_chat()
             if self.verified_studio and p != "/api/tool":
                 return self._json({"error": "Only TR-6S Studio tools are available"}, 404)
             if self.verified_studio and self.headers.get_content_type() != "application/json":
@@ -2156,6 +2160,56 @@ class VerifiedStudioHandler(Handler):
     def __init__(self, *args, transport: SequencerTransport | None = None, **kwargs):
         self.tool_transport = transport
         super().__init__(*args, **kwargs)
+
+    def _local_chat_origin(self) -> bool:
+        hosts = self.headers.get_all("Host", [])
+        origins = self.headers.get_all("Origin", [])
+        if len(hosts) != 1 or len(origins) != 1:
+            return False
+        authority = hosts[0].lower()
+        host = re.fullmatch(r"(localhost|[0-9.]+|\[::1\])(?::([0-9]{1,5}))?", authority)
+        if host is None or origins[0] != f"http://{authority}":
+            return False
+        try:
+            address, port = host.groups()
+            return (ip_address(self.client_address[0]).is_loopback
+                    and (address == "localhost" or ip_address(address.strip("[]")).is_loopback)
+                    and (port is None or 0 < int(port) <= 65535))
+        except ValueError:
+            return False
+
+    def _verified_chat(self):
+        from .studio_chat import ChatRequest, chat
+
+        if not self._local_chat_origin():
+            return self._json({"error": "Open Studio on localhost to use Codex chat."}, 403)
+        if self.headers.get_content_type() != "application/json":
+            return self._json({"error": "Expected an application/json request"}, 415)
+        sizes = self.headers.get_all("Content-Length", [])
+        if len(sizes) != 1 or not re.fullmatch(r"[0-9]+", sizes[0]) or "Transfer-Encoding" in self.headers:
+            return self._json({"error": "Expected one JSON request body with a Content-Length."}, 400)
+        if len(sizes[0]) > 10 or int(sizes[0]) > MAX_CHAT_BODY:
+            return self._json({"error": "Chat request is too large."}, 413)
+        size = int(sizes[0])
+        socket_timeout = self.connection.gettimeout()
+        try:
+            self.connection.settimeout(5)
+            payload = self.rfile.read(size)
+        except OSError:
+            return self._json({"error": "Could not read the chat request."}, 400)
+        finally:
+            self.connection.settimeout(socket_timeout)
+        try:
+            if len(payload) != size:
+                raise ValueError
+            body = json.loads(payload.decode("utf-8"))
+        except (ValueError, RecursionError):
+            return self._json({"error": "Invalid JSON chat request."}, 400)
+        try:
+            request = ChatRequest.parse(body)
+        except ValueError as error:
+            return self._json({"error": str(error)}, 400)
+        return self._json(chat(request, transport=self.tool_transport))
 
 
 def main(argv=None):

@@ -6,6 +6,7 @@ import inspect
 import re
 import subprocess
 from pathlib import Path
+from typing import ContextManager
 
 from .. import config
 from ..device import Device, DeviceError, panel_to_slot, slot_to_panel
@@ -31,7 +32,7 @@ PATTERN_PREVIEW_TOOL = "pattern.read_preview"
       "and a read-only A–H velocity preview based on the captured six-track layout.",
       {"slot": {"type": ["integer", "string"],
                 "description": "Zero-based slot 0..127 or a panel pattern such as 1-01"}})
-def pattern_read_preview(slot=None, *, transport: SequencerTransport | None = None):
+def pattern_read_preview(slot=None, *, transport: ContextManager[SequencerTransport] | None = None):
     if type(slot) not in (int, str):
         raise ToolError("select a zero-based pattern slot or a panel pattern such as 1-01")
     slot = _slot(slot)
