@@ -6,17 +6,26 @@ Build a fully featured TR-6S Studio by porting [`ideaCompany/tr8s-studio`](https
 
 Build the editors around verified device operations. For each field, record the confirmed raw read, the decoded panel values, and any verified write and restore. The slot-addressed Tune and Decay operation is the first verified Studio write. Bulk uploads and hardware commits require their own verification.
 
-## Resume kit 031 captures (2026-11-30)
+## Studio port commit plan (2026-12-01)
 
-Use scratch kit 031 (`FM House`, CLI slot 30). Keep playback stopped and leave WRITE untouched. The [last dump](backups/tr6s-lt-filter-20261130-9xbRMx/kit-031-sd-inst-fx-saturator-type-sense-gain-batch.bin) still contains the four SD Saturator edits below. The owner plans to restore them in the next session.
+Port the inherited Studio in `src/tr6s/web/index.html`, `app.js`, and `app.css`. Use the six-track sequencer tools already in the working tree for reads and verified kit edits. The target is one view where the performer can see the pattern and kit, make changes through the grid or selected track, and ask Codex to apply an edit that appears in the same view. The upstream reference checkout is `../tr8s-studio` at `a62ae22`. Broader panel mapping can wait.
 
-1. In SD INST Edit, restore **Post2Type** to **HSV**, **Post3Type** to **PKG**, **Sense** to **−48 dB**, and **PostGain** to **0 dB**.
-2. Set **PreType** from **THRU** to **LSV**. Record **PreGain**, then turn it up one VALUE click. Report both PreGain values and leave the two edits in place for a single kit dump.
-3. Compare with the last dump. Account for the four restores and the two new edits. Then restore PreGain first and PreType second.
+1. **Put the pattern and kit in the inherited Studio.** Adapt its grid, A–H tabs, instrument strips, and slot picker to the TR-6S. Open a pattern and its assigned kit without selecting either on the hardware. Move the seven verified kit controls and undo into the selected track. Replace the separate Kit and Patterns pages when those flows work together. Build offline fixtures from TR-6S blobs. The current inherited `--offline` demo exits while constructing a pattern because it uses the disabled `Pattern.shuffle` setter, so fix the demo fixture path in this stage. Verify that Chromium opens `1-01`, shows all six tracks and 16 steps, switches to H, and applies and undoes one kit edit on a fixture.
+2. **Connect Codex to the Studio chat panel.** Send the pattern slot, viewed variation, assigned kit, and selected track with each turn. Share the verified tools between the panel and the MCP server. Keep the expected-value check and full-kit readback on writes. Refresh the grid or strip from the tool result after the turn. Verify that “turn BD Tune up one on this kit” resolves to the displayed kit, changes one byte, and shows the confirmed value in Studio. Test playback and stale-value errors through the same chat flow.
+3. **Follow the TR-6S during playback.** Adapt the existing MIDI monitor and event stream to the Pi’s ALSA sequencer routes. Show Start, Continue, Stop, clock, and the playhead. Follow pattern selection once a captured TR-6S MIDI event identifies it. Let the performer choose the initial slot. Defer slot reads until Stop. Verify that a real playback run moves the playhead and that a panel pattern change refreshes the correct six-track view after Stop.
+4. **Enable direct step editing.** Use an explicitly designated disposable pattern. Back up the 24,504-byte blob, change one captured velocity offset, read it back, and restore the full original blob byte for byte. Once that round trip is proven, expose the same narrow operation to the grid, undo, and Codex. Verify that a single click and a Codex request each change only their target step, and that undo restores it. Enable edits during playback only after a separate hardware test confirms the write and its audible result. Hardware WRITE, fills, motion, and tone swaps can follow independently.
+
+Run the offline suite and the stage’s behavior check before each commit. The first three stages can proceed while the disposable pattern slot is being arranged. The current separate editor and preview are documented under [Use TR-6S Studio](README.md#use-tr-6s-studio).
+
+## Kit 031 capture handoff (2026-12-01)
+
+Use scratch kit 031 (`FM House`, CLI slot 30). Keep playback stopped and leave WRITE untouched. The December 1 baseline confirmed that SD Saturator Post2Type, Post3Type, Sense, and PostGain had returned to HSV, PKG, −48 dB, and 0 dB. [December 1 baseline](backups/tr6s-lt-filter-20261130-9xbRMx/kit-031-resume-2026-12-01T08-18-06-288Z.bin)
+
+The owner confirmed restoring SD Saturator PreGain to 0 dB and PreType to THRU on the panel.
 
 Use panel confirmation after routine restores. For a batch, record the exact before and after values and use distinct click counts where possible. Isolate a control in a separate capture if the batch diff is ambiguous.
 
-The owner chose to keep BD Tune at raw 26 and BD Morph at +10 (raw 138). Kit Delay Level remains at raw 2 and LT Tune at raw 25. Use the latest kit dump so these values do not appear as new changes.
+After kit 031 was selected on December 1, the baseline read raw 0 for Kit Delay Level, 96 for BD Tune, 0 for BD Morph, and 62 for LT Tune. LT and CH Level read 198 and 243. Use this baseline for the current batch.
 
 ## Kit 031 panel captures (2026-11-30)
 
@@ -66,7 +75,9 @@ The first FX record byte read 8 at byte 960 with BD set to L BOOST and 13 at byt
 | BD L BOOST Frequency | 966 | 128 → 129 | 128 → 129 | [Frequency](backups/tr6s-lt-filter-20261130-9xbRMx/kit-031-bd-inst-fx-l-frequency-129.bin) |
 | SD Saturator Drive | 997 | 11 → 12 dB | 11 → 12 | [Drive](backups/tr6s-lt-filter-20261130-9xbRMx/kit-031-sd-inst-fx-saturator-drive-12.db.bin) |
 | SD Saturator PreType | 998 | THRU → LPF | 0 → 1 | [PreType](backups/tr6s-lt-filter-20261130-9xbRMx/kit-031-sd-inst-fx-saturator-pretype-lpf.bin) |
+| SD Saturator PreType | 998 | THRU → LSV | 0 → 3 | [December 1 batch](backups/tr6s-lt-filter-20261130-9xbRMx/kit-031-sd-inst-fx-saturator-pretype-lsv-pregain-plus-one.bin) |
 | SD Saturator PreFreq | 999 | 55.6 → 57.1 Hz | 39 → 40 | [PreFreq](backups/tr6s-lt-filter-20261130-9xbRMx/kit-031-sd-inst-fx-saturator-prefreq-57p1.bin) |
+| SD Saturator PreGain | 1000 | 0 → +1 dB | 24 → 25 | December 1 batch |
 | SD Saturator Post1Type | 1001 | LSV → HSV | 3 → 4 | [Post1Type](backups/tr6s-lt-filter-20261130-9xbRMx/kit-031-sd-inst-fx-saturator-post1type-hsv.bin) |
 | SD Saturator Post1Freq | 1002 | 201 → 206 Hz | 88 → 89 | [Post1Freq](backups/tr6s-lt-filter-20261130-9xbRMx/kit-031-sd-inst-fx-saturator-post1freq-206.bin) |
 | SD Saturator Post1Gain | 1003 | −1, 0, +1 dB | 23, 24, 25 | [−1 dB](backups/tr6s-lt-filter-20261130-9xbRMx/kit-031-sd-inst-fx-saturator-post1gain-minus-one.bin), [+1 dB](backups/tr6s-lt-filter-20261130-9xbRMx/kit-031-sd-inst-fx-saturator-post1gain-plus-one.bin) |
@@ -80,7 +91,7 @@ The first FX record byte read 8 at byte 960 with BD set to L BOOST and 13 at byt
 | SD Saturator Sense | 1011 | −48 → −43 dB | 12 → 7 | Type, Sense, and PostGain batch |
 | SD Saturator PostGain | 1012 | 0 → +2 dB | 48 → 50 | Type, Sense, and PostGain batch |
 
-The measured Post1Gain, Post2Gain, and Post3Gain values fit `raw = gain in dB + 24`. Sense moved in the opposite direction from the displayed value. PreGain still needs a panel capture.
+The measured PreGain, Post1Gain, Post2Gain, and Post3Gain values fit `raw = gain in dB + 24`. Sense moved in the opposite direction from the displayed value. The December 1 batch changed only bytes 998 and 1000.
 
 ## Resume after the 2026-11-29 session
 

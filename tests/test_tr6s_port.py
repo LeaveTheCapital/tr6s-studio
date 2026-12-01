@@ -129,3 +129,46 @@ class TR6SPortTests(unittest.TestCase):
                 with self.assertRaisesRegex(TransportError, r"observed: 129.*\[392\]"):
                     transport.edit_kit(0, "BD", "tune", 129)
         send.assert_called_once()
+
+    def test_new_kit_parameters_read_and_restore_the_addressed_byte(self):
+        cases = (
+            ("SD", "level", 444, (0x11, 0x08), 254, 255),
+            ("BD", "gain", 393, (0x10, 0x0A), 81, 80),
+            ("LT", "pan", 498, (0x12, 0x0C), 127, 126),
+            ("HC", "reverb_send", 551, (0x13, 0x0E), 252, 255),
+            ("OH", "delay_send", 656, (0x15, 0x10), 224, 223),
+        )
+        for track, parameter, offset, address, original, changed in cases:
+            with self.subTest(parameter=parameter):
+                before = bytearray(1312)
+                before[offset] = original
+                after = before.copy()
+                after[offset] = changed
+                wire = SequencerTransport(port="24:0")
+                request = {"slot": 30, "instrument": track, "parameter": parameter}
+                with (patch("tr6s.tools.kit.SequencerTransport") as opener,
+                      patch.object(wire, "read_blob", side_effect=map(bytes, (
+                          before, before, after, after, before,
+                      ))), patch.object(wire, "_send") as send):
+                    opener.return_value.__enter__.return_value = wire
+                    read = call("kit.read_parameters", {"slot": 30})
+                    self.assertEqual(read["tracks"][track][parameter], original)
+                    edited = call("kit.edit_parameter", {
+                        **request, "value": changed, "expect": original,
+                    })
+                    self.assertEqual((edited["before"], edited["after"]), (original, changed))
+                    call("kit.edit_parameter", {
+                        **request, "value": edited["before"], "expect": edited["after"],
+                    })
+                self.assertEqual([entry.args[0] for entry in send.call_args_list], [
+                    make_sysex(DT1, (0x10, 30, *address), divmod(raw, 16))
+                    for raw in (changed, original)
+                ])
+
+    def test_gain_rejects_values_above_its_raw_range(self):
+        request = {"slot": 30, "instrument": "BD", "parameter": "gain",
+                   "value": 171, "expect": 81}
+        with patch("tr6s.tools.kit.SequencerTransport") as transport:
+            with self.assertRaisesRegex(ToolError, "0 to 170"):
+                call("kit.edit_parameter", request)
+        transport.assert_not_called()

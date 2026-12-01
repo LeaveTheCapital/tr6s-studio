@@ -3,14 +3,14 @@ const kitNumber = document.getElementById("kit-number");
 const loadButton = document.getElementById("kit-load");
 const controls = document.getElementById("kit-controls");
 const nameLabel = document.getElementById("kit-name");
-const trackRows = document.getElementById("kit-tracks");
+const parameterTables = document.querySelectorAll(".kit-parameters");
 const undoButton = document.getElementById("kit-undo");
 const status = document.getElementById("kit-status");
 
-const parameters = {
-  tune: { label: "Tune", min: -128, max: 127 },
-  decay: { label: "Decay", min: 0, max: 255 },
-};
+const requestedKit = new URLSearchParams(window.location.search).get("kit");
+if (/^\d{1,3}$/.test(requestedKit) && requestedKit >= 1 && requestedKit <= 128) {
+  kitNumber.value = Number(requestedKit);
+}
 
 let kit = null;
 let lastEdit = null;
@@ -33,36 +33,52 @@ function updateControls() {
   kitNumber.disabled = busy;
   controls.hidden = kit === null;
   controls.disabled = busy || needsReload;
-  undoButton.disabled = !lastEdit || lastEdit.slot !== kit?.slot;
+  undoButton.disabled = !lastEdit || lastEdit.slot !== kit?.slot ||
+    kit.tracks[lastEdit.track][lastEdit.parameter] !== lastEdit.after;
 }
 
 function renderTracks() {
   nameLabel.textContent = `${String(kit.panel).padStart(3, "0")} ${kit.name}`;
-  trackRows.replaceChildren();
-  for (const [track, values] of Object.entries(kit.tracks)) {
-    const row = trackRows.insertRow();
-    const heading = document.createElement("th");
-    heading.scope = "row";
-    heading.textContent = track;
-    row.append(heading);
-    for (const [parameter, { label, min, max }] of Object.entries(parameters)) {
-      const cell = row.insertCell();
-      const input = document.createElement("input");
-      input.id = `kit-${track}-${parameter}`;
-      input.type = "number";
-      input.min = min;
-      input.max = max;
-      input.required = true;
-      input.value = values[parameter];
-      input.setAttribute("aria-label", `${track} ${label}`);
-      const apply = document.createElement("button");
-      apply.type = "button";
-      apply.textContent = "Apply";
-      apply.setAttribute("aria-label", `Apply ${track} ${label}`);
-      apply.addEventListener("click", () => {
-        if (input.reportValidity()) edit(track, parameter, input.valueAsNumber);
-      });
-      cell.append(input, apply);
+  for (const table of parameterTables) {
+    const fields = Object.entries(kit.parameters).filter(([, field]) => field.group === table.dataset.group);
+    table.tHead.replaceChildren();
+    const headers = table.tHead.insertRow();
+    for (const label of ["Track", ...fields.map(([, field]) => field.label)]) {
+      const heading = document.createElement("th");
+      heading.scope = "col";
+      heading.textContent = label;
+      headers.append(heading);
+    }
+    const trackRows = table.tBodies[0];
+    trackRows.replaceChildren();
+    for (const [track, values] of Object.entries(kit.tracks)) {
+      const row = trackRows.insertRow();
+      const heading = document.createElement("th");
+      heading.scope = "row";
+      heading.textContent = track;
+      row.append(heading);
+      for (const [parameter, { label, min, max }] of fields) {
+        const cell = row.insertCell();
+        const input = document.createElement("input");
+        input.id = `kit-${track}-${parameter}`;
+        input.type = "number";
+        input.min = min;
+        input.max = max;
+        input.required = true;
+        input.value = values[parameter];
+        input.setAttribute("aria-label", `${track} ${label}`);
+        const apply = document.createElement("button");
+        apply.type = "button";
+        apply.textContent = "Apply";
+        apply.setAttribute("aria-label", `Apply ${track} ${label}`);
+        apply.addEventListener("click", () => {
+          if (input.reportValidity()) edit(track, parameter, input.valueAsNumber);
+        });
+        input.addEventListener("keydown", (event) => {
+          if (event.key === "Enter") apply.click();
+        });
+        cell.append(input, apply);
+      }
     }
   }
 }
@@ -93,7 +109,7 @@ async function edit(track, parameter, value, undo = null) {
   const expect = undo ? undo.after : kit.tracks[track][parameter];
   busy = true;
   updateControls();
-  const label = `${track} ${parameters[parameter].label}`;
+  const label = `${track} ${kit.parameters[parameter].label}`;
   status.textContent = `Verifying ${label}…`;
   try {
     const result = await tool("kit.edit_parameter", {

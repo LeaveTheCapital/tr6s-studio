@@ -5,6 +5,11 @@ This note records which parts of
 carried over to the TR-6S, which parts were verified on the local TR-6S, and
 which remain unsafe assumptions.
 
+The browser port now uses the TR-6S sequencer path for six-track kit editing
+and a read-only pattern preview. See the [Studio instructions](../README.md#use-tr-6s-studio)
+for the supported controls and launch command. The protocol notes below record
+the original transfer and offset tests.
+
 Sources inspected:
 
 - `ideaCompany/tr8s-studio` commit

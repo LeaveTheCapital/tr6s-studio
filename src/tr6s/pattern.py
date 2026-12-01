@@ -163,7 +163,7 @@ def _hex_bytes(values: list[int]) -> str:
 
 @dataclass
 class Pattern:
-    """A TR-6S pattern blob. Header reads are provisional TR-8S candidates."""
+    """A TR-6S pattern blob."""
 
     raw: bytearray = field(repr=False)
 
@@ -265,6 +265,18 @@ class Pattern:
         return cls._step_offset(blk, MOTION_TUNE_LANE_BASE + TRACKS.index(inst), step)
 
     # -------------------------------------------------------------- steps
+
+    def preview_velocities(self) -> dict[str, dict[str, list[int]]]:
+        """Read the six velocity lanes using the layout inferred from panel captures."""
+        variations = {}
+        for block, variation in enumerate(VARIATIONS):
+            start = HEADER + block * BLOCK + TRACK_BASE
+            lanes = {}
+            for index, track in enumerate(TRACKS):
+                lane = start + index * TRACK_STRIDE
+                lanes[track] = list(self.raw[lane:lane + TRACK_STRIDE:STEP_STRIDE])
+            variations[variation] = lanes
+        return variations
 
     def get_steps(self, variation, inst: str) -> str:
         blk = self._blk(variation)

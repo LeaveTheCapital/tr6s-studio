@@ -95,6 +95,14 @@ body {
   color: var(--fg-bright); text-shadow: var(--glow);
   white-space: nowrap;
 }
+.studio-nav { display: flex; gap: 4px; }
+.studio-nav a {
+  padding: 5px 8px; color: var(--fg); text-decoration: none;
+  border: 1px solid transparent; border-radius: var(--radius);
+}
+.studio-nav a:hover, .studio-nav a[aria-current="page"] {
+  color: var(--fg-bright); background: var(--bg-sunken); border-color: var(--grid-line);
+}
 .logo { color: var(--accent); margin-right: 6px; }
 .dim { color: var(--fg-dim); }
 
@@ -131,7 +139,7 @@ main {
 
 .kit-editor {
   display: block;
-  width: min(100%, 700px);
+  width: min(100%, 880px);
   margin-inline: auto;
   overflow: auto;
 }
@@ -168,6 +176,29 @@ main {
   padding: 6px 4px;
 }
 .kit-parameters td button { margin-left: 4px; }
+.kit-table-scroll { overflow-x: auto; }
+
+#pattern-status, #pattern-data { margin: 0 12px 12px; }
+.pattern-details { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 4px; }
+.pattern-details a { color: var(--accent); }
+.pattern-variations {
+  display: flex; flex-wrap: wrap; gap: 6px; margin-block: 14px 10px;
+}
+.pattern-variations button { min-width: 34px; }
+.pattern-variations button[aria-pressed="true"] {
+  color: var(--bg); background: var(--accent); border-color: var(--accent);
+}
+.pattern-grid { width: 100%; border-collapse: separate; border-spacing: 3px; }
+.pattern-grid caption { text-align: left; margin-bottom: 3px; }
+.pattern-grid th, .pattern-grid td { padding: 5px; text-align: center; }
+.pattern-grid td {
+  min-width: 30px; color: var(--fg-dim); background: var(--bg-sunken);
+  border: 1px solid var(--grid-line); border-radius: var(--radius);
+}
+.pattern-grid td:nth-child(4n + 2) { border-left-color: var(--fg-dim); }
+.pattern-grid td.has-step {
+  color: var(--fg-bright); background: var(--grid-line); border-color: var(--accent-2);
+}
 
 .panel {
   background: var(--bg-panel);

@@ -75,19 +75,23 @@ A later 2026-11-18 session, with the TR-6S already on kit 0 and no kit/pattern s
 
 A same-day live SysEx session on kit slot 0 (no kit or pattern select; every probe restored; final kit 0 matched the session baseline) paired documented DT1 addresses `10 00 <page> <param>` with blob offsets. Instrument gain is record +5 (SysEx `1@ 0A`), not +37; +37 is FM note (`1@ 47`). LFO dest/depth are +10/+11. Inst FX records start at byte 960 with a 32-byte stride (not 1024); parameter 1 is at record+5 (`2@ 09`). Kit-common reverb, delay, MFX, sidechain, kit LFO, kit level, and BD..OH colours landed in the header. Encodings, the address map, and the two unverified probes are in `next-plan.md`. Current pattern could not be read without a select, so pattern header writes were skipped.
 
-## Edit kit Tune and Decay
+## Use TR-6S Studio
 
-To edit a kit in the browser, stop playback and start Studio in kit-editor mode.
+Stop playback and start Studio on the machine connected to the TR-6S.
 
 ```sh
-env PYTHONPATH=src python3 -m tr6s.server --kit-editor
+env PYTHONPATH=src python3 -m tr6s.server
 ```
 
-Open `http://127.0.0.1:8733` and load a kit by its panel number. The six rows show signed Tune and raw Decay values. Apply one field at a time. **Undo last kit edit** restores the last verified change in the current browser session if the device value still matches the edit. Codex can use the same operations through `kit_read_parameters` and `kit_edit_parameter` in the Studio MCP server.
+Open `http://127.0.0.1:8733`. On **Kit**, load a kit by its panel number. All six tracks have Tune, Decay, Level, Gain, Pan, Reverb Send, and Delay Send. Gain and Pan use raw byte values. Apply one field at a time. **Undo last kit edit** restores the last verified change in the current tab if the device value still matches the edit. Selecting a kit on the panel can refresh its track levels from the physical faders.
 
-Use kit-editor mode on its own while editing. It uses the ALSA sequencer and keeps the legacy raw MIDI monitor off.
+On **Patterns**, load a panel slot such as `1-01` and switch between variations A–H. The six-track grid previews raw velocities using the layout inferred from panel captures. The kit link opens the Kit page with the assigned kit number filled in. Loading either page reads the requested slot without selecting it on the device.
 
-Stop playback, then use `edit-kit` with a zero-based kit slot, a track, and an exact raw byte from 0 to 255. Slot 0 is kit 001 on the panel. Use `inspect-kit` to see the raw values before choosing an edit.
+To expose the same operations to Codex, run `env PYTHONPATH=src python3 -m tr6s.mcp_server` from this checkout as a stdio MCP server. It exposes `kit_read_parameters`, `kit_edit_parameter`, and `pattern_read_preview`.
+
+Studio uses the ALSA sequencer. `--kit-editor` remains an alias for this interface. The inherited Studio is available through `--offline` for the demo or `--legacy` for its original hardware path.
+
+Stop playback, then use `edit-kit` with a zero-based kit slot, a track, and an exact raw value. Gain accepts 0 to 170. The other controls accept 0 to 255. Slot 0 is kit 001 on the panel. Use `inspect-kit` to see the raw values before choosing an edit.
 
 ```sh
 tr6s inspect-kit 0
@@ -99,7 +103,7 @@ Each edit sends a single parameter message and checks the entire kit on readback
 
 ## Current limits
 
-The verified kit-editor mode supports Tune and Decay. The inherited live and pattern workflows still need TR-6S adaptation. Bulk writes, commits, sample uploads, and tone deletion are disabled in the transport.
+Pattern editing and live transport controls still need TR-6S adaptation. Bulk writes, commits, sample uploads, and tone deletion are disabled in the transport.
 
 See [the pattern capture plan](next-plan.md#resume-at-the-tr-6s) for the remaining mapping work. Kit tone selection remains a candidate. Native TR-6S CCs for tune, decay, and level edit the current kit on channel 10.
 

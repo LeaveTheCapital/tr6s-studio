@@ -28,6 +28,7 @@ from tr6s.pattern import (
     PatternError,
     candidate_field,
 )
+from tr6s.tools import call
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -71,6 +72,25 @@ def run_cli(argv):
 
 
 class PatternInspectTests(unittest.TestCase):
+    def test_studio_preview_reads_compact_velocity_lanes_without_selecting(self):
+        raw = bytearray(pattern_blob())
+        raw[348] = 79
+        raw[2912] = 80
+        raw[17528] = 81
+        with patch("tr6s.tools.pattern.SequencerTransport") as sequencer:
+            transport = sequencer.return_value.__enter__.return_value
+            transport.read_blob.return_value = bytes(raw)
+            preview = call("pattern.read_preview", {"slot": "1-02"})
+        self.assertEqual(len(transport.method_calls), 1)
+        transport.read_blob.assert_called_once_with("pattern", 1)
+        self.assertEqual((preview["panel"], preview["kit"], preview["tempo"]),
+                         ("1-02", 2, 134.0))
+        self.assertEqual(tuple(preview["velocities"]), tuple("ABCDEFGH"))
+        self.assertEqual(list(preview["velocities"]["A"]), ["BD", "SD", "LT", "HC", "CH", "OH"])
+        self.assertEqual(preview["velocities"]["A"]["HC"][2], 79)
+        self.assertEqual(preview["velocities"]["B"]["OH"][2], 80)
+        self.assertEqual(preview["velocities"]["H"]["OH"][2], 81)
+
     def test_panel_captures_verify_only_the_observed_bytes(self):
         self.assertEqual(SIZE, 24504)
         self.assertEqual(len(pattern_blob()), 24504)

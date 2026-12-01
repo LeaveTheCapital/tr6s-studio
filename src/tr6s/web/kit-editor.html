@@ -8,7 +8,13 @@
   <script src="/static/kit-editor.js" defer></script>
 </head>
 <body>
-  <header class="bar"><span class="brand">TR-6S / STUDIO</span></header>
+  <header class="bar">
+    <span class="brand">TR-6S / STUDIO</span>
+    <nav class="studio-nav" aria-label="Studio">
+      <a href="/" aria-current="page">Kit</a>
+      <a href="/patterns">Patterns</a>
+    </nav>
+  </header>
   <main class="kit-editor">
     <section class="panel" aria-labelledby="kit-editor-title">
       <div class="panel-head"><h1 id="kit-editor-title">Kit Editor</h1></div>
@@ -20,10 +26,18 @@
       <p id="kit-status" role="status">Stop playback on the TR-6S, then load a kit.</p>
       <fieldset id="kit-controls" aria-label="Loaded kit parameters" hidden disabled>
         <h2 id="kit-name"></h2>
-        <table class="kit-parameters">
-          <thead><tr><th scope="col">Track</th><th scope="col">Tune</th><th scope="col">Decay</th></tr></thead>
-          <tbody id="kit-tracks"></tbody>
-        </table>
+        <div class="kit-table-scroll" tabindex="0" aria-label="Instrument parameters">
+          <table class="kit-parameters" data-group="instrument" aria-label="Instrument parameters">
+            <thead></thead>
+            <tbody id="kit-tracks"></tbody>
+          </table>
+        </div>
+        <div class="kit-table-scroll" tabindex="0" aria-label="Stereo and send parameters">
+          <table class="kit-parameters" data-group="mix" aria-label="Stereo and send parameters">
+            <thead></thead>
+            <tbody></tbody>
+          </table>
+        </div>
         <button id="kit-undo" type="button" disabled>Undo last kit edit</button>
       </fieldset>
     </section>

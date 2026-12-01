@@ -47,11 +47,11 @@ def main(argv=None) -> int:
     diff.add_argument("before", type=Path)
     diff.add_argument("after", type=Path)
 
-    edit = commands.add_parser("edit-kit", help="set one kit Tune or Decay value and verify it")
+    edit = commands.add_parser("edit-kit", help="set one kit track parameter and verify it")
     edit.add_argument("slot", type=int, help="zero-based kit slot")
     edit.add_argument("track", type=str.upper, choices=TRACKS)
     edit.add_argument("parameter", choices=KIT_EDIT_PARAMETERS)
-    edit.add_argument("value", type=_raw_byte, help="raw stored value from 0 to 255")
+    edit.add_argument("value", type=_raw_byte, help="raw value from 0 to 255 (Gain: 0 to 170)")
     edit.add_argument("--expect", type=_raw_byte, help="require this raw value before editing")
 
     inspect_pattern = commands.add_parser(

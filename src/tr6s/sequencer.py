@@ -8,19 +8,38 @@ import re
 import subprocess
 import tempfile
 import time
+from dataclasses import dataclass
 from pathlib import Path
 from typing import TypedDict
 
 from . import config
-from .kit import DECAY_RAW_OFFSETS, TRACKS, TUNE_RAW_OFFSETS
+from .kit import REC_BASE, REC_STRIDE, TRACKS
 from .transport import BLOB_SIZES, DT1, GET_OFFSETS, MAX_SLOT, TransportError, checksum, encode7, make_sysex, unpack7
 
 
-_KIT_EDIT_FIELDS = {
-    "tune": (0x04, TUNE_RAW_OFFSETS),
-    "decay": (0x06, DECAY_RAW_OFFSETS),
+@dataclass(frozen=True)
+class KitParameter:
+    address: int
+    record_offset: int
+    label: str
+    group: str = "instrument"
+    bias: int = 0
+    raw_max: int = 255
+
+    def blob_offset(self, track: str) -> int:
+        return REC_BASE + REC_STRIDE * TRACKS.index(track) + self.record_offset
+
+
+KIT_PARAMETERS = {
+    "tune": KitParameter(0x04, 2, "Tune", bias=128),
+    "decay": KitParameter(0x06, 3, "Decay"),
+    "level": KitParameter(0x08, 4, "Level"),
+    "gain": KitParameter(0x0A, 5, "Gain (raw)", raw_max=170),
+    "pan": KitParameter(0x0C, 6, "Pan (raw)", group="mix"),
+    "reverb_send": KitParameter(0x0E, 7, "Reverb Send", group="mix"),
+    "delay_send": KitParameter(0x10, 8, "Delay Send", group="mix"),
 }
-KIT_EDIT_PARAMETERS = tuple(_KIT_EDIT_FIELDS)
+KIT_EDIT_PARAMETERS = tuple(KIT_PARAMETERS)
 
 
 class KitEditResult(TypedDict):
@@ -199,13 +218,14 @@ class SequencerTransport:
             raise ValueError(f"kit slot must be 0..{MAX_SLOT}")
         if track not in TRACKS:
             raise ValueError(f"unknown TR-6S track {track!r}")
-        if parameter not in _KIT_EDIT_FIELDS:
+        if parameter not in KIT_PARAMETERS:
             raise ValueError(f"editable kit parameters: {', '.join(KIT_EDIT_PARAMETERS)}")
-        if not 0 <= value <= 255 or (expect is not None and not 0 <= expect <= 255):
-            raise ValueError("kit parameter values must be raw bytes in 0..255")
-
-        address, offsets = _KIT_EDIT_FIELDS[parameter]
-        offset = offsets[track]
+        field = KIT_PARAMETERS[parameter]
+        if not 0 <= value <= field.raw_max:
+            raise ValueError(f"{parameter} value must be in raw range 0..{field.raw_max}")
+        if expect is not None and not 0 <= expect <= 255:
+            raise ValueError("expected kit parameter value must be a raw byte in 0..255")
+        offset = field.blob_offset(track)
         baseline = self.read_blob("kit", slot)
         original = baseline[offset]
         target = f"kit slot {slot} {track} {parameter}"
@@ -216,7 +236,7 @@ class SequencerTransport:
         if original == value:
             return result
 
-        message = make_sysex(DT1, (0x10, slot, 0x10 + TRACKS.index(track), address),
+        message = make_sysex(DT1, (0x10, slot, 0x10 + TRACKS.index(track), field.address),
                              divmod(value, 16))
         try:
             self._send(message)

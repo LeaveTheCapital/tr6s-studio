@@ -1,23 +1,4 @@
-"""
-MCP server — exposes the TR-8S over the Model Context Protocol on stdio.
-
-Any MCP client (Claude Desktop, Claude Code, a custom harness) can then drive
-the drum machine directly. Nothing is hardcoded here: the tool list is
-generated from `tools.REGISTRY`, so anything added there appears automatically.
-
-    tr6s-mcp                    # speaks JSON-RPC 2.0 on stdin/stdout
-
-Claude Desktop config:
-
-    {"mcpServers": {"tr6s": {"command": "tr6s-mcp"}}}
-
-MCP tool names must match ^[a-zA-Z0-9_-]{1,64}$, so the registry's dotted names
-are exposed with underscores (`pattern.set_steps` -> `pattern_set_steps`) and
-mapped back on call.
-
-Diagnostics go to stderr only. Anything written to stdout that is not a
-JSON-RPC message corrupts the stream.
-"""
+"""Expose TR-6S Studio tools over MCP on stdin and stdout."""
 
 from __future__ import annotations
 
@@ -26,7 +7,8 @@ import sys
 import traceback
 
 from . import config
-from .tools import REGISTRY, ToolError, call, close, schemas
+from .sequencer import SequencerTransport
+from .tools import REGISTRY, STUDIO_TOOLS, ToolError, call, close, schemas
 
 PROTOCOL_VERSIONS = ("2025-06-18", "2025-03-26", "2024-11-05")
 SERVER_INFO = {"name": "tr6s", "version": "0.1.0"}
@@ -53,8 +35,7 @@ RESOURCES = [
     {
         "uri": "tr6s://device/state",
         "name": "Device state",
-        "description": "Firmware, connection, and the currently selected "
-                       "pattern and kit if they can be read.",
+        "description": "Read the connected TR-6S firmware and playback status.",
         "mimeType": "application/json",
     },
     {
@@ -67,13 +48,12 @@ RESOURCES = [
     {
         "uri": "tr6s://docs/constraints",
         "name": "Hardware constraints",
-        "description": "Things software cannot change about the TR-8S. Read "
-                       "this before promising a user something.",
+        "description": "Supported device operations for TR-6S Studio.",
         "mimeType": "text/markdown",
     },
 ]
 
-CONSTRAINTS = """\
+LEGACY_CONSTRAINTS = """\
 # TR-8S constraints that software cannot work around
 
 1. **MOTION [ON] must be lit** for any melody (per-step tune motion) to be
@@ -106,16 +86,35 @@ CONSTRAINTS = """\
 """
 
 
-def read_resource(uri: str) -> dict:
+CONSTRAINTS = """\
+# TR-6S Studio
+
+Stop playback before reading or editing a slot. Read a kit with
+`kit_read_parameters`, then pass the observed value as `expect` to
+`kit_edit_parameter`. Each edit is checked against a fresh read of the full kit.
+Kit selection can refresh track levels from the physical faders.
+
+`pattern_read_preview` reads a slot without selecting it. The six-track velocity
+grid uses the layout inferred from TR-6S panel captures. Pattern editing, bulk
+uploads, and hardware commits are unavailable.
+"""
+
+
+def read_resource(uri: str, *, legacy: bool = False) -> dict:
     if uri == "tr6s://tones/catalog":
         p = config.tone_catalog_path()
         text = p.read_text() if p.exists() else "{}"
         return {"uri": uri, "mimeType": "application/json", "text": text}
     if uri == "tr6s://docs/constraints":
-        return {"uri": uri, "mimeType": "text/markdown", "text": CONSTRAINTS}
+        return {"uri": uri, "mimeType": "text/markdown",
+                "text": LEGACY_CONSTRAINTS if legacy else CONSTRAINTS}
     if uri == "tr6s://device/state":
         try:
-            state = call("device.info")
+            if legacy:
+                state = call("device.info")
+            else:
+                with SequencerTransport() as transport:
+                    state = {"connected": True, **transport.info()}
         except Exception as e:  # device may simply be unplugged
             state = {"connected": False, "error": str(e)}
         return {"uri": uri, "mimeType": "application/json",
@@ -126,8 +125,12 @@ def read_resource(uri: str) -> dict:
 # -------------------------------------------------------------------- server
 
 class Server:
-    def __init__(self):
+    def __init__(self, *, legacy: bool = False):
         self.initialized = False
+        self.legacy = legacy
+        self.tools = REGISTRY if legacy else STUDIO_TOOLS
+        self.resources = [resource for resource in RESOURCES
+                          if legacy or resource["uri"] != "tr6s://tones/catalog"]
 
     def handle(self, req: dict) -> dict | None:
         method = req.get("method")
@@ -147,12 +150,8 @@ class Server:
                     "protocolVersion": version,
                     "capabilities": {"tools": {}, "resources": {}},
                     "serverInfo": SERVER_INFO,
-                    "instructions": (
-                        "Controls a Roland TR-8S drum machine over USB. Read "
-                        "tr6s://docs/constraints before promising anything: "
-                        "several limits (MOTION [ON], sample-only Coarse Tune, "
-                        "fader-owned level) cannot be worked around in software."
-                    ),
+                    "instructions": ("Read tr6s://docs/constraints for supported "
+                                     "device operations."),
                 })
 
             if method == "ping":
@@ -169,13 +168,13 @@ class Server:
                             "destructiveHint": t["mutates_device"],
                         },
                     }
-                    for t in schemas()
+                    for t in schemas() if t["name"] in self.tools
                 ]})
 
             if method == "tools/call":
                 name = params.get("name", "")
                 real = _registry_name(name)
-                if real is None:
+                if real not in self.tools:
                     return self.tool_error(
                         rid, f"unknown tool {name!r}; call tools/list for the set")
                 args = params.get("arguments") or {}
@@ -193,11 +192,13 @@ class Server:
                 })
 
             if method == "resources/list":
-                return self.ok(rid, {"resources": RESOURCES})
+                return self.ok(rid, {"resources": self.resources})
 
             if method == "resources/read":
                 uri = params.get("uri", "")
-                return self.ok(rid, {"contents": [read_resource(uri)]})
+                if not any(resource["uri"] == uri for resource in self.resources):
+                    raise ToolError(f"unknown resource {uri!r}")
+                return self.ok(rid, {"contents": [read_resource(uri, legacy=self.legacy)]})
 
             return self.err(rid, -32601, f"method not found: {method}")
 
@@ -226,8 +227,12 @@ class Server:
 
 
 def main(argv=None):
-    server = Server()
-    log(f"ready: {len(REGISTRY)} tools, data in {config.data_dir()}")
+    import argparse
+    parser = argparse.ArgumentParser(prog="tr6s-mcp")
+    parser.add_argument("--legacy", action="store_true", help="expose the inherited tool suite")
+    args = parser.parse_args(argv)
+    server = Server(legacy=args.legacy)
+    log(f"ready: {len(server.tools)} tools, data in {config.data_dir()}")
     try:
         for line in sys.stdin:
             line = line.strip()

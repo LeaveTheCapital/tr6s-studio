@@ -16,10 +16,34 @@ from ..melody import MelodyError
 from ..melody import read as melody_read
 from ..melody import write as melody_write
 from ..pattern import VARIATIONS, Pattern
+from ..sequencer import SequencerTransport
 from ..tones import Catalog
+from ..transport import TransportError
 from ._core import (DEFAULT_KEYS, DEFAULT_LINE, REGISTRY, ToolError,
                     _library_dir, _slot, opt, tool)
 from ._core import device as _device_helper
+
+PATTERN_PREVIEW_TOOL = "pattern.read_preview"
+
+
+@tool(PATTERN_PREVIEW_TOOL,
+      "Read a stopped TR-6S pattern slot without selecting it. Returns its header "
+      "and a read-only A–H velocity preview based on the captured six-track layout.",
+      {"slot": {"type": ["integer", "string"],
+                "description": "Zero-based slot 0..127 or a panel pattern such as 1-01"}})
+def pattern_read_preview(slot=None):
+    if type(slot) not in (int, str):
+        raise ToolError("select a zero-based pattern slot or a panel pattern such as 1-01")
+    slot = _slot(slot)
+    try:
+        with SequencerTransport() as transport:
+            pattern = Pattern.from_bytes(transport.read_blob("pattern", slot))
+    except (OSError, subprocess.SubprocessError, TransportError) as error:
+        raise ToolError(str(error)) from error
+    return {"slot": slot, "panel": slot_to_panel(slot), "name": pattern.name,
+            "tempo": pattern.tempo, "kit": pattern.kit + 1, "scale": pattern.scale,
+            "shuffle": pattern.shuffle, "velocities": pattern.preview_velocities()}
+
 
 @tool("pattern.list",
       "Names, tempos and kit assignments for a range of pattern slots.",

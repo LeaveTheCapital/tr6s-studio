@@ -31,4 +31,8 @@ del _ns, _importlib
 # the submodule imports above bound `device` (and `kit`, via tools/kit.py) as
 # package attributes; put the public names back on top of them
 from ._core import device  # noqa: E402,F401,F811
+from .kit import KIT_PARAMETER_TOOLS
+from .pattern import PATTERN_PREVIEW_TOOL
 from ..kit import Kit  # noqa: E402,F401
+
+STUDIO_TOOLS = (*KIT_PARAMETER_TOOLS, PATTERN_PREVIEW_TOOL)
