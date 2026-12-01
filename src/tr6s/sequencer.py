@@ -14,7 +14,10 @@ from typing import TypedDict
 
 from . import config
 from .kit import REC_BASE, REC_STRIDE, TRACKS
-from .transport import BLOB_SIZES, DT1, GET_OFFSETS, MAX_SLOT, TransportError, checksum, encode7, make_sysex, unpack7
+from .transport import (
+    BLOB_SIZES, DATA_OFFSETS, DT1, GET_OFFSETS, MAX_SLOT, SEND_OFFSETS, UTILITY,
+    TransportError, checksum, decode7, encode7, make_sysex, offset_address, pack7, unpack7,
+)
 
 
 @dataclass(frozen=True)
@@ -94,7 +97,34 @@ def _midi_file(message: bytes) -> bytes:
     return b"MThd\0\0\0\x06\0\0\0\x01\0\x60MTrk" + len(track).to_bytes(4, "big") + track
 
 
+def _pattern_transfer_file(slot: int, blob: bytes) -> bytes:
+    track = bytearray()
+    messages = [
+        (0, make_sysex(DT1, offset_address(UTILITY, SEND_OFFSETS["pattern"]),
+                       encode7(slot, 4) + encode7(1, 4)))
+    ]
+    position = 0
+    delay = 550
+    while position < len(blob):
+        remaining = len(blob) - position
+        size = min(max(DATA_OFFSETS), 1 << (remaining.bit_length() - 1))
+        address = offset_address(UTILITY, decode7(DATA_OFFSETS[size]))
+        messages.append((delay, make_sysex(DT1, address, pack7(blob[position:position + size]))))
+        position += size
+        delay = 50
+
+    for delta, message in messages:
+        event = message[1:]
+        track += _variable_length(delta) + b"\xF0" + _variable_length(len(event)) + event
+    track += _variable_length(250) + b"\xFF\x2F\0"
+    # At the SMF default tempo, 500 ticks per quarter gives one millisecond per tick.
+    header = b"MThd\0\0\0\x06\0\0\0\x01\x01\xF4MTrk"
+    return header + len(track).to_bytes(4, "big") + track
+
+
 class SequencerTransport:
+    pattern_step_writes = True
+
     def __init__(self, port: str | None = None):
         self.port = port or find_port()
         self.process = None
@@ -137,10 +167,16 @@ class SequencerTransport:
             self._session_lock.close()
 
     def _send(self, message: bytes):
+        self._play_midi_file(_midi_file(message))
+
+    def _play_midi_file(self, data: bytes, *, end_delay: int | None = None):
+        command = ["aplaymidi", "-p", self.port]
+        if end_delay is not None:
+            command.extend(("-d", str(end_delay)))
         with tempfile.TemporaryDirectory(prefix="tr6s-midi-") as directory:
             path = Path(directory) / "request.mid"
-            path.write_bytes(_midi_file(message))
-            result = subprocess.run(["aplaymidi", "-p", self.port, str(path)],
+            path.write_bytes(data)
+            result = subprocess.run([*command, str(path)],
                                     capture_output=True, text=True, timeout=10)
         if result.returncode:
             raise TransportError((result.stderr or result.stdout).strip())
@@ -196,10 +232,15 @@ class SequencerTransport:
                     continue
                 if expected is None and message[8:12] == bytes(address):
                     return message[12:-2]
-                if expected is not None and message[8:11] == b"\x50\0\x01":
-                    out += unpack7(message[12:-2])
-                    if len(out) >= expected:
-                        return bytes(out[:expected])
+                if (expected is not None and message[8:11] == b"\x50\0\x01"
+                        and message[11] <= 10):
+                    size = 1 << message[11]
+                    payload = message[12:-2]
+                    if len(payload) != size + (size + 6) // 7 or len(out) + size > expected:
+                        raise TransportError("invalid pattern/kit/system bulk reply size")
+                    out += unpack7(payload)
+                    if len(out) == expected:
+                        return bytes(out)
             if not messages:
                 time.sleep(0.005)
         raise TransportError(f"incomplete reply: {len(out)} of {expected} bytes")
@@ -221,6 +262,16 @@ class SequencerTransport:
         return self._exchange((0x50, 0, 0, GET_OFFSETS[kind]),
                               bytes(encode7(slot, 4) + encode7(1, 4)),
                               BLOB_SIZES[kind])
+
+    def _transfer_pattern(self, slot: int, blob: bytes) -> None:
+        if type(slot) is not int or not 0 <= slot <= MAX_SLOT:
+            raise ValueError(f"pattern slot must be 0..{MAX_SLOT}")
+        if len(blob) != BLOB_SIZES["pattern"]:
+            raise ValueError(f"pattern blob must be {BLOB_SIZES['pattern']} bytes")
+        if self.utility(0x10) != b"\0":
+            raise TransportError("stop TR-6S playback before a pattern transfer")
+        self._play_midi_file(_pattern_transfer_file(slot, blob), end_delay=0)
+        self._messages()
 
     def _write_kit_parameter(self, slot: int, track: str, field: KitParameter,
                              value: int):

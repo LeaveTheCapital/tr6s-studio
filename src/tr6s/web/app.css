@@ -1094,6 +1094,18 @@ button:disabled { opacity: .45; cursor: not-allowed; }
 .studio .grid-wrap { margin-inline: 2px; }
 .studio .ruler, .studio .row { min-width: 510px; }
 .studio .cell { cursor: default; user-select: text; }
+.studio .step-toggle {
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  color: inherit;
+  background: transparent;
+  border: 1px dashed var(--accent-2);
+  font: inherit;
+  cursor: pointer;
+}
+.studio .step-toggle:not(:disabled):hover { border-color: var(--fg-bright); }
+.studio .step-toggle:disabled { cursor: default; }
 #pattern-caption { margin: 6px 0 0; }
 .studio .strips { padding: 8px 10px 0; }
 .studio .ibtn { font-size: 12px; color: var(--fg); }

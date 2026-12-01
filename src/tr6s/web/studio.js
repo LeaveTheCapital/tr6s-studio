@@ -8,6 +8,7 @@ const CHAT_ROLES = {
   user: ["you", "You"],
   assistant: ["bot", "Codex"],
   edit: ["", "Verified kit edit"],
+  step: ["", "Verified step edit"],
   error: ["err", "Error"],
 };
 const state = {
@@ -16,11 +17,13 @@ const state = {
   variation: "A",
   track: "BD",
   lastEdit: null,
+  lastStepEdit: null,
   operation: null,
   needsRefresh: false,
   chat: { view: null, history: [] },
   transport: {},
   follow: { revision: null, pending: null },
+  stepEditing: false,
 };
 let drawnStep = null;
 
@@ -39,6 +42,42 @@ async function tool(name, args) {
   if (!response.ok || data?.error) throw new Error(data?.error || `HTTP ${response.status}`);
   if (!data?.result) throw new Error("Studio returned an empty tool result.");
   return data.result;
+}
+
+async function loadCapabilities() {
+  try {
+    const response = await fetch("/api/tools");
+    if (!response.ok) return;
+    const schemas = await response.json();
+    state.stepEditing = schemas.some(({ name }) => name === "pattern.edit_step");
+    if (state.pattern) renderVariation();
+  } catch {
+    state.stepEditing = false;
+  }
+}
+
+function stepVelocity(variation, track, step) {
+  return state.pattern?.velocities[variation]?.[track]?.[step - 1];
+}
+
+function isEditableStep(variation, track, step) {
+  const velocity = stepVelocity(variation, track, step);
+  return state.stepEditing && Number.isInteger(velocity) && velocity >= 0 && velocity <= 127 &&
+    state.pattern.editable_steps?.[variation]?.[track]?.includes(step);
+}
+
+function renderStep(cell, velocity) {
+  cell.classList.toggle("on", velocity > 0);
+  const button = cell.firstElementChild;
+  const description = velocity ? `Velocity ${velocity}` : "Rest";
+  if (button) {
+    button.textContent = velocity || "·";
+    button.setAttribute("aria-pressed", String(velocity > 0));
+    button.setAttribute("aria-description", description);
+  } else {
+    cell.textContent = velocity || "·";
+    cell.setAttribute("aria-label", description);
+  }
 }
 
 function renderFaders() {
@@ -68,17 +107,32 @@ function renderVariation() {
     heading.setAttribute("role", "rowheader");
     row.append(heading);
     for (const [index, velocity] of state.pattern.velocities[state.variation][track].entries()) {
+      const step = index + 1;
       const cell = document.createElement("div");
-      cell.className = velocity > 0 ? "cell on" : "cell";
-      cell.dataset.step = index + 1;
-      cell.textContent = velocity || "·";
+      cell.className = "cell";
+      cell.dataset.step = step;
       cell.setAttribute("role", "cell");
-      cell.setAttribute("aria-label", velocity ? String(velocity) : "Rest");
+      if (isEditableStep(state.variation, track, step)) {
+        const variation = state.variation;
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "step-toggle";
+        button.setAttribute("aria-label", `${variation} ${track} step ${step}`);
+        button.addEventListener("click", () => {
+          editStep(variation, track, step, stepVelocity(variation, track, step) === 0 ? 80 : 0);
+        });
+        cell.append(button);
+      }
+      renderStep(cell, velocity);
       row.append(cell);
     }
     $("grid").append(row);
   }
+  $("pattern-caption").textContent = $("grid").querySelector(".step-toggle")
+    ? "Step velocities · Toggle outlined steps while stopped"
+    : "Step velocities · read-only preview";
   renderPlayhead(true);
+  updateControls();
 }
 
 function renderPattern() {
@@ -97,13 +151,28 @@ function undoableEdit() {
     kit.tracks[lastEdit.track][lastEdit.parameter] === lastEdit.after ? lastEdit : null;
 }
 
+function undoableStepEdit() {
+  const { pattern, lastStepEdit } = state;
+  return pattern && lastStepEdit && lastStepEdit.slot === pattern.slot &&
+    isEditableStep(lastStepEdit.variation, lastStepEdit.track, lastStepEdit.step) &&
+    stepVelocity(lastStepEdit.variation, lastStepEdit.track, lastStepEdit.step) === lastStepEdit.after
+    ? lastStepEdit : null;
+}
+
 function updateControls() {
   const { operation, needsRefresh, pattern, kit } = state;
   const busy = operation !== null;
   const playing = state.transport.playing === true;
   const lastEdit = undoableEdit();
+  const lastStepEdit = undoableStepEdit();
   $("pattern-load").disabled = $("pattern-slot").disabled = busy || playing;
   $("pattern-refresh").disabled = busy || playing || !pattern;
+  $("pattern-undo").hidden = !state.stepEditing || !Object.keys(pattern?.editable_steps || {}).length;
+  $("pattern-undo").disabled = busy || playing || needsRefresh || !lastStepEdit;
+  $("pattern-undo").title = lastStepEdit ? `Restore ${stepLabel(lastStepEdit)}` : "";
+  for (const button of $("grid").querySelectorAll(".step-toggle")) {
+    button.disabled = busy || playing || needsRefresh;
+  }
   $("kit-controls").disabled = busy || playing || needsRefresh || !kit;
   $("kit-undo").disabled = busy || playing || needsRefresh || !lastEdit;
   $("kit-undo").title = lastEdit ? `Restore ${lastEdit.track} ${kit.parameters[lastEdit.parameter].label}` : "";
@@ -121,6 +190,52 @@ function updateControls() {
   else if (!pattern) chatStatus = "Load a pattern to chat with Codex.";
   else if (!kit) chatStatus = "Kit unavailable. You can ask Codex about the pattern.";
   if ($("chat-status").textContent !== chatStatus) $("chat-status").textContent = chatStatus;
+}
+
+function stepLabel({ variation, track, step }) {
+  return `${variation} ${track} step ${step}`;
+}
+
+function applyStepEdit(result, undo = false) {
+  const { slot, variation, track, step, before, after, changed } = result;
+  if (slot !== state.pattern?.slot || !isEditableStep(variation, track, step) ||
+      stepVelocity(variation, track, step) !== before ||
+      !Number.isInteger(after) || after < 0 || after > 127) {
+    throw new Error("A verified step edit could not be matched to the displayed pattern.");
+  }
+  state.pattern.velocities[variation][track][step - 1] = after;
+  if (variation === state.variation) {
+    const cell = $("grid").querySelector(`[data-inst="${track}"] [data-step="${step}"]`);
+    renderStep(cell, after);
+  }
+  if (undo) state.lastStepEdit = null;
+  else if (changed) state.lastStepEdit = result;
+}
+
+function stepEditSummary(result) {
+  return result.changed ? `${stepLabel(result)} velocity ${result.before} → ${result.after}.`
+    : `${stepLabel(result)} velocity is already ${result.after}.`;
+}
+
+async function editStep(variation, track, step, velocity, undo = false) {
+  if (state.operation || state.transport.playing === true || state.needsRefresh ||
+      !isEditableStep(variation, track, step)) return;
+  state.operation = "step";
+  updateControls();
+  $("studio-status").textContent = `Verifying ${stepLabel({ variation, track, step })}…`;
+  try {
+    const result = await tool("pattern.edit_step", {
+      slot: state.pattern.slot, variation, instrument: track, step, velocity,
+      expect: stepVelocity(variation, track, step),
+    });
+    applyStepEdit(result, undo);
+    $("studio-status").textContent = stepEditSummary(result);
+  } catch (error) {
+    state.needsRefresh = true;
+    $("studio-status").textContent = `${error.message} Refresh the pattern before editing.`;
+  } finally {
+    finishOperation();
+  }
 }
 
 function slotToPanel(slot) {
@@ -351,6 +466,22 @@ function addChatMessage(role, text) {
   log.scrollTop = log.scrollHeight;
 }
 
+function displayedStepValues(pattern) {
+  const values = {};
+  if (!state.stepEditing) return values;
+  for (const [variation, tracks] of Object.entries(pattern.editable_steps || {})) {
+    for (const [track, steps] of Object.entries(tracks)) {
+      for (const step of steps) {
+        if (!isEditableStep(variation, track, step)) continue;
+        values[variation] ??= {};
+        values[variation][track] ??= {};
+        values[variation][track][step] = stepVelocity(variation, track, step);
+      }
+    }
+  }
+  return values;
+}
+
 async function sendChat() {
   const { operation, needsRefresh, pattern, variation, kit, track, chat } = state;
   const input = $("chat-input");
@@ -363,6 +494,7 @@ async function sendChat() {
   addChatMessage("user", message);
   updateControls();
   try {
+    const steps = displayedStepValues(pattern);
     const { response, data } = await post("/api/chat", {
       message,
       context: {
@@ -371,6 +503,7 @@ async function sendChat() {
         kit_slot: kit?.slot ?? null,
         track,
         tracks: kit?.tracks ?? null,
+        ...(Object.keys(steps).length > 0 && { steps }),
       },
       history: chat.history,
     });
@@ -404,9 +537,18 @@ async function sendChat() {
         ? `${label} ${result.before} → ${result.after}.`
         : `${label} is already ${result.after}.`);
     }
+    for (const result of data.pattern_edits || []) {
+      try {
+        applyStepEdit(result);
+        addChatMessage("step", stepEditSummary(result));
+      } catch (error) {
+        state.needsRefresh = true;
+        addChatMessage("error", error.message);
+      }
+    }
     for (const error of data.errors) addChatMessage("error", error);
   } catch (error) {
-    state.needsRefresh = kit !== null;
+    state.needsRefresh = kit !== null || state.stepEditing;
     addChatMessage("error", error.message);
   } finally {
     finishOperation();
@@ -469,6 +611,10 @@ $("pattern-picker").addEventListener("submit", (event) => {
   loadPattern($("pattern-slot").value);
 });
 $("pattern-refresh").addEventListener("click", () => loadPattern(state.pattern.panel));
+$("pattern-undo").addEventListener("click", () => {
+  const lastEdit = undoableStepEdit();
+  if (lastEdit) editStep(lastEdit.variation, lastEdit.track, lastEdit.step, lastEdit.before, true);
+});
 $("kit-undo").addEventListener("click", () => {
   const lastEdit = undoableEdit();
   if (lastEdit) edit(lastEdit.track, lastEdit.parameter, lastEdit.before, true);
@@ -479,3 +625,4 @@ $("chat-form").addEventListener("submit", (event) => {
   sendChat();
 });
 connectTransport();
+loadCapabilities();

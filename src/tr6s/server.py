@@ -49,6 +49,7 @@ from .midilog import MidiLog
 from .pattern import TRACKS, VARIATIONS, Pattern
 from .sequencer import SequencerTransport
 from .tools import REGISTRY, STUDIO_TOOLS, ToolError
+from .tools import available_studio_tools
 from .tools import call as tool_call
 from .tools import close as _tool_close
 from .tools import close as tool_close
@@ -1872,8 +1873,10 @@ class Handler(BaseHTTPRequestHandler):
             if p.startswith("/static/"):
                 return self._static(p[len("/static/"):])
             if p == "/api/tools":
+                names = (available_studio_tools(self.tool_transport) if self.verified_studio
+                         else REGISTRY.keys() - set(STUDIO_TOOLS))
                 return self._json([schema for schema in schemas()
-                                   if (schema["name"] in STUDIO_TOOLS) == self.verified_studio])
+                                   if schema["name"] in names])
             if self.verified_studio and p == "/api/transport":
                 return self._verified_transport_events()
             if not self.verified_studio:
@@ -1942,7 +1945,9 @@ class Handler(BaseHTTPRequestHandler):
                 args = body.get("args") or {}
                 if not name:
                     return self._json({"error": "missing 'name'"}, 400)
-                if (name in STUDIO_TOOLS) != self.verified_studio:
+                if self.verified_studio and name not in available_studio_tools(self.tool_transport):
+                    return self._json({"error": "Tool unavailable in this Studio mode"}, 400)
+                if not self.verified_studio and name in STUDIO_TOOLS:
                     return self._json({"error": "Tool unavailable in this Studio mode"}, 400)
                 try:
                     result = tool_call(name, args, transport=self.tool_transport)

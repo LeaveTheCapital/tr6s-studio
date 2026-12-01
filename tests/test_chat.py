@@ -75,7 +75,8 @@ def make_chat(script, monkeypatch):
 
 def test_tool_specs_match_the_registry():
     specs = chatmod.tool_specs()
-    assert len(specs) == len(tools.REGISTRY)
+    assert len(specs) == len(tools.REGISTRY) - 1
+    assert all(s["name"] != "pattern_edit_step" for s in specs)
     for s in specs:
         assert set(s) == {"name", "description", "input_schema"}
         assert "." not in s["name"], "dotted names are rejected by the API"

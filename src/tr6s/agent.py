@@ -40,7 +40,7 @@ import time
 from pathlib import Path
 
 from .chat import MAX_TURNS, SYSTEM, _mcp_name, _summarise
-from .tools import REGISTRY, ToolError, call, schemas
+from .tools import PATTERN_EDIT_TOOL, REGISTRY, ToolError, call, schemas
 
 REPO = Path(__file__).resolve().parents[2]
 SERVER_NAME = "tr6s"
@@ -356,7 +356,8 @@ def build_server(extra=()):
                     spec["input_schema"])(handler)
 
     return create_sdk_mcp_server(name=SERVER_NAME, version="1.0.0",
-                                 tools=[make(s) for s in schemas()] + list(extra))
+                                 tools=[make(s) for s in schemas()
+                                        if s["name"] != PATTERN_EDIT_TOOL] + list(extra))
 
 
 # ---------------------------------------------------------------- the agent

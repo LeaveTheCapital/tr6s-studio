@@ -64,7 +64,19 @@ VERIFIED_HEADER_OFFSETS = {
 CANDIDATE_TR8S_TRACKS = [
     "BD", "SD", "LT", "MT", "HT", "RS", "HC", "CH", "OH", "CC", "RC",
 ]
-# Panel captures from pattern 1-01. Step labels are zero-based.
+CAPTURED_VELOCITY_OFFSETS = {
+    ("A", "BD", 5): 164,
+    ("A", "SD", 3): 220,
+    ("A", "LT", 3): 284,
+    ("A", "HC", 3): 348,
+    ("A", "CH", 16): 464,
+    ("A", "OH", 3): 476,
+    ("A", "OH", 4): 480,
+    ("B", "SD", 5): 2664,
+    ("B", "OH", 3): 2912,
+    ("H", "OH", 3): 17528,
+}
+
 VERIFIED_RAW_OFFSETS = {
     OFF_VARIATION_SELECTION: "variation_selection",
     49: "A_last_step_raw",
@@ -79,15 +91,8 @@ VERIFIED_RAW_OFFSETS = {
     113: "accent_level",
     144: "A_accent_steps_01_08",
     145: "A_accent_steps_09_16",
-    164: "A_BD_step04_velocity",
-    220: "A_SD_step02_velocity",
     229: "A_SD_step04_sub_step",
     230: "A_SD_step04_probabilities",
-    284: "A_LT_step02_velocity",
-    348: "A_HC_step02_velocity",
-    464: "A_CH_step15_velocity",
-    476: "A_OH_step02_velocity",
-    480: "A_OH_step03_velocity",
     916: "A_BD_motion_step00_tune",
     917: "A_BD_motion_step00_decay",
     918: "A_BD_motion_step00_ctrl",
@@ -99,11 +104,10 @@ VERIFIED_RAW_OFFSETS = {
     1236: "A_OH_motion_step00_tune",
     1239: "A_OH_motion_step00_mask",
     2581: "B_accent_steps_09_16",
-    2664: "B_SD_step04_velocity",
-    2912: "B_OH_step02_velocity",
     3432: "B_SD_motion_step04_tune",
     3435: "B_SD_motion_step04_mask",
-    17528: "H_OH_step02_velocity",
+    **{offset: f"{variation}_{track}_step{step - 1:02d}_velocity"
+       for (variation, track, step), offset in CAPTURED_VELOCITY_OFFSETS.items()},
 }
 
 SCALES = {"8T": 0, "16T": 1, "16": 2, "32": 3}

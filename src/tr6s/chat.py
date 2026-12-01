@@ -25,7 +25,7 @@ from __future__ import annotations
 import json
 import os
 
-from .tools import REGISTRY, ToolError, call, schemas
+from .tools import PATTERN_EDIT_TOOL, REGISTRY, ToolError, call, schemas
 
 MODEL = "claude-opus-5"
 MAX_TOKENS = 16000
@@ -201,7 +201,7 @@ def tool_specs() -> list[dict]:
             "description": t["description"],
             "input_schema": t["input_schema"],
         }
-        for t in schemas()
+        for t in schemas() if t["name"] != PATTERN_EDIT_TOOL
     ]
 
 

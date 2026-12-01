@@ -3,10 +3,12 @@
 from __future__ import annotations
 
 import inspect
+import os
 import re
 import subprocess
+import tempfile
 from pathlib import Path
-from typing import ContextManager
+from typing import ContextManager, TypedDict
 
 from .. import config
 from ..device import Device, DeviceError, panel_to_slot, slot_to_panel
@@ -16,15 +18,42 @@ from ..kit import TRACKS, Kit
 from ..melody import MelodyError
 from ..melody import read as melody_read
 from ..melody import write as melody_write
-from ..pattern import VARIATIONS, Pattern
+from ..pattern import CAPTURED_VELOCITY_OFFSETS, STEPS, VARIATIONS, Pattern
 from ..sequencer import SequencerTransport
 from ..tones import Catalog
-from ..transport import TransportError
+from ..transport import MAX_SLOT, TransportError
 from ._core import (DEFAULT_KEYS, DEFAULT_LINE, REGISTRY, ToolError,
                     _library_dir, _slot, opt, tool)
 from ._core import device as _device_helper
 
 PATTERN_PREVIEW_TOOL = "pattern.read_preview"
+PATTERN_EDIT_TOOL = "pattern.edit_step"
+
+
+class PatternStepEdit(TypedDict):
+    slot: int
+    variation: str
+    track: str
+    step: int
+    before: int
+    after: int
+    changed: bool
+
+
+class PatternStepConflict(ToolError):
+    pass
+
+
+def pattern_step_writes_available(transport=None) -> bool:
+    return bool(getattr(SequencerTransport if transport is None else transport, "pattern_step_writes", False))
+
+
+def _editable_steps(pattern: Pattern) -> dict[str, dict[str, list[int]]]:
+    steps = {}
+    for (variation, instrument, step), offset in CAPTURED_VELOCITY_OFFSETS.items():
+        if pattern.raw[offset] <= 127:
+            steps.setdefault(variation, {}).setdefault(instrument, []).append(step)
+    return steps
 
 
 @tool(PATTERN_PREVIEW_TOOL,
@@ -43,7 +72,82 @@ def pattern_read_preview(slot=None, *, transport: ContextManager[SequencerTransp
         raise ToolError(str(error)) from error
     return {"slot": slot, "panel": slot_to_panel(slot), "name": pattern.name,
             "tempo": pattern.tempo, "kit": pattern.kit + 1, "scale": pattern.scale,
-            "shuffle": pattern.shuffle, "velocities": pattern.preview_velocities()}
+            "shuffle": pattern.shuffle, "velocities": pattern.preview_velocities(),
+            "editable_steps": _editable_steps(pattern)}
+
+
+def _backup_pattern(slot: int, baseline: bytes) -> Path:
+    directory = config.data_dir() / "pattern-backups"
+    directory.mkdir(parents=True, exist_ok=True)
+    with tempfile.NamedTemporaryFile(dir=directory, prefix=f"pattern-{slot_to_panel(slot)}-",
+                                     suffix=".bin", delete=False) as backup:
+        backup.write(baseline)
+        backup.flush()
+        os.fsync(backup.fileno())
+        result = Path(backup.name)
+    for path in (directory, directory.parent):
+        fd = os.open(path, os.O_RDONLY | os.O_DIRECTORY)
+        try:
+            os.fsync(fd)
+        finally:
+            os.close(fd)
+    return result
+
+
+@tool(PATTERN_EDIT_TOOL, "Set one captured step velocity on a stopped TR-6S. "
+      "Read pattern_read_preview's editable_steps to find captured positions. "
+      "Check the expected velocity, back up the slot, and verify every byte on read-back. "
+      "Velocity 0 clears the step and 80 sets a normal hit.",
+      {"slot": {"type": "integer", "minimum": 0, "maximum": MAX_SLOT},
+       "variation": {"type": "string", "enum": list(VARIATIONS)},
+       "instrument": {"type": "string", "enum": TRACKS},
+       "step": {"type": "integer", "minimum": 1, "maximum": STEPS},
+       "velocity": {"type": "integer", "minimum": 0, "maximum": 127},
+       "expect": {"type": "integer", "minimum": 0, "maximum": 255}}, mutates=True)
+def pattern_edit_step(slot=None, variation=None, instrument=None, step=None,
+                      velocity=None, expect=None, *,
+                      transport: ContextManager[SequencerTransport] | None = None) -> PatternStepEdit:
+    if type(slot) is not int or not 0 <= slot <= MAX_SLOT:
+        raise ToolError("pattern slot must be an integer from 0 to 127")
+    if type(variation) is not str or type(instrument) is not str or type(step) is not int:
+        raise ToolError("choose a variation, instrument and one-based step")
+    offset = CAPTURED_VELOCITY_OFFSETS.get((variation, instrument, step))
+    if offset is None:
+        raise ToolError("this step's velocity position has no verified panel capture")
+    if type(velocity) is not int or not 0 <= velocity <= 127:
+        raise ToolError("velocity must be an integer from 0 to 127")
+    if type(expect) is not int or not 0 <= expect <= 255:
+        raise ToolError("expect must be the displayed velocity byte")
+    if transport is None and not pattern_step_writes_available():
+        raise ToolError("pattern step writes are unavailable")
+    target = f"pattern {slot_to_panel(slot)} {variation} {instrument} step {step}"
+    backup = None
+    try:
+        with (transport if transport is not None else SequencerTransport()) as device:
+            if not pattern_step_writes_available(device):
+                raise ToolError("pattern step writes are unavailable")
+            baseline = Pattern.from_bytes(device.read_blob("pattern", slot)).to_bytes()
+            before = baseline[offset]
+            if before != expect:
+                raise PatternStepConflict(f"{target} is {before}, expected {expect}. No edit was sent.")
+            if before > 127:
+                raise ToolError(f"{target} has an unsupported velocity byte {before}. No edit was sent.")
+            result: PatternStepEdit = {"slot": slot, "variation": variation, "track": instrument,
+                                       "step": step, "before": before, "after": velocity,
+                                       "changed": velocity != before}
+            if velocity == before:
+                return result
+            replacement = baseline[:offset] + bytes((velocity,)) + baseline[offset + 1:]
+            backup = _backup_pattern(slot, baseline)
+            device._transfer_pattern(slot, replacement)
+            if device.read_blob("pattern", slot) != replacement:
+                raise TransportError("pattern read-back differs from the intended edit")
+            return result
+    except (OSError, subprocess.SubprocessError, TransportError) as error:
+        if backup is not None:
+            raise PatternStepConflict(f"Could not verify {target}. Original pattern backup: {backup}. "
+                                      f"{error}") from error
+        raise ToolError(str(error)) from error
 
 
 @tool("pattern.list",

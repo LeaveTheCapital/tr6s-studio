@@ -32,7 +32,11 @@ del _ns, _importlib
 # package attributes; put the public names back on top of them
 from ._core import device  # noqa: E402,F401,F811
 from .kit import KIT_PARAMETER_TOOLS
-from .pattern import PATTERN_PREVIEW_TOOL
+from .pattern import PATTERN_EDIT_TOOL, PATTERN_PREVIEW_TOOL, pattern_step_writes_available
 from ..kit import Kit  # noqa: E402,F401
 
-STUDIO_TOOLS = (*KIT_PARAMETER_TOOLS, PATTERN_PREVIEW_TOOL)
+STUDIO_TOOLS = (*KIT_PARAMETER_TOOLS, PATTERN_PREVIEW_TOOL, PATTERN_EDIT_TOOL)
+
+
+def available_studio_tools(transport=None) -> tuple[str, ...]:
+    return STUDIO_TOOLS if pattern_step_writes_available(transport) else STUDIO_TOOLS[:-1]

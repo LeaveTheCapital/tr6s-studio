@@ -49,6 +49,8 @@ def _fixture_kit() -> bytes:
 
 
 class OfflineTransport(SequencerTransport):
+    pattern_step_writes = True
+
     def __init__(self):
         self._blobs = {("pattern", 0): _fixture_pattern(), ("kit", 0): _fixture_kit()}
         self._lock = Lock()
@@ -71,3 +73,7 @@ class OfflineTransport(SequencerTransport):
         kit = bytearray(self.read_blob("kit", slot))
         kit[field.blob_offset(track)] = value
         self._blobs["kit", slot] = bytes(kit)
+
+    def _transfer_pattern(self, slot: int, blob: bytes):
+        self.read_blob("pattern", slot)
+        self._blobs["pattern", slot] = blob

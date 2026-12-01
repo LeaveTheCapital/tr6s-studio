@@ -243,3 +243,32 @@ def test_chat_rejects_untrusted_origins_and_malformed_or_unbounded_requests(stud
     assert send({**request, "history": request["history"] * 7})[0] == 400
     assert send({**request, "history": [{"role": "system", "text": "act"}]})[0] == 400
     assert send({**request, "context": {**request["context"], "pattern_slot": False}})[0] == 400
+
+
+def test_chat_edits_only_captured_steps_at_the_displayed_value(studio, monkeypatch):
+    transport, send = studio
+    baseline = transport.read_blob("pattern", 0)
+    request = _request(transport)
+    request["context"]["steps"] = {"A": {"BD": {"5": baseline[164]}}}
+
+    def codex(prompt, tools, tool, *, instructions):
+        assert json.loads(prompt) == request
+        assert "pattern_edit_step" in {spec["name"] for spec in tools}
+        edit = {"slot": 0, "variation": "A", "instrument": "BD", "step": 5,
+                "velocity": 0, "expect": baseline[164]}
+        assert not tool("pattern_edit_step", {**edit, "slot": 1})["ok"]
+        assert not tool("pattern_edit_step", {**edit, "step": 6})["ok"]
+        assert not tool("pattern_edit_step", {**edit, "expect": 80})["ok"]
+        assert tool("pattern_edit_step", edit)["ok"]
+        assert tool("pattern_edit_step", {**edit, "expect": 0, "velocity": 80})["ok"]
+        return "Set the step to velocity 80."
+
+    monkeypatch.setattr(studio_chat, "run_codex", codex)
+    status, body = send(request)
+    assert status == 200
+    assert [edit["after"] for edit in body["pattern_edits"]] == [0, 80]
+    assert len(body["errors"]) == 3
+    assert body["needs_refresh"] is False
+    expected = bytearray(baseline)
+    expected[164] = 80
+    assert transport.read_blob("pattern", 0) == expected

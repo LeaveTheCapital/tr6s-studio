@@ -5,13 +5,19 @@ from threading import Thread
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
+import pytest
+
+from tr6s.mcp_server import Server
 from tr6s.offline import OfflineTransport
+from tr6s.sequencer import SequencerTransport
 from tr6s.server import VerifiedStudioHandler
+from tr6s.tools import ToolError, available_studio_tools, call as call_tool
 
 
 def test_offline_studio_reads_edits_and_undoes_through_http():
     transport = OfflineTransport()
     baseline = transport.read_blob("kit", 0)
+    pattern_baseline = transport.read_blob("pattern", 0)
     handler = partial(VerifiedStudioHandler, transport=transport)
     with ThreadingHTTPServer(("127.0.0.1", 0), handler) as server:
         thread = Thread(target=server.serve_forever)
@@ -29,6 +35,8 @@ def test_offline_studio_reads_edits_and_undoes_through_http():
                 return response.status, json.load(response)
 
         try:
+            with urlopen(f"http://127.0.0.1:{server.server_port}/api/tools", timeout=3) as response:
+                assert "pattern.edit_step" in {tool["name"] for tool in json.load(response)}
             status, body = call("pattern.read_preview", slot="1-01")
             assert status == 200
             pattern = body["result"]
@@ -39,6 +47,23 @@ def test_offline_studio_reads_edits_and_undoes_through_http():
             assert list(a) == list(h) == ["BD", "SD", "LT", "HC", "CH", "OH"]
             assert all(len(steps) == 16 for rows in (a, h) for steps in rows.values())
             assert a != h
+            assert pattern["editable_steps"]["A"]["BD"] == [5]
+
+            step = {"slot": 0, "variation": "A", "instrument": "BD", "step": 5}
+            before_step = a["BD"][4]
+            status, body = call("pattern.edit_step", **step, velocity=0, expect=before_step)
+            assert status == 200
+            assert body["result"] == {"slot": 0, "variation": "A", "track": "BD", "step": 5,
+                                      "before": before_step, "after": 0, "changed": True}
+            expected_pattern = bytearray(pattern_baseline)
+            expected_pattern[164] = 0
+            assert transport.read_blob("pattern", 0) == expected_pattern
+            status, body = call("pattern.edit_step", **step, velocity=80, expect=before_step)
+            assert status == 400
+            assert "No edit was sent" in body["error"]
+            assert transport.read_blob("pattern", 0) == expected_pattern
+            assert call("pattern.edit_step", **step, velocity=before_step, expect=0)[0] == 200
+            assert transport.read_blob("pattern", 0) == pattern_baseline
 
             slot = pattern["kit"] - 1
             status, body = call("kit.read_parameters", slot=slot)
@@ -67,3 +92,39 @@ def test_offline_studio_reads_edits_and_undoes_through_http():
         finally:
             server.shutdown()
             thread.join()
+
+
+def test_unverified_transport_never_advertises_or_writes_pattern_steps(monkeypatch):
+    monkeypatch.setattr(SequencerTransport, "pattern_step_writes", False)
+    transport = OfflineTransport()
+    transport.pattern_step_writes = False
+    baseline = transport.read_blob("pattern", 0)
+    assert all("pattern.edit_step" not in available_studio_tools(mode) for mode in (None, transport))
+    result = Server().handle({"method": "tools/list", "id": 1})
+    assert "pattern_edit_step" not in {tool["name"] for tool in result["result"]["tools"]}
+    args = {"slot": 0, "variation": "A", "instrument": "BD", "step": 5,
+            "velocity": 0, "expect": baseline[164]}
+    for mode in (None, transport):
+        with pytest.raises(ToolError, match="pattern step writes are unavailable"):
+            call_tool("pattern.edit_step", args, transport=mode)
+    assert transport.read_blob("pattern", 0) == baseline
+
+
+def test_pattern_edit_keeps_prewrite_backup_when_readback_differs(tmp_path, monkeypatch):
+    monkeypatch.setenv("TR6S_DATA", str(tmp_path))
+    transport = OfflineTransport()
+    baseline = transport.read_blob("pattern", 0)
+
+    def transfer(slot, blob):
+        unexpected = bytearray(blob)
+        unexpected[165] ^= 1
+        transport._blobs["pattern", slot] = bytes(unexpected)
+
+    monkeypatch.setattr(transport, "_transfer_pattern", transfer)
+    args = {"slot": 0, "variation": "A", "instrument": "BD", "step": 5,
+            "velocity": 0, "expect": baseline[164]}
+    with pytest.raises(ToolError, match="pattern read-back differs") as error:
+        call_tool("pattern.edit_step", args, transport=transport)
+    backup, = (tmp_path / "pattern-backups").glob("pattern-1-01-*.bin")
+    assert str(backup) in str(error.value)
+    assert backup.read_bytes() == baseline

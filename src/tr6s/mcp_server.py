@@ -8,7 +8,7 @@ import traceback
 
 from . import config
 from .sequencer import SequencerTransport
-from .tools import REGISTRY, STUDIO_TOOLS, ToolError, call, close, schemas
+from .tools import PATTERN_EDIT_TOOL, REGISTRY, ToolError, available_studio_tools, call, close, schemas
 
 PROTOCOL_VERSIONS = ("2025-06-18", "2025-03-26", "2024-11-05")
 SERVER_INFO = {"name": "tr6s", "version": "0.1.0"}
@@ -94,9 +94,14 @@ Stop playback before reading or editing a slot. Read a kit with
 `kit_edit_parameter`. Each edit is checked against a fresh read of the full kit.
 Kit selection can refresh track levels from the physical faders.
 
-`pattern_read_preview` reads a slot without selecting it. The six-track velocity
-grid uses the layout inferred from TR-6S panel captures. Pattern editing, bulk
-uploads, and hardware commits are unavailable.
+`pattern_read_preview` reads a slot without selecting it.
+Arbitrary bulk uploads and hardware commits are unavailable.
+"""
+
+PATTERN_STEP_CONSTRAINTS = """
+Use `pattern_read_preview` to find captured positions in `editable_steps`.
+Pass the shown velocity as `expect` to `pattern_edit_step` to change one
+captured step while stopped. The edit checks every byte on read-back.
 """
 
 
@@ -106,8 +111,10 @@ def read_resource(uri: str, *, legacy: bool = False) -> dict:
         text = p.read_text() if p.exists() else "{}"
         return {"uri": uri, "mimeType": "application/json", "text": text}
     if uri == "tr6s://docs/constraints":
-        return {"uri": uri, "mimeType": "text/markdown",
-                "text": LEGACY_CONSTRAINTS if legacy else CONSTRAINTS}
+        text = LEGACY_CONSTRAINTS if legacy else CONSTRAINTS
+        if not legacy and PATTERN_EDIT_TOOL in available_studio_tools():
+            text += PATTERN_STEP_CONSTRAINTS
+        return {"uri": uri, "mimeType": "text/markdown", "text": text}
     if uri == "tr6s://device/state":
         try:
             if legacy:
@@ -128,7 +135,7 @@ class Server:
     def __init__(self, *, legacy: bool = False):
         self.initialized = False
         self.legacy = legacy
-        self.tools = REGISTRY if legacy else STUDIO_TOOLS
+        self.tools = REGISTRY.keys() - {PATTERN_EDIT_TOOL} if legacy else available_studio_tools()
         self.resources = [resource for resource in RESOURCES
                           if legacy or resource["uri"] != "tr6s://tones/catalog"]
 

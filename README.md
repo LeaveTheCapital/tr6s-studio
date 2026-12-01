@@ -85,6 +85,8 @@ env PYTHONPATH=src python3 -m tr6s.server
 
 Open `http://127.0.0.1:8733` and load a pattern slot such as `1-01`. Studio reads the pattern and its assigned kit without selecting either on the TR-6S. Switch between variations A–H to preview step velocities for all six tracks.
 
+While stopped, click an outlined step to toggle it between rest and velocity `80`. Studio checks the old velocity, backs up the slot, and verifies the full pattern after the edit. **Undo last step edit** restores the original velocity. Outlined steps are the positions confirmed by panel captures. The transfer changes the addressed pattern slot immediately and does not issue the hardware **WRITE** command.
+
 Select an instrument strip to edit Tune, Decay, Level, Gain, Pan, Reverb Send, or Delay Send for that track. Gain and Pan use raw values. **Undo last kit edit** restores the last verified change in the current tab if the device value still matches the edit. Selecting a kit on the hardware can refresh its track levels from the physical faders.
 
 ### Follow playback and pattern changes
@@ -97,7 +99,7 @@ Studio listens for MIDI clock and transport on Tonverk MIDI 1 when available and
 
 Install the Codex CLI on the machine running Studio and sign in there. Open Studio through `http://127.0.0.1:8733` or `http://localhost:8733`. Load a pattern, then ask Codex to “turn BD Tune up one on this kit.” Codex receives the pattern, viewed variation, assigned kit, and selected track. Verified edits appear in the kit controls and can be undone there. To try the workflow with an in-memory kit, start Studio with `--offline`.
 
-To connect a separate Codex session, run `env PYTHONPATH=src python3 -m tr6s.mcp_server` from this checkout as a stdio MCP server. It exposes `kit_read_parameters`, `kit_edit_parameter`, and `pattern_read_preview`.
+To connect a separate Codex session, run `env PYTHONPATH=src python3 -m tr6s.mcp_server` from this checkout as a stdio MCP server. It exposes `kit_read_parameters`, `kit_edit_parameter`, `pattern_read_preview`, and `pattern_edit_step`.
 
 Studio uses the ALSA sequencer. Start it with `--offline` to try the same screen and edit an in-memory kit without a connected TR-6S. `--kit-editor` remains an alias for the default interface. `--legacy` opens the original upstream hardware path.
 
@@ -113,7 +115,7 @@ Each edit sends a single parameter message and checks the entire kit on readback
 
 ## Current limits
 
-Pattern editing and live transport controls still need TR-6S adaptation. Bulk writes, commits, sample uploads, and tone deletion are disabled in the transport.
+Step editing requires stopped playback. General bulk uploads, commits, sample uploads, and tone deletion are disabled in the transport.
 
 See [the pattern capture plan](next-plan.md#resume-at-the-tr-6s) for the remaining mapping work. Kit tone selection remains a candidate. Native TR-6S CCs for tune, decay, and level edit the current kit on channel 10.
 
