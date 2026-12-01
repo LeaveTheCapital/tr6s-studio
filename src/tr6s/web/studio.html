@@ -10,6 +10,11 @@
 <body>
   <header class="bar">
     <div class="brand"><span class="logo" aria-hidden="true">▚▞</span>TR-6S / STUDIO</div>
+    <div class="studio-transport" role="group" aria-label="MIDI transport">
+      <span>Transport <strong id="transport-running">Unknown</strong></span>
+      <span>Clock <strong id="transport-clock">—</strong></span>
+      <span id="transport-source" hidden></span>
+    </div>
   </header>
 
   <main class="studio">
@@ -25,6 +30,7 @@
         </form>
       </div>
       <p class="studio-status" id="studio-status" role="status">Stop TR-6S playback, then load a pattern slot to preview it and edit its kit.</p>
+      <p class="studio-status studio-follow" id="pattern-follow" role="status" hidden></p>
       <div id="pattern-data" hidden>
         <div class="ptn-meta">
           <h2 id="m-name"></h2>

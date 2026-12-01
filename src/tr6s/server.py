@@ -12,6 +12,7 @@ Routes
     GET  /static/*              assets
     GET  /api/state             device + transport snapshot (+ cached pattern)
     GET  /api/events            SSE stream: transport, pattern, chat events
+    GET  /api/transport         Verified Studio transport snapshots via SSE
     GET  /api/tools             tool schemas
     POST /api/tool              {name, args} -> result
     POST /api/chat              Verified Studio turn; legacy chat progress arrives via SSE
@@ -26,6 +27,7 @@ import queue
 import threading
 import time
 import traceback
+from collections.abc import Callable
 from functools import partial
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from ipaddress import ip_address
@@ -36,6 +38,7 @@ from . import agent as agentmod
 from .device import DeviceError, slot_to_panel
 from . import melody as melodymod
 from .history import HISTORY
+from .live import LiveMonitor
 from .monitor import Monitor, active_instruments
 from .transport import TransportError
 from .ccmap import describe as cc_describe, label as cc_label, to_kit_value
@@ -51,6 +54,7 @@ from .tools import close as _tool_close
 from .tools import close as tool_close
 from .tools import device as tool_device
 from .tools import schemas
+from .tools.pattern import PATTERN_PREVIEW_TOOL
 
 WEB = Path(__file__).parent / "web"
 DEFAULT_PORT = 8733
@@ -1870,6 +1874,8 @@ class Handler(BaseHTTPRequestHandler):
             if p == "/api/tools":
                 return self._json([schema for schema in schemas()
                                    if (schema["name"] in STUDIO_TOOLS) == self.verified_studio])
+            if self.verified_studio and p == "/api/transport":
+                return self._verified_transport_events()
             if not self.verified_studio:
                 if p == "/api/state":
                     return self._json(STUDIO.state())
@@ -1880,7 +1886,10 @@ class Handler(BaseHTTPRequestHandler):
             self._json({"error": f"{type(e).__name__}: {e}"}, 500)
 
     def _events(self):
-        q = STUDIO.hub.subscribe()
+        return self._stream(STUDIO.hub, lambda: {"type": "hello", **STUDIO.state()})
+
+    def _stream(self, hub: Hub, snapshot: Callable[[], dict]):
+        q = hub.subscribe()
         self.send_response(200)
         self.send_header("Content-Type", "text/event-stream")
         self.send_header("Cache-Control", "no-store")
@@ -1888,7 +1897,9 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("X-Accel-Buffering", "no")
         self.end_headers()
         try:
-            self._push({"type": "hello", **STUDIO.state()})
+            initial = snapshot()
+            self._push(initial)
+            revision = initial.get("revision")
             while True:
                 try:
                     ev = q.get(timeout=10)
@@ -1896,11 +1907,15 @@ class Handler(BaseHTTPRequestHandler):
                     self.wfile.write(b": keepalive\n\n")
                     self.wfile.flush()
                     continue
+                if revision is not None:
+                    if ev["revision"] <= revision:
+                        continue
+                    revision = ev["revision"]
                 self._push(ev)
         except (BrokenPipeError, ConnectionResetError, OSError):
             pass
         finally:
-            STUDIO.hub.unsubscribe(q)
+            hub.unsubscribe(q)
 
     def _push(self, ev: dict):
         payload = json.dumps(ev, default=str)
@@ -1934,6 +1949,8 @@ class Handler(BaseHTTPRequestHandler):
                 except ToolError as e:
                     return self._json({"error": str(e)}, 400)
                 if self.verified_studio:
+                    if name == PATTERN_PREVIEW_TOOL and self.live_stream is not None:
+                        self.live_stream[1].seed_stopped()
                     return self._json({"result": result})
                 _log_tool_change("studio", name, args, result)
                 # a write may have changed what is on screen. A kit write
@@ -2157,9 +2174,17 @@ def _start_legacy_studio(args):
 class VerifiedStudioHandler(Handler):
     verified_studio = True
 
-    def __init__(self, *args, transport: SequencerTransport | None = None, **kwargs):
+    def __init__(self, *args, transport: SequencerTransport | None = None,
+                 live_stream: tuple[Hub, LiveMonitor] | None = None, **kwargs):
         self.tool_transport = transport
+        self.live_stream = live_stream
         super().__init__(*args, **kwargs)
+
+    def _verified_transport_events(self):
+        if self.live_stream is None:
+            return self._send(204, b"", "text/plain")
+        hub, monitor = self.live_stream
+        return self._stream(hub, monitor.snapshot)
 
     def _local_chat_origin(self) -> bool:
         hosts = self.headers.get_all("Host", [])
@@ -2219,6 +2244,8 @@ def main(argv=None):
     ap.add_argument("--host", default="127.0.0.1")
     ap.add_argument("--slot", default=None,
                     help="pattern to show on startup in legacy mode, e.g. 8-07")
+    ap.add_argument("--clock-port", metavar="CLIENT:PORT",
+                    help="ALSA source for MIDI clock and transport (default: Tonverk MIDI 1 if present)")
     mode = ap.add_mutually_exclusive_group()
     mode.add_argument("--offline", action="store_true",
                       help="open the TR-6S Studio with in-memory fixtures")
@@ -2227,8 +2254,11 @@ def main(argv=None):
     mode.add_argument("--legacy", action="store_true",
                       help="open the inherited TR-8S Studio on hardware")
     args = ap.parse_args(argv)
+    if args.clock_port and not re.fullmatch(r"[0-9]{1,3}:[0-9]{1,3}", args.clock_port):
+        ap.error("--clock-port must use an ALSA client:port address")
 
     legacy = args.legacy or (args.slot is not None and not (args.kit_editor or args.offline))
+    monitor = None
     if args.offline:
         from .offline import OfflineTransport
 
@@ -2238,16 +2268,22 @@ def main(argv=None):
         _start_legacy_studio(args)
         handler = Handler
     else:
-        handler = VerifiedStudioHandler
+        hub = Hub()
+        monitor = LiveMonitor(clock_port=args.clock_port, on_change=hub.publish)
+        handler = partial(VerifiedStudioHandler, live_stream=(hub, monitor))
     srv = ThreadingHTTPServer((args.host, args.port), handler)
     srv.daemon_threads = True
     print(f"\n  tr6s studio -> http://{args.host}:{srv.server_port}\n", flush=True)
     try:
+        if monitor is not None:
+            monitor.start()
         srv.serve_forever()
     except KeyboardInterrupt:
         print("\nshutting down")
     finally:
         srv.server_close()
+        if monitor is not None:
+            monitor.close()
         if legacy:
             tool_close()
     return 0

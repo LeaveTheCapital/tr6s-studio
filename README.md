@@ -87,6 +87,12 @@ Open `http://127.0.0.1:8733` and load a pattern slot such as `1-01`. Studio read
 
 Select an instrument strip to edit Tune, Decay, Level, Gain, Pan, Reverb Send, or Delay Send for that track. Gain and Pan use raw values. **Undo last kit edit** restores the last verified change in the current tab if the device value still matches the edit. Selecting a kit on the hardware can refresh its track levels from the physical faders.
 
+### Follow playback and pattern changes
+
+With **Tx EditData** enabled on the TR-6S, Studio follows playback, step position, and pattern changes from USB MIDI 2. Load the initial pattern while stopped. If the TR-6S announces a new pattern during playback, Studio waits until Stop to read it and its assigned kit. Reads and edits require stopped playback.
+
+Studio listens for MIDI clock and transport on Tonverk MIDI 1 when available and on TR-6S MIDI 1 otherwise. To use a different source, pass `--clock-port CLIENT:PORT` using the address from `aseqdump -l`. The TR-6S step position takes priority over the clock-derived playhead.
+
 ### Ask Codex in Studio
 
 Install the Codex CLI on the machine running Studio and sign in there. Open Studio through `http://127.0.0.1:8733` or `http://localhost:8733`. Load a pattern, then ask Codex to “turn BD Tune up one on this kit.” Codex receives the pattern, viewed variation, assigned kit, and selected track. Verified edits appear in the kit controls and can be undone there. To try the workflow with an in-memory kit, start Studio with `--offline`.

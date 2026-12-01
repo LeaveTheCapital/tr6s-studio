@@ -2,6 +2,7 @@ const $ = (id) => document.getElementById(id);
 const TRACKS = ["BD", "SD", "LT", "HC", "CH", "OH"];
 const VARIATIONS = ["A", "B", "C", "D", "E", "F", "G", "H"];
 const SCALE_LABELS = { "8T": "8th triplet", "16T": "16th triplet", "16": "16th", "32": "32nd" };
+const PULSES_PER_STEP = { "8T": 8, "16T": 4, "16": 6, "32": 3 };
 const CHAT_HISTORY_LIMIT = 12;
 const CHAT_ROLES = {
   user: ["you", "You"],
@@ -18,7 +19,10 @@ const state = {
   operation: null,
   needsRefresh: false,
   chat: { view: null, history: [] },
+  transport: {},
+  follow: { revision: null, pending: null },
 };
+let drawnStep = null;
 
 async function post(path, body) {
   const response = await fetch(path, {
@@ -74,6 +78,7 @@ function renderVariation() {
     }
     $("grid").append(row);
   }
+  renderPlayhead(true);
 }
 
 function renderPattern() {
@@ -95,25 +100,117 @@ function undoableEdit() {
 function updateControls() {
   const { operation, needsRefresh, pattern, kit } = state;
   const busy = operation !== null;
+  const playing = state.transport.playing === true;
   const lastEdit = undoableEdit();
-  $("pattern-load").disabled = $("pattern-slot").disabled = busy;
-  $("pattern-refresh").disabled = busy || !pattern;
-  $("kit-controls").disabled = busy || needsRefresh || !kit;
-  $("kit-undo").disabled = busy || needsRefresh || !lastEdit;
+  $("pattern-load").disabled = $("pattern-slot").disabled = busy || playing;
+  $("pattern-refresh").disabled = busy || playing || !pattern;
+  $("kit-controls").disabled = busy || playing || needsRefresh || !kit;
+  $("kit-undo").disabled = busy || playing || needsRefresh || !lastEdit;
   $("kit-undo").title = lastEdit ? `Restore ${lastEdit.track} ${kit.parameters[lastEdit.parameter].label}` : "";
   for (const button of document.querySelectorAll("#variations button, #strips button")) {
     button.disabled = busy;
   }
 
-  $("chat-input").readOnly = busy || needsRefresh || !pattern;
+  $("chat-input").readOnly = busy || playing || needsRefresh || !pattern;
   $("chat-send").disabled = $("chat-input").readOnly || !$("chat-input").value.trim();
   let chatStatus = "";
   if (operation === "chat") chatStatus = "Waiting for Codex…";
   else if (busy) chatStatus = "Waiting for Studio…";
+  else if (playing) chatStatus = "Stop playback to use Codex.";
   else if (needsRefresh && pattern) chatStatus = "Refresh the pattern to continue.";
   else if (!pattern) chatStatus = "Load a pattern to chat with Codex.";
   else if (!kit) chatStatus = "Kit unavailable. You can ask Codex about the pattern.";
   if ($("chat-status").textContent !== chatStatus) $("chat-status").textContent = chatStatus;
+}
+
+function slotToPanel(slot) {
+  return `${Math.floor(slot / 16) + 1}-${String(slot % 16 + 1).padStart(2, "0")}`;
+}
+
+function renderPlayhead(force = false) {
+  const { playing, step, pulse } = state.transport;
+  const division = PULSES_PER_STEP[state.pattern?.scale];
+  let current = null;
+  if (playing === true && state.pattern) {
+    if (Number.isInteger(step) && step >= 0 && step < 16) current = step + 1;
+    else if (Number.isInteger(pulse) && pulse >= 0 && division) current = Math.floor(pulse / division) % 16 + 1;
+  }
+  if (current === drawnStep && !force) return;
+  drawnStep = current;
+  for (const element of document.querySelectorAll("#ruler [data-step], #grid [data-step]")) {
+    const active = Number(element.dataset.step) === current;
+    element.classList.toggle("here", active);
+    if (element.parentElement === $("ruler")) {
+      if (active) element.setAttribute("aria-current", "step");
+      else element.removeAttribute("aria-current");
+    }
+  }
+}
+
+function renderTransport() {
+  const { playing, clock, bpm, source } = state.transport;
+  const running = $("transport-running");
+  const clockLabel = clock && Number.isFinite(bpm) ? `${bpm.toFixed(1)} BPM` : clock ? "Receiving" : "—";
+  const runningLabel = playing === true ? "PLAY" : playing === false ? "STOP" : "Unknown";
+  if (running.textContent !== runningLabel) running.textContent = runningLabel;
+  running.dataset.playing = String(playing === true);
+  if ($("transport-clock").textContent !== clockLabel) $("transport-clock").textContent = clockLabel;
+  if ($("transport-source").textContent !== (source ?? "")) $("transport-source").textContent = source ?? "";
+  $("transport-source").hidden = !source;
+  renderPlayhead();
+}
+
+function renderFollow() {
+  const slot = state.follow.pending;
+  const label = $("pattern-follow");
+  label.hidden = slot === null;
+  if (slot === null) return;
+  const message = state.transport.playing === false ? `Pattern ${slotToPanel(slot)} queued.`
+    : `Pattern ${slotToPanel(slot)} will load after Stop.`;
+  if (label.textContent !== message) label.textContent = message;
+}
+
+function followPending() {
+  const slot = state.follow.pending;
+  if (slot === null || state.operation || state.transport.playing !== false) return;
+  state.follow.pending = null;
+  renderFollow();
+  loadPattern(slotToPanel(slot), slot);
+}
+
+function finishOperation() {
+  state.operation = null;
+  updateControls();
+  followPending();
+}
+
+function acceptTransport(transport) {
+  if (!transport || typeof transport !== "object") return;
+  const previousPlaying = state.transport.playing;
+  state.transport = transport;
+  const { pattern, pattern_revision: revision } = transport;
+  const previous = state.follow.revision;
+  if (Number.isInteger(revision) && revision >= 0) {
+    if (previous !== null) {
+      if (revision < previous) state.follow.pending = null;
+      if (revision > previous && Number.isInteger(pattern) && pattern >= 0 && pattern < 128) {
+        state.follow.pending = pattern;
+      }
+    }
+    state.follow.revision = revision;
+  }
+  renderTransport();
+  renderFollow();
+  if (transport.playing !== previousPlaying) updateControls();
+  followPending();
+}
+
+function connectTransport() {
+  const events = new EventSource("/api/transport");
+  events.onmessage = (event) => {
+    try { acceptTransport(JSON.parse(event.data)); } catch {}
+  };
+  events.onerror = () => acceptTransport({});
 }
 
 function renderFields() {
@@ -146,8 +243,12 @@ function renderFields() {
   updateControls();
 }
 
-async function loadPattern(slot) {
-  if (state.operation) return;
+async function loadPattern(slot, followedSlot = null) {
+  if (state.operation || state.transport.playing === true) return;
+  if (followedSlot === null) {
+    state.follow.pending = null;
+    renderFollow();
+  }
   const previous = state.pattern;
   state.operation = "load";
   state.kit = null;
@@ -175,7 +276,9 @@ async function loadPattern(slot) {
     $("studio-status").textContent = error.message;
   }
 
-  if (state.pattern) {
+  if (state.pattern && state.transport.playing === true) {
+    $("studio-status").textContent = "Stop playback to read the assigned kit.";
+  } else if (state.pattern) {
     const number = state.pattern.kit;
     const panelKit = String(number).padStart(3, "0");
     $("studio-status").textContent = `Reading kit ${panelKit}…`;
@@ -196,8 +299,11 @@ async function loadPattern(slot) {
       $("studio-status").textContent = `Could not load kit ${panelKit}. ${error.message}`;
     }
   }
-  state.operation = null;
-  updateControls();
+  if (followedSlot !== null && !state.kit && state.transport.playing === true && state.follow.pending === null) {
+    state.follow.pending = followedSlot;
+    renderFollow();
+  }
+  finishOperation();
 }
 
 function applyKitEdit(result, undo = false) {
@@ -211,7 +317,7 @@ function applyKitEdit(result, undo = false) {
 
 async function edit(track, parameter, value, undo = false) {
   const { kit, operation, needsRefresh } = state;
-  if (operation || needsRefresh || !kit) return;
+  if (operation || state.transport.playing === true || needsRefresh || !kit) return;
   const expect = kit.tracks[track][parameter];
   const label = `${track} ${kit.parameters[parameter].label}`;
   state.operation = "edit";
@@ -229,8 +335,7 @@ async function edit(track, parameter, value, undo = false) {
     state.needsRefresh = true;
     $("studio-status").textContent = `${error.message} Refresh the pattern before editing.`;
   } finally {
-    state.operation = null;
-    updateControls();
+    finishOperation();
   }
 }
 
@@ -250,7 +355,7 @@ async function sendChat() {
   const { operation, needsRefresh, pattern, variation, kit, track, chat } = state;
   const input = $("chat-input");
   const message = input.value.trim();
-  if (operation || needsRefresh || !pattern || !message) return;
+  if (operation || state.transport.playing === true || needsRefresh || !pattern || !message) return;
   const restoreFocus = document.activeElement === $("chat-send");
 
   state.operation = "chat";
@@ -304,8 +409,7 @@ async function sendChat() {
     state.needsRefresh = kit !== null;
     addChatMessage("error", error.message);
   } finally {
-    state.operation = null;
-    updateControls();
+    finishOperation();
     if (restoreFocus && document.activeElement === document.body && !input.readOnly) input.focus();
   }
 }
@@ -313,6 +417,7 @@ async function sendChat() {
 for (let step = 1; step <= 16; step += 1) {
   const heading = document.createElement("span");
   heading.textContent = step;
+  heading.dataset.step = step;
   heading.classList.toggle("beat", step % 4 === 1);
   heading.setAttribute("role", "columnheader");
   $("ruler").append(heading);
@@ -373,3 +478,4 @@ $("chat-form").addEventListener("submit", (event) => {
   event.preventDefault();
   sendChat();
 });
+connectTransport();

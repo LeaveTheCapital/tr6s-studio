@@ -1071,6 +1071,15 @@ button:disabled { opacity: .45; cursor: not-allowed; }
   overflow: auto;
 }
 .studio [hidden] { display: none; }
+.studio-transport {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  color: var(--fg-dim);
+}
+.studio-transport strong { color: var(--fg); }
+.studio-transport [data-playing="true"] { color: var(--accent); }
+.studio-follow { color: var(--fg-dim); }
 .studio .panel-head { flex-wrap: wrap; }
 .studio .panel-head h1, .studio .panel-head h2, .studio .ptn-meta h2 {
   margin: 0;
