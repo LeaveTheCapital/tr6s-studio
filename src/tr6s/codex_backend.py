@@ -14,6 +14,8 @@ import time
 from collections import deque
 from collections.abc import Callable
 
+from . import __version__
+
 
 TURN_TIMEOUT = 180
 _DISABLED_FEATURES = (
@@ -83,7 +85,7 @@ class _Connection:
             "error": {"code": -32601, "message": "Studio does not support this request."},
         })
 
-    def request(self, method: str, params: dict, pending: deque | None = None) -> dict:
+    def request(self, method: str, params: dict, pending: deque[dict] | None = None) -> dict:
         self._next_id += 1
         request_id = self._next_id
         self.send({"id": request_id, "method": method, "params": params})
@@ -101,13 +103,15 @@ class _Connection:
 
 
 def _tool_reply(
-    params: dict,
+    params: object,
     thread_id: str,
     turn_id: str,
     allowed_tools: set[str],
     call_tool: Callable[[str, dict], dict],
     replies: dict[str, dict],
 ) -> dict:
+    if not isinstance(params, dict):
+        return _tool_result({"ok": False, "error": "Invalid Studio tool request."})
     name = params.get("tool")
     arguments = params.get("arguments")
     call_id = params.get("callId")
@@ -144,7 +148,7 @@ def _run_turn(
     instructions: str,
 ) -> str:
     connection.request("initialize", {
-        "clientInfo": {"name": "tr6s_studio", "title": "TR-6S Studio", "version": "0.1.0"},
+        "clientInfo": {"name": "tr6s_studio", "title": "TR-6S Studio", "version": __version__},
         "capabilities": {"experimentalApi": True},
     })
     connection.send({"method": "initialized"})
@@ -165,14 +169,14 @@ def _run_turn(
     }, pending)
     turn_id = started["turn"]["id"]
     replies: dict[str, dict] = {}
-    answers: dict[str | None, str] = {}
+    final_answer = ""
+    last_answer = ""
     while True:
         message = pending.popleft() if pending else connection.receive()
         method = message.get("method")
         if method == _TOOL_CALL:
-            result = _tool_reply(
-                message["params"], thread_id, turn_id, allowed_tools, call_tool, replies,
-            )
+            result = _tool_reply(message.get("params"), thread_id, turn_id, allowed_tools,
+                                 call_tool, replies)
             connection.send({"id": message["id"], "result": result})
         elif method is not None and "id" in message:
             connection.reject(message)
@@ -181,7 +185,11 @@ def _run_turn(
             if params["threadId"] == thread_id and params["turnId"] == turn_id:
                 item = params["item"]
                 if item["type"] == "agentMessage":
-                    answers[item.get("phase")] = item["text"]
+                    phase = item.get("phase")
+                    if phase == "final_answer":
+                        final_answer = item["text"]
+                    elif phase in (None, "partial_answer"):
+                        last_answer = item["text"]
         elif method == _TURN_COMPLETED:
             params = message["params"]
             turn = params["turn"]
@@ -190,8 +198,8 @@ def _run_turn(
             if turn["status"] != "completed":
                 detail = (turn.get("error") or {}).get("message") or turn["status"]
                 raise CodexError(f"Codex could not complete the turn: {detail}")
-            answer = answers.get("final_answer") or answers.get(None) or answers.get("partial_answer")
-            if not answer or not answer.strip():
+            answer = final_answer or last_answer
+            if not answer.strip():
                 raise CodexError("Codex completed the turn without a reply.")
             return answer
 
