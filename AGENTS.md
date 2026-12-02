@@ -9,3 +9,5 @@ Run the offline suite with `PYTHONPATH=src .venv/bin/python -m pytest tests --ig
 This repo ports `ideaCompany/tr8s-studio` to the TR-6S, with Codex taking over the assistant role that Claude fills upstream. Use [next-plan.md](next-plan.md) for the Studio roadmap and verified TR-6S parameter locations.
 
 For Roland's manual, parameter guide, and MIDI chart, start with the [shared TR-6S reference](../tda/docs/reference/roland-tr6s/README.md) in the sibling `tda` checkout. Use [the protocol notes](docs/PROTOCOL.md) for hardware captures.
+
+For Hermes Kanban card operations and the `hermes-week` activity command, follow the user-level [Hermes Kanban workflow skill](/home/hellohenry/.codex/skills/hermes-kanban-workflow/SKILL.md).
