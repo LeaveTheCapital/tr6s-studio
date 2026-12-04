@@ -1,0 +1,332 @@
+[
+  {
+    "track": "BD",
+    "offset": 388,
+    "raw_bytes": [
+      72,
+      0
+    ],
+    "tone_id": 72,
+    "panel_name": "606 Bass",
+    "source": "Owner panel confirmation and stopped kit bulk read",
+    "blob": "backups/tr6s-instrument-names-20261202/kit-005-baseline.bin",
+    "sha256": "07669cf8b6eef2e536a661f5f400f7c5dbb45ad1c8b58252e9e76d0b1d5f8026",
+    "kit_panel_number": 5
+  },
+  {
+    "track": "SD",
+    "offset": 440,
+    "raw_bytes": [
+      73,
+      0
+    ],
+    "tone_id": 73,
+    "panel_name": "606 Snare",
+    "source": "Owner panel confirmation and stopped kit bulk read",
+    "blob": "backups/tr6s-instrument-names-20261202/kit-005-baseline.bin",
+    "sha256": "07669cf8b6eef2e536a661f5f400f7c5dbb45ad1c8b58252e9e76d0b1d5f8026",
+    "kit_panel_number": 5
+  },
+  {
+    "track": "LT",
+    "offset": 492,
+    "raw_bytes": [
+      85,
+      0
+    ],
+    "tone_id": 85,
+    "panel_name": "606 Full Tom",
+    "source": "Owner panel confirmation and stopped kit bulk read",
+    "blob": "backups/tr6s-instrument-names-20261202/kit-005-baseline.bin",
+    "sha256": "07669cf8b6eef2e536a661f5f400f7c5dbb45ad1c8b58252e9e76d0b1d5f8026",
+    "kit_panel_number": 5
+  },
+  {
+    "track": "HC",
+    "offset": 544,
+    "raw_bytes": [
+      17,
+      0
+    ],
+    "tone_id": 17,
+    "panel_name": "808 Hand Clap",
+    "source": "Owner panel confirmation and stopped kit bulk read",
+    "blob": "backups/tr6s-instrument-names-20261202/kit-005-baseline.bin",
+    "sha256": "07669cf8b6eef2e536a661f5f400f7c5dbb45ad1c8b58252e9e76d0b1d5f8026",
+    "kit_panel_number": 5
+  },
+  {
+    "track": "CH",
+    "offset": 596,
+    "raw_bytes": [
+      77,
+      0
+    ],
+    "tone_id": 77,
+    "panel_name": "606 Closed HH",
+    "source": "Owner panel confirmation and stopped kit bulk read",
+    "blob": "backups/tr6s-instrument-names-20261202/kit-005-baseline.bin",
+    "sha256": "07669cf8b6eef2e536a661f5f400f7c5dbb45ad1c8b58252e9e76d0b1d5f8026",
+    "kit_panel_number": 5
+  },
+  {
+    "track": "OH",
+    "offset": 648,
+    "raw_bytes": [
+      78,
+      0
+    ],
+    "tone_id": 78,
+    "panel_name": "606 Open HH",
+    "source": "Owner panel confirmation and stopped kit bulk read",
+    "blob": "backups/tr6s-instrument-names-20261202/kit-005-baseline.bin",
+    "sha256": "07669cf8b6eef2e536a661f5f400f7c5dbb45ad1c8b58252e9e76d0b1d5f8026",
+    "kit_panel_number": 5
+  },
+  {
+    "track": "BD",
+    "offset": 388,
+    "raw_bytes": [
+      0,
+      0
+    ],
+    "tone_id": 0,
+    "panel_name": "808 Bass1",
+    "source": "Owner panel confirmation and kit bulk read",
+    "blob": "backups/tr6s-instrument-names-20261202/kit-004-baseline.bin",
+    "sha256": "f0da370753d313fbf38607e62b5ebbf7232caeeca41cc17e3392d88b7a476d5e",
+    "kit_panel_number": 4
+  },
+  {
+    "track": "SD",
+    "offset": 440,
+    "raw_bytes": [
+      30,
+      0
+    ],
+    "tone_id": 30,
+    "panel_name": "909 Snare1",
+    "source": "Owner panel confirmation and kit bulk read",
+    "blob": "backups/tr6s-instrument-names-20261202/kit-004-baseline.bin",
+    "sha256": "f0da370753d313fbf38607e62b5ebbf7232caeeca41cc17e3392d88b7a476d5e",
+    "kit_panel_number": 4
+  },
+  {
+    "track": "LT",
+    "offset": 492,
+    "raw_bytes": [
+      35,
+      0
+    ],
+    "tone_id": 35,
+    "panel_name": "909 High Tom",
+    "source": "Owner panel confirmation and kit bulk read",
+    "blob": "backups/tr6s-instrument-names-20261202/kit-004-baseline.bin",
+    "sha256": "f0da370753d313fbf38607e62b5ebbf7232caeeca41cc17e3392d88b7a476d5e",
+    "kit_panel_number": 4
+  },
+  {
+    "track": "HC",
+    "offset": 544,
+    "raw_bytes": [
+      59,
+      0
+    ],
+    "tone_id": 59,
+    "panel_name": "727MtHiConga/OHC",
+    "source": "Owner panel confirmation and kit bulk read",
+    "blob": "backups/tr6s-instrument-names-20261202/kit-004-baseline.bin",
+    "sha256": "f0da370753d313fbf38607e62b5ebbf7232caeeca41cc17e3392d88b7a476d5e",
+    "kit_panel_number": 4
+  },
+  {
+    "track": "CH",
+    "offset": 596,
+    "raw_bytes": [
+      64,
+      0
+    ],
+    "tone_id": 64,
+    "panel_name": "727 HighAgogo/LA",
+    "source": "Owner panel confirmation and kit bulk read",
+    "blob": "backups/tr6s-instrument-names-20261202/kit-004-baseline.bin",
+    "sha256": "f0da370753d313fbf38607e62b5ebbf7232caeeca41cc17e3392d88b7a476d5e",
+    "kit_panel_number": 4
+  },
+  {
+    "track": "OH",
+    "offset": 648,
+    "raw_bytes": [
+      66,
+      0
+    ],
+    "tone_id": 66,
+    "panel_name": "727 Cabasa/MA",
+    "source": "Owner panel confirmation and kit bulk read",
+    "blob": "backups/tr6s-instrument-names-20261202/kit-004-baseline.bin",
+    "sha256": "f0da370753d313fbf38607e62b5ebbf7232caeeca41cc17e3392d88b7a476d5e",
+    "kit_panel_number": 4
+  },
+  {
+    "track": "BD",
+    "offset": 388,
+    "raw_bytes": [
+      1,
+      0
+    ],
+    "tone_id": 1,
+    "panel_name": "808 Bass2",
+    "source": "Owner confirmed requested six-tone assignments; kit bulk read",
+    "blob": "backups/tr6s-instrument-names-20261202/kit-031-boundary-check.bin",
+    "sha256": "8deb79ad7dff35f76104128b51bc87b1b806b2004ba9485502febd5eddf3d949",
+    "kit_panel_number": 31
+  },
+  {
+    "track": "SD",
+    "offset": 440,
+    "raw_bytes": [
+      80,
+      0
+    ],
+    "tone_id": 80,
+    "panel_name": "606 Gate Cymbal",
+    "source": "Owner confirmed requested six-tone assignments; kit bulk read",
+    "blob": "backups/tr6s-instrument-names-20261202/kit-031-boundary-check.bin",
+    "sha256": "8deb79ad7dff35f76104128b51bc87b1b806b2004ba9485502febd5eddf3d949",
+    "kit_panel_number": 31
+  },
+  {
+    "track": "LT",
+    "offset": 492,
+    "raw_bytes": [
+      152,
+      0
+    ],
+    "tone_id": 152,
+    "panel_name": "FM Kick Model",
+    "source": "Owner confirmed requested six-tone assignments; kit bulk read",
+    "blob": "backups/tr6s-instrument-names-20261202/kit-031-boundary-check.bin",
+    "sha256": "8deb79ad7dff35f76104128b51bc87b1b806b2004ba9485502febd5eddf3d949",
+    "kit_panel_number": 31
+  },
+  {
+    "track": "HC",
+    "offset": 544,
+    "raw_bytes": [
+      181,
+      0
+    ],
+    "tone_id": 181,
+    "panel_name": "626 Kick1",
+    "source": "Owner confirmed requested six-tone assignments; kit bulk read",
+    "blob": "backups/tr6s-instrument-names-20261202/kit-031-boundary-check.bin",
+    "sha256": "8deb79ad7dff35f76104128b51bc87b1b806b2004ba9485502febd5eddf3d949",
+    "kit_panel_number": 31
+  },
+  {
+    "track": "CH",
+    "offset": 596,
+    "raw_bytes": [
+      195,
+      1
+    ],
+    "tone_id": 451,
+    "panel_name": "OSC Sine Low",
+    "source": "Owner confirmed requested six-tone assignments; kit bulk read",
+    "blob": "backups/tr6s-instrument-names-20261202/kit-031-boundary-check.bin",
+    "sha256": "8deb79ad7dff35f76104128b51bc87b1b806b2004ba9485502febd5eddf3d949",
+    "kit_panel_number": 31
+  },
+  {
+    "track": "OH",
+    "offset": 648,
+    "raw_bytes": [
+      9,
+      2
+    ],
+    "tone_id": 521,
+    "panel_name": "Syn.Str 7th",
+    "source": "Owner confirmed requested six-tone assignments; kit bulk read",
+    "blob": "backups/tr6s-instrument-names-20261202/kit-031-boundary-check.bin",
+    "sha256": "8deb79ad7dff35f76104128b51bc87b1b806b2004ba9485502febd5eddf3d949",
+    "kit_panel_number": 31
+  },
+  {
+    "track": "BD",
+    "offset": 388,
+    "raw_bytes": [
+      28,
+      0
+    ],
+    "tone_id": 28,
+    "panel_name": "909 Attack Bass",
+    "source": "next-plan.md panel capture record, 2026-11-29 or 2026-11-30",
+    "blob": "backups/tr6s-tone-last-step-accent-20261129-A6BrIh/kit-001-baseline.bin",
+    "sha256": "92e8aca9dc6123da5655ab14cf40c66732b851b4d25fac021db26202d24d267c"
+  },
+  {
+    "track": "BD",
+    "offset": 388,
+    "raw_bytes": [
+      29,
+      0
+    ],
+    "tone_id": 29,
+    "panel_name": "909 Low Bass",
+    "source": "next-plan.md panel capture record, 2026-11-29 or 2026-11-30",
+    "blob": "backups/tr6s-tone-last-step-accent-20261129-A6BrIh/kit-001-bd-909-low-bass.bin",
+    "sha256": "44cf672cca7834d99f3a7776c9c5d7d77c11cecbd00ea4b74021f5eb0b85b885"
+  },
+  {
+    "track": "BD",
+    "offset": 388,
+    "raw_bytes": [
+      200,
+      0
+    ],
+    "tone_id": 200,
+    "panel_name": "106 Kick",
+    "source": "next-plan.md panel capture record, 2026-11-29 or 2026-11-30",
+    "blob": "backups/tr6s-params-20261130-zZs4ys/kit-000-bd-106-kick.bin",
+    "sha256": "5d97b1db3404269be387339951c0c53bfd4942e9bd035064d5af15d326487547"
+  },
+  {
+    "track": "BD",
+    "offset": 388,
+    "raw_bytes": [
+      86,
+      0
+    ],
+    "tone_id": 86,
+    "panel_name": "FM Taste",
+    "source": "next-plan.md panel capture record, 2026-11-29 or 2026-11-30",
+    "blob": "backups/tr6s-params-20261130-zZs4ys/kit-030-bd-fm-taste-baseline.bin",
+    "sha256": "467040d25cb4c6e85d45b33b9466d384423884c6301e992f77850522550c93f7"
+  },
+  {
+    "track": "BD",
+    "offset": 388,
+    "raw_bytes": [
+      179,
+      1
+    ],
+    "tone_id": 435,
+    "panel_name": "Soft Pad",
+    "source": "next-plan.md panel capture record, 2026-11-29 or 2026-11-30",
+    "blob": "backups/tr6s-params-20261130-zZs4ys/kit-030-bd-soft-pad.bin",
+    "sha256": "c46f0633a1274820c79d5919c8899a57d8d9cab1a7c76e92037b89e24f37f591"
+  },
+  {
+    "track": "SD",
+    "offset": 440,
+    "raw_bytes": [
+      103,
+      0
+    ],
+    "tone_id": 103,
+    "panel_name": "Toned",
+    "source": "next-plan.md panel capture record, 2026-11-29 or 2026-11-30",
+    "blob": "backups/tr6s-params-20261130-zZs4ys/kit-030-bd-fm-taste-baseline.bin",
+    "sha256": "467040d25cb4c6e85d45b33b9466d384423884c6301e992f77850522550c93f7"
+  }
+]

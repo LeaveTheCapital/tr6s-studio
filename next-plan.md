@@ -19,7 +19,32 @@ The owner designated pattern `5-15` (`626_Variation_1`, slot 78) for the stopped
 
 Run the offline suite and the stage’s behavior check before each commit. The first three stages can proceed while the disposable pattern slot is being arranged. See [Use TR-6S Studio](README.md#use-tr-6s-studio) for the current interface and the offline launch command.
 
-## Kit 031 capture handoff (2026-12-01)
+## Factory tone names and kit 031 handoff (2026-12-02)
+
+The [factory tone evidence](notes/factory-tones/README.md) contains a candidate lookup for 429 of Roland's 499 listed presets. All 24 captured ID/name pairs match. Another 405 assignments are inferred from FM and factory-sample list ordering. Seventy ACB names remain unassigned. User samples are excluded. Studio does not yet consume this lookup. Run `python3 scripts/build_factory_tone_lookup.py --check` to verify the saved artifact against the observations and available capture files.
+
+Kit 031 is currently assigned BD `808 Bass2` (1), SD `606 Gate Cymbal` (80), LT `FM Kick Model` (152), HC `626 Kick1` (181), CH `OSC Sine Low` (451), and OH `Syn.Str 7th` (521). The owner confirmed the batch and the kit bulk read captured those IDs. Hardware WRITE was not requested. The original tones have not been restored. [Before](backups/tr6s-instrument-names-20261202/kit-031-before-boundary-check.bin) and [after](backups/tr6s-instrument-names-20261202/kit-031-boundary-check.bin) captures are available locally.
+
+### Next step: capture the 808 ACB ordering
+
+Resume with the owner at the panel on December 3. Hermes card `t_64cc6c61`, "Capture six TR-6S 808 ACB tone IDs at the panel", is Ready and unassigned on the `tda` board.
+
+Confirm scratch kit 031 and stopped playback. Take a fresh baseline before the owner changes the tones. Power cycling or kit selection may have changed the state recorded above. Then ask the owner to assign this batch without using hardware WRITE.
+
+| Track | Category | Tone |
+| --- | --- | --- |
+| BD | TOM | 808 Low Tom |
+| SD | TOM | 808 Noise Tom L |
+| LT | PERC1 | 808 Low Conga |
+| HC | PERC1 | 808 Full Conga |
+| CH | RS | 808 Rim Shot |
+| OH | PERC2 | 808 Claves |
+
+After the owner confirms all six names, capture kit slot 30 with `env PYTHONPATH=src python3 -m tr6s.cli read-blob kit 30 <new-output-file>`. Record the six IDs and capture provenance in `notes/factory-tones/panel-observations.json`. Use the results to test how the 808 block orders tom, noise-tom, conga, and percussion variants. These assignments have not yet been captured.
+
+Regenerate the candidate lookup with `python3 scripts/build_factory_tone_lookup.py`, then run it with `--check`. Keep inferred assignments distinct from observed pairs. IDs 158 through 180 remain unassigned by this lookup; their absence does not establish that the device slots are empty. Update this handoff with the resulting mappings and exact kit state.
+
+## Earlier kit 031 capture handoff (2026-12-01)
 
 Use scratch kit 031 (`FM House`, CLI slot 30). Keep playback stopped and leave WRITE untouched. The December 1 baseline confirmed that SD Saturator Post2Type, Post3Type, Sense, and PostGain had returned to HSV, PKG, −48 dB, and 0 dB. [December 1 baseline](backups/tr6s-lt-filter-20261130-9xbRMx/kit-031-resume-2026-12-01T08-18-06-288Z.bin)
 

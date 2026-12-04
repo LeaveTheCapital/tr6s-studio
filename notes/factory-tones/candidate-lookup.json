@@ -1,0 +1,3441 @@
+{
+  "firmware": "1.51",
+  "scope": "Factory presets only; candidate mapping, not a complete verified catalogue",
+  "source": "https://static.roland.com/assets/media/pdf/TR-6S_PresetToneList_eng02_W.pdf",
+  "original_source": "https://static.roland.com/assets/media/pdf/TR-6S_PresetToneList_eng01_W.pdf",
+  "summary": {
+    "listed_presets": 499,
+    "assigned_ids": 429,
+    "observed_ids": 24,
+    "inferred_ids": 405,
+    "unassigned_names": 70,
+    "matched_panel_observations": 24
+  },
+  "tones": {
+    "0": {
+      "name": "808 Bass1",
+      "category": "BD",
+      "type": "ACB",
+      "status": "observed",
+      "rule": "panel_capture"
+    },
+    "1": {
+      "name": "808 Bass2",
+      "category": "BD",
+      "type": "ACB",
+      "status": "observed",
+      "rule": "panel_capture"
+    },
+    "17": {
+      "name": "808 Hand Clap",
+      "category": "HC",
+      "type": "ACB",
+      "status": "observed",
+      "rule": "panel_capture"
+    },
+    "28": {
+      "name": "909 Attack Bass",
+      "category": "BD",
+      "type": "ACB",
+      "status": "observed",
+      "rule": "panel_capture"
+    },
+    "29": {
+      "name": "909 Low Bass",
+      "category": "BD",
+      "type": "ACB",
+      "status": "observed",
+      "rule": "panel_capture"
+    },
+    "30": {
+      "name": "909 Snare1",
+      "category": "SD",
+      "type": "ACB",
+      "status": "observed",
+      "rule": "panel_capture"
+    },
+    "35": {
+      "name": "909 High Tom",
+      "category": "TOM",
+      "type": "ACB",
+      "status": "observed",
+      "rule": "panel_capture"
+    },
+    "59": {
+      "name": "727MtHiConga/OHC",
+      "category": "PERC1",
+      "type": "ACB",
+      "status": "observed",
+      "rule": "panel_capture"
+    },
+    "64": {
+      "name": "727 HighAgogo/LA",
+      "category": "PERC4",
+      "type": "ACB",
+      "status": "observed",
+      "rule": "panel_capture"
+    },
+    "66": {
+      "name": "727 Cabasa/MA",
+      "category": "PERC3",
+      "type": "ACB",
+      "status": "observed",
+      "rule": "panel_capture"
+    },
+    "72": {
+      "name": "606 Bass",
+      "category": "BD",
+      "type": "ACB",
+      "status": "observed",
+      "rule": "panel_capture"
+    },
+    "73": {
+      "name": "606 Snare",
+      "category": "SD",
+      "type": "ACB",
+      "status": "observed",
+      "rule": "panel_capture"
+    },
+    "77": {
+      "name": "606 Closed HH",
+      "category": "CH_OH",
+      "type": "ACB",
+      "status": "observed",
+      "rule": "panel_capture"
+    },
+    "78": {
+      "name": "606 Open HH",
+      "category": "CH_OH",
+      "type": "ACB",
+      "status": "observed",
+      "rule": "panel_capture"
+    },
+    "80": {
+      "name": "606 Gate Cymbal",
+      "category": "CC_RC",
+      "type": "ACB",
+      "status": "observed",
+      "rule": "panel_capture"
+    },
+    "85": {
+      "name": "606 Full Tom",
+      "category": "TOM",
+      "type": "ACB",
+      "status": "observed",
+      "rule": "panel_capture"
+    },
+    "86": {
+      "name": "FM Taste",
+      "category": "BD",
+      "type": "FM",
+      "status": "observed",
+      "rule": "original_fm"
+    },
+    "87": {
+      "name": "Zap Kick",
+      "category": "BD",
+      "type": "FM",
+      "status": "inferred",
+      "rule": "original_fm"
+    },
+    "88": {
+      "name": "Simple Kick",
+      "category": "BD",
+      "type": "FM",
+      "status": "inferred",
+      "rule": "original_fm"
+    },
+    "89": {
+      "name": "HolloKik",
+      "category": "BD",
+      "type": "FM",
+      "status": "inferred",
+      "rule": "original_fm"
+    },
+    "90": {
+      "name": "WoodKick",
+      "category": "BD",
+      "type": "FM",
+      "status": "inferred",
+      "rule": "original_fm"
+    },
+    "91": {
+      "name": "Clicker",
+      "category": "BD",
+      "type": "FM",
+      "status": "inferred",
+      "rule": "original_fm"
+    },
+    "92": {
+      "name": "Knocker",
+      "category": "BD",
+      "type": "FM",
+      "status": "inferred",
+      "rule": "original_fm"
+    },
+    "93": {
+      "name": "KikBass",
+      "category": "BD",
+      "type": "FM",
+      "status": "inferred",
+      "rule": "original_fm"
+    },
+    "94": {
+      "name": "Zapdisk",
+      "category": "BD",
+      "type": "FM",
+      "status": "inferred",
+      "rule": "original_fm"
+    },
+    "95": {
+      "name": "Hardcore",
+      "category": "BD",
+      "type": "FM",
+      "status": "inferred",
+      "rule": "original_fm"
+    },
+    "96": {
+      "name": "BrokenJack",
+      "category": "BD",
+      "type": "FM",
+      "status": "inferred",
+      "rule": "original_fm"
+    },
+    "97": {
+      "name": "Piccolo",
+      "category": "SD",
+      "type": "FM",
+      "status": "inferred",
+      "rule": "original_fm"
+    },
+    "98": {
+      "name": "Circuitbent",
+      "category": "SD",
+      "type": "FM",
+      "status": "inferred",
+      "rule": "original_fm"
+    },
+    "99": {
+      "name": "Simple Snare",
+      "category": "SD",
+      "type": "FM",
+      "status": "inferred",
+      "rule": "original_fm"
+    },
+    "100": {
+      "name": "MidSnare",
+      "category": "SD",
+      "type": "FM",
+      "status": "inferred",
+      "rule": "original_fm"
+    },
+    "101": {
+      "name": "Donk",
+      "category": "SD",
+      "type": "FM",
+      "status": "inferred",
+      "rule": "original_fm"
+    },
+    "102": {
+      "name": "Dink",
+      "category": "SD",
+      "type": "FM",
+      "status": "inferred",
+      "rule": "original_fm"
+    },
+    "103": {
+      "name": "Toned",
+      "category": "SD",
+      "type": "FM",
+      "status": "observed",
+      "rule": "original_fm"
+    },
+    "104": {
+      "name": "Oldschool",
+      "category": "SD",
+      "type": "FM",
+      "status": "inferred",
+      "rule": "original_fm"
+    },
+    "105": {
+      "name": "Metalsheet",
+      "category": "SD",
+      "type": "FM",
+      "status": "inferred",
+      "rule": "original_fm"
+    },
+    "106": {
+      "name": "Trashed",
+      "category": "SD",
+      "type": "FM",
+      "status": "inferred",
+      "rule": "original_fm"
+    },
+    "107": {
+      "name": "Creeper",
+      "category": "SD",
+      "type": "FM",
+      "status": "inferred",
+      "rule": "original_fm"
+    },
+    "108": {
+      "name": "FM Punch",
+      "category": "TOM",
+      "type": "FM",
+      "status": "inferred",
+      "rule": "original_fm"
+    },
+    "109": {
+      "name": "FM Thud",
+      "category": "TOM",
+      "type": "FM",
+      "status": "inferred",
+      "rule": "original_fm"
+    },
+    "110": {
+      "name": "Retro Tom",
+      "category": "TOM",
+      "type": "FM",
+      "status": "inferred",
+      "rule": "original_fm"
+    },
+    "111": {
+      "name": "Migrane",
+      "category": "TOM",
+      "type": "FM",
+      "status": "inferred",
+      "rule": "original_fm"
+    },
+    "112": {
+      "name": "Thump",
+      "category": "TOM",
+      "type": "FM",
+      "status": "inferred",
+      "rule": "original_fm"
+    },
+    "113": {
+      "name": "FM Rimshot",
+      "category": "RS",
+      "type": "FM",
+      "status": "inferred",
+      "rule": "original_fm"
+    },
+    "114": {
+      "name": "Twisted Clap",
+      "category": "HC",
+      "type": "FM",
+      "status": "inferred",
+      "rule": "original_fm"
+    },
+    "115": {
+      "name": "Tinky Clap",
+      "category": "HC",
+      "type": "FM",
+      "status": "inferred",
+      "rule": "original_fm"
+    },
+    "116": {
+      "name": "Crunch Clap",
+      "category": "HC",
+      "type": "FM",
+      "status": "inferred",
+      "rule": "original_fm"
+    },
+    "117": {
+      "name": "FM Clap",
+      "category": "HC",
+      "type": "FM",
+      "status": "inferred",
+      "rule": "original_fm"
+    },
+    "118": {
+      "name": "FM Metallic HH1",
+      "category": "CH_OH",
+      "type": "FM",
+      "status": "inferred",
+      "rule": "original_fm"
+    },
+    "119": {
+      "name": "FM Hi-Hat",
+      "category": "CH_OH",
+      "type": "FM",
+      "status": "inferred",
+      "rule": "original_fm"
+    },
+    "120": {
+      "name": "Tin man",
+      "category": "CH_OH",
+      "type": "FM",
+      "status": "inferred",
+      "rule": "original_fm"
+    },
+    "121": {
+      "name": "FM Metallic HH2",
+      "category": "CH_OH",
+      "type": "FM",
+      "status": "inferred",
+      "rule": "original_fm"
+    },
+    "122": {
+      "name": "FM Cymbal1",
+      "category": "CC_RC",
+      "type": "FM",
+      "status": "inferred",
+      "rule": "original_fm"
+    },
+    "123": {
+      "name": "FM Cymbal2",
+      "category": "CC_RC",
+      "type": "FM",
+      "status": "inferred",
+      "rule": "original_fm"
+    },
+    "124": {
+      "name": "FM Conga",
+      "category": "PERC1",
+      "type": "FM",
+      "status": "inferred",
+      "rule": "original_fm"
+    },
+    "125": {
+      "name": "FM Claves",
+      "category": "PERC2",
+      "type": "FM",
+      "status": "inferred",
+      "rule": "original_fm"
+    },
+    "126": {
+      "name": "FM Shaker",
+      "category": "PERC3",
+      "type": "FM",
+      "status": "inferred",
+      "rule": "original_fm"
+    },
+    "127": {
+      "name": "Bendy Bell",
+      "category": "PERC4",
+      "type": "FM",
+      "status": "inferred",
+      "rule": "original_fm"
+    },
+    "128": {
+      "name": "FM Cowbell",
+      "category": "PERC4",
+      "type": "FM",
+      "status": "inferred",
+      "rule": "original_fm"
+    },
+    "129": {
+      "name": "Detuned CB",
+      "category": "PERC4",
+      "type": "FM",
+      "status": "inferred",
+      "rule": "original_fm"
+    },
+    "130": {
+      "name": "FM Whistle",
+      "category": "PERC5",
+      "type": "FM",
+      "status": "inferred",
+      "rule": "original_fm"
+    },
+    "131": {
+      "name": "Stressor",
+      "category": "FX_HIT",
+      "type": "FM",
+      "status": "inferred",
+      "rule": "original_fm"
+    },
+    "132": {
+      "name": "Detuned Syn",
+      "category": "FX_HIT",
+      "type": "FM",
+      "status": "inferred",
+      "rule": "original_fm"
+    },
+    "133": {
+      "name": "Beeow",
+      "category": "FX_HIT",
+      "type": "FM",
+      "status": "inferred",
+      "rule": "original_fm"
+    },
+    "134": {
+      "name": "Filler",
+      "category": "FX_HIT",
+      "type": "FM",
+      "status": "inferred",
+      "rule": "original_fm"
+    },
+    "135": {
+      "name": "TriTone",
+      "category": "FX_HIT",
+      "type": "FM",
+      "status": "inferred",
+      "rule": "original_fm"
+    },
+    "136": {
+      "name": "GhostChord",
+      "category": "FX_HIT",
+      "type": "FM",
+      "status": "inferred",
+      "rule": "original_fm"
+    },
+    "137": {
+      "name": "GlassBrush",
+      "category": "FX_HIT",
+      "type": "FM",
+      "status": "inferred",
+      "rule": "original_fm"
+    },
+    "138": {
+      "name": "FM Metallic Perc",
+      "category": "FX_HIT",
+      "type": "FM",
+      "status": "inferred",
+      "rule": "original_fm"
+    },
+    "139": {
+      "name": "LowBell",
+      "category": "FX_HIT",
+      "type": "FM",
+      "status": "inferred",
+      "rule": "original_fm"
+    },
+    "140": {
+      "name": "HiBell",
+      "category": "FX_HIT",
+      "type": "FM",
+      "status": "inferred",
+      "rule": "original_fm"
+    },
+    "141": {
+      "name": "FM Deep Voice",
+      "category": "VOICE",
+      "type": "FM",
+      "status": "inferred",
+      "rule": "original_fm"
+    },
+    "142": {
+      "name": "FM Pluck",
+      "category": "SYNTH1",
+      "type": "FM",
+      "status": "inferred",
+      "rule": "original_fm"
+    },
+    "143": {
+      "name": "FM Dual Pluck",
+      "category": "SYNTH1",
+      "type": "FM",
+      "status": "inferred",
+      "rule": "original_fm"
+    },
+    "144": {
+      "name": "5th Synth",
+      "category": "SYNTH1",
+      "type": "FM",
+      "status": "inferred",
+      "rule": "original_fm"
+    },
+    "145": {
+      "name": "OSC FM",
+      "category": "SYNTH2",
+      "type": "FM",
+      "status": "inferred",
+      "rule": "original_fm"
+    },
+    "146": {
+      "name": "OSC FM2",
+      "category": "SYNTH2",
+      "type": "FM",
+      "status": "inferred",
+      "rule": "original_fm"
+    },
+    "147": {
+      "name": "OSC FM 5th",
+      "category": "SYNTH2",
+      "type": "FM",
+      "status": "inferred",
+      "rule": "original_fm"
+    },
+    "148": {
+      "name": "FM Bass",
+      "category": "BASS",
+      "type": "FM",
+      "status": "inferred",
+      "rule": "original_fm"
+    },
+    "149": {
+      "name": "BassSwoopMaj",
+      "category": "BASS",
+      "type": "FM",
+      "status": "inferred",
+      "rule": "original_fm"
+    },
+    "150": {
+      "name": "FM Mallet Perc.",
+      "category": "SCALED",
+      "type": "FM",
+      "status": "inferred",
+      "rule": "original_fm"
+    },
+    "151": {
+      "name": "FM Synth Chord",
+      "category": "CHORD",
+      "type": "FM",
+      "status": "inferred",
+      "rule": "original_fm"
+    },
+    "152": {
+      "name": "FM Kick Model",
+      "category": "BD",
+      "type": "FM",
+      "status": "observed",
+      "rule": "added_fm"
+    },
+    "153": {
+      "name": "FM Snare Model",
+      "category": "SD",
+      "type": "FM",
+      "status": "inferred",
+      "rule": "added_fm"
+    },
+    "154": {
+      "name": "FM Tom Model",
+      "category": "TOM",
+      "type": "FM",
+      "status": "inferred",
+      "rule": "added_fm"
+    },
+    "155": {
+      "name": "FM Clap Model",
+      "category": "HC",
+      "type": "FM",
+      "status": "inferred",
+      "rule": "added_fm"
+    },
+    "156": {
+      "name": "FM Cymbal Model",
+      "category": "CC_RC",
+      "type": "FM",
+      "status": "inferred",
+      "rule": "added_fm"
+    },
+    "157": {
+      "name": "FM Perc Model",
+      "category": "PERC1",
+      "type": "FM",
+      "status": "inferred",
+      "rule": "added_fm"
+    },
+    "181": {
+      "name": "626 Kick1",
+      "category": "BD",
+      "type": "SAMPLE",
+      "status": "observed",
+      "rule": "factory_samples"
+    },
+    "182": {
+      "name": "626 Kick2",
+      "category": "BD",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "183": {
+      "name": "Lo-Bit Kick",
+      "category": "BD",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "184": {
+      "name": "Hip Hop Kick1",
+      "category": "BD",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "185": {
+      "name": "Hip Hop Kick2",
+      "category": "BD",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "186": {
+      "name": "Break Beats Kick",
+      "category": "BD",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "187": {
+      "name": "Pure Phat Kick",
+      "category": "BD",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "188": {
+      "name": "DA Neat Kick",
+      "category": "BD",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "189": {
+      "name": "DA Punchy Kick",
+      "category": "BD",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "190": {
+      "name": "Big Room Kick1",
+      "category": "BD",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "191": {
+      "name": "EDM 909 Kick1",
+      "category": "BD",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "192": {
+      "name": "EDM 909 Kick2",
+      "category": "BD",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "193": {
+      "name": "Sat Kick",
+      "category": "BD",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "194": {
+      "name": "Synth Kick1",
+      "category": "BD",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "195": {
+      "name": "Synth Kick2",
+      "category": "BD",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "196": {
+      "name": "Synth Kick3",
+      "category": "BD",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "197": {
+      "name": "Synth Kick4",
+      "category": "BD",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "198": {
+      "name": "Big Room Kick2",
+      "category": "BD",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "199": {
+      "name": "Big Room Kick3",
+      "category": "BD",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "200": {
+      "name": "106 Kick",
+      "category": "BD",
+      "type": "SAMPLE",
+      "status": "observed",
+      "rule": "factory_samples"
+    },
+    "201": {
+      "name": "Big Room Kick4",
+      "category": "BD",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "202": {
+      "name": "Tube Kick",
+      "category": "BD",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "203": {
+      "name": "Modular Kick",
+      "category": "BD",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "204": {
+      "name": "MG888 Kick",
+      "category": "BD",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "205": {
+      "name": "MG888 RegiKick",
+      "category": "BD",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "206": {
+      "name": "626 Snare1",
+      "category": "SD",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "207": {
+      "name": "626 Snare2",
+      "category": "SD",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "208": {
+      "name": "626 Snare3",
+      "category": "SD",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "209": {
+      "name": "Studio Snare1",
+      "category": "SD",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "210": {
+      "name": "Studio Snare2",
+      "category": "SD",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "211": {
+      "name": "Real Jazz Snare",
+      "category": "SD",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "212": {
+      "name": "Dance Hall Snare",
+      "category": "SD",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "213": {
+      "name": "EDM 909 Snare1",
+      "category": "SD",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "214": {
+      "name": "EDM 909 Snare2",
+      "category": "SD",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "215": {
+      "name": "106 Snare1",
+      "category": "SD",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "216": {
+      "name": "Hi Snare",
+      "category": "SD",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "217": {
+      "name": "DA Chamber Snare",
+      "category": "SD",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "218": {
+      "name": "DA Punchy Snare",
+      "category": "SD",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "219": {
+      "name": "Dubstep Snare",
+      "category": "SD",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "220": {
+      "name": "Big Room Snare1",
+      "category": "SD",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "221": {
+      "name": "MG888 Snare1",
+      "category": "SD",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "222": {
+      "name": "Sat Snare",
+      "category": "SD",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "223": {
+      "name": "Tone&SynthSnare",
+      "category": "SD",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "224": {
+      "name": "106 Snare2",
+      "category": "SD",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "225": {
+      "name": "909 Dist. Snare",
+      "category": "SD",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "226": {
+      "name": "626 Dist. Snare1",
+      "category": "SD",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "227": {
+      "name": "626 Dist. Snare2",
+      "category": "SD",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "228": {
+      "name": "Big Room Snare2",
+      "category": "SD",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "229": {
+      "name": "Noise Snare",
+      "category": "SD",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "230": {
+      "name": "Trap Snare",
+      "category": "SD",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "231": {
+      "name": "Analog Snare1",
+      "category": "SD",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "232": {
+      "name": "Analog Snare2",
+      "category": "SD",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "233": {
+      "name": "Analog Snare3",
+      "category": "SD",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "234": {
+      "name": "Modular Snare",
+      "category": "SD",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "235": {
+      "name": "Layered Snare",
+      "category": "SD",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "236": {
+      "name": "MG888 Snare2",
+      "category": "SD",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "237": {
+      "name": "Snare & RealClap",
+      "category": "SD",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "238": {
+      "name": "Snare&FingerSnap",
+      "category": "SD",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "239": {
+      "name": "Snare & Syn.Clap",
+      "category": "SD",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "240": {
+      "name": "Pure Phat Snare",
+      "category": "SD",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "241": {
+      "name": "Snare & DistClap",
+      "category": "SD",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "242": {
+      "name": "EDM Snare",
+      "category": "SD",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "243": {
+      "name": "EDM Snare&Clap1",
+      "category": "SD",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "244": {
+      "name": "EDM Snare&Clap2",
+      "category": "SD",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "245": {
+      "name": "909 Dist.Clap",
+      "category": "SD",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "246": {
+      "name": "Industrial Snare",
+      "category": "SD",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "247": {
+      "name": "Ring Snare",
+      "category": "SD",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "248": {
+      "name": "Snare Scratch",
+      "category": "SD",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "249": {
+      "name": "626 Low Tom1",
+      "category": "TOM",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "250": {
+      "name": "626 Mid Tom1",
+      "category": "TOM",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "251": {
+      "name": "626 High Tom1",
+      "category": "TOM",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "252": {
+      "name": "626 Low Tom2",
+      "category": "TOM",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "253": {
+      "name": "626 Mid Tom2",
+      "category": "TOM",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "254": {
+      "name": "626 High Tom2",
+      "category": "TOM",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "255": {
+      "name": "Natural Tom",
+      "category": "TOM",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "256": {
+      "name": "Can Tom",
+      "category": "TOM",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "257": {
+      "name": "Analog Tom",
+      "category": "TOM",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "258": {
+      "name": "Modular Tom",
+      "category": "TOM",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "259": {
+      "name": "MG888 Low Tom",
+      "category": "TOM",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "260": {
+      "name": "MG888 High Tom",
+      "category": "TOM",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "261": {
+      "name": "Sat Mod Low Tom",
+      "category": "TOM",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "262": {
+      "name": "Sat Mod High Tom",
+      "category": "TOM",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "263": {
+      "name": "626 Rim Shot",
+      "category": "RS",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "264": {
+      "name": "Cross Stick",
+      "category": "RS",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "265": {
+      "name": "Wild Stick",
+      "category": "RS",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "266": {
+      "name": "Lo-Fi Rim",
+      "category": "RS",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "267": {
+      "name": "Real Rim",
+      "category": "RS",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "268": {
+      "name": "MG888 Rim",
+      "category": "RS",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "269": {
+      "name": "MG888 TrRim",
+      "category": "RS",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "270": {
+      "name": "MG888 TrRimFlam",
+      "category": "RS",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "271": {
+      "name": "626 Hand Clap",
+      "category": "HC",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "272": {
+      "name": "Claps Real",
+      "category": "HC",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "273": {
+      "name": "Poly Clap",
+      "category": "HC",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "274": {
+      "name": "Clap Stop",
+      "category": "HC",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "275": {
+      "name": "Lacunal Clap",
+      "category": "HC",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "276": {
+      "name": "Clap&FingerSnap",
+      "category": "HC",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "277": {
+      "name": "EDM Clap",
+      "category": "HC",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "278": {
+      "name": "Analog Clap1",
+      "category": "HC",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "279": {
+      "name": "Analog Clap2",
+      "category": "HC",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "280": {
+      "name": "Analog Clap3",
+      "category": "HC",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "281": {
+      "name": "MG888 Clap",
+      "category": "HC",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "282": {
+      "name": "MG888 MetalClap",
+      "category": "HC",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "283": {
+      "name": "Afro Clap",
+      "category": "HC",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "284": {
+      "name": "Reverse Clap",
+      "category": "HC",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "285": {
+      "name": "Hip Hop Clap",
+      "category": "HC",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "286": {
+      "name": "Craaak",
+      "category": "HC",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "287": {
+      "name": "Scratch Clap",
+      "category": "HC",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "288": {
+      "name": "Finger Snap1",
+      "category": "HC",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "289": {
+      "name": "Finger Snap2",
+      "category": "HC",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "290": {
+      "name": "StereoFingerSnap",
+      "category": "HC",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "291": {
+      "name": "626 Closed HH",
+      "category": "CH_OH",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "292": {
+      "name": "626 Open HH",
+      "category": "CH_OH",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "293": {
+      "name": "Med Closed HH",
+      "category": "CH_OH",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "294": {
+      "name": "Med Open HH",
+      "category": "CH_OH",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "295": {
+      "name": "Dry Closed HH",
+      "category": "CH_OH",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "296": {
+      "name": "Dry Open HH",
+      "category": "CH_OH",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "297": {
+      "name": "Comp Closed HH",
+      "category": "CH_OH",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "298": {
+      "name": "Comp Open HH",
+      "category": "CH_OH",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "299": {
+      "name": "Lo-Bit Closed HH",
+      "category": "CH_OH",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "300": {
+      "name": "Lo-Bit Open HH",
+      "category": "CH_OH",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "301": {
+      "name": "Closed 8bit HH",
+      "category": "CH_OH",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "302": {
+      "name": "ShortNoiseMid HH",
+      "category": "CH_OH",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "303": {
+      "name": "Sat HH",
+      "category": "CH_OH",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "304": {
+      "name": "MG888 HH",
+      "category": "CH_OH",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "305": {
+      "name": "Modular HH",
+      "category": "CH_OH",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "306": {
+      "name": "Jazz Closed HH",
+      "category": "CH_OH",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "307": {
+      "name": "Open Hard HH",
+      "category": "CH_OH",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "308": {
+      "name": "Hi Open HH",
+      "category": "CH_OH",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "309": {
+      "name": "Openopen HH",
+      "category": "CH_OH",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "310": {
+      "name": "Vintage HH",
+      "category": "CH_OH",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "311": {
+      "name": "Vinyl Open HH",
+      "category": "CH_OH",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "312": {
+      "name": "Analog Closed HH",
+      "category": "CH_OH",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "313": {
+      "name": "Analog Open HH",
+      "category": "CH_OH",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "314": {
+      "name": "Sat Closed HH",
+      "category": "CH_OH",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "315": {
+      "name": "Sat Open HH",
+      "category": "CH_OH",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "316": {
+      "name": "626 Crash Cymbal",
+      "category": "CC_RC",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "317": {
+      "name": "626 Ride Cymbal",
+      "category": "CC_RC",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "318": {
+      "name": "626 Ride Cup",
+      "category": "CC_RC",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "319": {
+      "name": "626 China Cymbal",
+      "category": "CC_RC",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "320": {
+      "name": "Standard16 Crash",
+      "category": "CC_RC",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "321": {
+      "name": "StandardRideEdge",
+      "category": "CC_RC",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "322": {
+      "name": "Stereo Cymbal",
+      "category": "CC_RC",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "323": {
+      "name": "626MuteHighConga",
+      "category": "PERC1",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "324": {
+      "name": "626OpenHighConga",
+      "category": "PERC1",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "325": {
+      "name": "626 Low Conga",
+      "category": "PERC1",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "326": {
+      "name": "Sat Sine Conga",
+      "category": "PERC1",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "327": {
+      "name": "Sat Sine Bongo",
+      "category": "PERC1",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "328": {
+      "name": "626 High Timbale",
+      "category": "PERC1",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "329": {
+      "name": "626 Low Timbale",
+      "category": "PERC1",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "330": {
+      "name": "High Timbale",
+      "category": "PERC1",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "331": {
+      "name": "Low Timbale",
+      "category": "PERC1",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "332": {
+      "name": "SambaPercussion1",
+      "category": "PERC1",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "333": {
+      "name": "Samba Bateria",
+      "category": "PERC1",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "334": {
+      "name": "SambaPercussion2",
+      "category": "PERC1",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "335": {
+      "name": "626 Claves",
+      "category": "PERC2",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "336": {
+      "name": "High Claves",
+      "category": "PERC2",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "337": {
+      "name": "MG888 Claves",
+      "category": "PERC2",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "338": {
+      "name": "Ohkawa",
+      "category": "PERC2",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "339": {
+      "name": "Block",
+      "category": "PERC2",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "340": {
+      "name": "Castanets",
+      "category": "PERC2",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "341": {
+      "name": "626 Shaker",
+      "category": "PERC3",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "342": {
+      "name": "Real Shaker",
+      "category": "PERC3",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "343": {
+      "name": "Analog Shaker",
+      "category": "PERC3",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "344": {
+      "name": "626 Tambourine",
+      "category": "PERC3",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "345": {
+      "name": "Tambourine",
+      "category": "PERC3",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "346": {
+      "name": "Chekere",
+      "category": "PERC3",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "347": {
+      "name": "AfroDrum Rat",
+      "category": "PERC3",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "348": {
+      "name": "626 Cowbell",
+      "category": "PERC4",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "349": {
+      "name": "Cowbell",
+      "category": "PERC4",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "350": {
+      "name": "Tin Cowbell",
+      "category": "PERC4",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "351": {
+      "name": "626 High Agogo",
+      "category": "PERC4",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "352": {
+      "name": "626 Low Agogo",
+      "category": "PERC4",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "353": {
+      "name": "Open Triangle",
+      "category": "PERC4",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "354": {
+      "name": "Funky Triangle",
+      "category": "PERC4",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "355": {
+      "name": "Jingle Bell",
+      "category": "PERC5",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "356": {
+      "name": "Udu Pot Long",
+      "category": "PERC5",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "357": {
+      "name": "Udu Pot Short",
+      "category": "PERC5",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "358": {
+      "name": "Udu Pot Mute",
+      "category": "PERC5",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "359": {
+      "name": "AnalogMetalPerc1",
+      "category": "FX_HIT",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "360": {
+      "name": "AnalogMetalPerc2",
+      "category": "FX_HIT",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "361": {
+      "name": "Mental Perc",
+      "category": "FX_HIT",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "362": {
+      "name": "Dr.Beat",
+      "category": "FX_HIT",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "363": {
+      "name": "PC-2 Machine",
+      "category": "FX_HIT",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "364": {
+      "name": "Feedback Stab",
+      "category": "FX_HIT",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "365": {
+      "name": "1971 SpringBlip",
+      "category": "FX_HIT",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "366": {
+      "name": "1971 Doctor",
+      "category": "FX_HIT",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "367": {
+      "name": "1971 Phone",
+      "category": "FX_HIT",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "368": {
+      "name": "Modular Sweep",
+      "category": "FX_HIT",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "369": {
+      "name": "Modular FX Dly",
+      "category": "FX_HIT",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "370": {
+      "name": "PC-2 Spacers",
+      "category": "FX_HIT",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "371": {
+      "name": "Ring FX",
+      "category": "FX_HIT",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "372": {
+      "name": "1971 Fall",
+      "category": "FX_HIT",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "373": {
+      "name": "Modular FX1",
+      "category": "FX_HIT",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "374": {
+      "name": "Modular FX2",
+      "category": "FX_HIT",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "375": {
+      "name": "MG888 FutureShot",
+      "category": "FX_HIT",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "376": {
+      "name": "SH2 S Zap",
+      "category": "FX_HIT",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "377": {
+      "name": "1971 Dong",
+      "category": "FX_HIT",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "378": {
+      "name": "Sat Stab",
+      "category": "FX_HIT",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "379": {
+      "name": "Pong1",
+      "category": "FX_HIT",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "380": {
+      "name": "Pong2",
+      "category": "FX_HIT",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "381": {
+      "name": "Boing",
+      "category": "FX_HIT",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "382": {
+      "name": "Jungle Beep",
+      "category": "FX_HIT",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "383": {
+      "name": "Tape Stop",
+      "category": "FX_HIT",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "384": {
+      "name": "Techno Scene",
+      "category": "FX_HIT",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "385": {
+      "name": "P.Phatt Hit",
+      "category": "FX_HIT",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "386": {
+      "name": "Hit & Drum",
+      "category": "FX_HIT",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "387": {
+      "name": "Spoon Hit",
+      "category": "FX_HIT",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "388": {
+      "name": "Elec Sizzle",
+      "category": "FX_HIT",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "389": {
+      "name": "Industrial Hit1",
+      "category": "FX_HIT",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "390": {
+      "name": "Industrial Hit2",
+      "category": "FX_HIT",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "391": {
+      "name": "PCM Press",
+      "category": "FX_HIT",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "392": {
+      "name": "Thrill",
+      "category": "FX_HIT",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "393": {
+      "name": "ElectricDunk",
+      "category": "FX_HIT",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "394": {
+      "name": "Construction",
+      "category": "FX_HIT",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "395": {
+      "name": "Sawing",
+      "category": "FX_HIT",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "396": {
+      "name": "Compress Start",
+      "category": "FX_HIT",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "397": {
+      "name": "Jack Hammer",
+      "category": "FX_HIT",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "398": {
+      "name": "Machine Noise",
+      "category": "FX_HIT",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "399": {
+      "name": "Metal Bang",
+      "category": "FX_HIT",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "400": {
+      "name": "Metallic Shot",
+      "category": "FX_HIT",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "401": {
+      "name": "Tom Noise",
+      "category": "FX_HIT",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "402": {
+      "name": "Hi Dist Short",
+      "category": "FX_HIT",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "403": {
+      "name": "DigiAttack",
+      "category": "FX_HIT",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "404": {
+      "name": "Vinyl Noise",
+      "category": "FX_HIT",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "405": {
+      "name": "Glass",
+      "category": "FX_HIT",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "406": {
+      "name": "Rev 626 Crash",
+      "category": "FX_HIT",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "407": {
+      "name": "Rev 626 Ride",
+      "category": "FX_HIT",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "408": {
+      "name": "Rev 626 Cup",
+      "category": "FX_HIT",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "409": {
+      "name": "Rev 626 China",
+      "category": "FX_HIT",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "410": {
+      "name": "Rev Stereo Cym",
+      "category": "FX_HIT",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "411": {
+      "name": "Rev Analog Tom",
+      "category": "FX_HIT",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "412": {
+      "name": "Rev Natural Tom",
+      "category": "FX_HIT",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "413": {
+      "name": "Flute FX",
+      "category": "FX_HIT",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "414": {
+      "name": "Tube FX",
+      "category": "FX_HIT",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "415": {
+      "name": "Voice Bells",
+      "category": "FX_HIT",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "416": {
+      "name": "Ouh",
+      "category": "VOICE",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "417": {
+      "name": "Hoo!",
+      "category": "VOICE",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "418": {
+      "name": "Uhha",
+      "category": "VOICE",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "419": {
+      "name": "Eh",
+      "category": "VOICE",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "420": {
+      "name": "Oh!",
+      "category": "VOICE",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "421": {
+      "name": "DA Break",
+      "category": "VOICE",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "422": {
+      "name": "DA VT Check",
+      "category": "VOICE",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "423": {
+      "name": "DA VT Hey",
+      "category": "VOICE",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "424": {
+      "name": "DA VT Oh",
+      "category": "VOICE",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "425": {
+      "name": "DA VP Go",
+      "category": "VOICE",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "426": {
+      "name": "DA VP Move",
+      "category": "VOICE",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "427": {
+      "name": "Voice FX",
+      "category": "VOICE",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "428": {
+      "name": "Vocoder A",
+      "category": "VOICE",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "429": {
+      "name": "Vocoder Dance",
+      "category": "VOICE",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "430": {
+      "name": "Aah Formant",
+      "category": "VOICE",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "431": {
+      "name": "Eeh Formant",
+      "category": "VOICE",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "432": {
+      "name": "Iih Formant",
+      "category": "VOICE",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "433": {
+      "name": "Ooh Formant",
+      "category": "VOICE",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "434": {
+      "name": "Uuh Formant",
+      "category": "VOICE",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "435": {
+      "name": "Soft Pad",
+      "category": "SYNTH1",
+      "type": "SAMPLE",
+      "status": "observed",
+      "rule": "factory_samples"
+    },
+    "436": {
+      "name": "Synth Strings",
+      "category": "SYNTH1",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "437": {
+      "name": "ElectroHouse Syn",
+      "category": "SYNTH1",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "438": {
+      "name": "EDM Bend Up Lead",
+      "category": "SYNTH1",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "439": {
+      "name": "EDM Voice Lead",
+      "category": "SYNTH1",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "440": {
+      "name": "Dubstep Lead",
+      "category": "SYNTH1",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "441": {
+      "name": "Percussive Lead",
+      "category": "SYNTH1",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "442": {
+      "name": "FutureHouseLead1",
+      "category": "SYNTH1",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "443": {
+      "name": "FutureHouseLead2",
+      "category": "SYNTH1",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "444": {
+      "name": "Synth Calliope",
+      "category": "SYNTH1",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "445": {
+      "name": "Synth Pluck1",
+      "category": "SYNTH1",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "446": {
+      "name": "Synth Pluck2",
+      "category": "SYNTH1",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "447": {
+      "name": "Trap Synth1",
+      "category": "SYNTH1",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "448": {
+      "name": "Trap Synth2",
+      "category": "SYNTH1",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "449": {
+      "name": "Trap Horn1",
+      "category": "SYNTH1",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "450": {
+      "name": "Trap Horn2",
+      "category": "SYNTH1",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "451": {
+      "name": "OSC Sine Low",
+      "category": "SYNTH2",
+      "type": "SAMPLE",
+      "status": "observed",
+      "rule": "factory_samples"
+    },
+    "452": {
+      "name": "OSC Sine High",
+      "category": "SYNTH2",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "453": {
+      "name": "OSC Cosine Low",
+      "category": "SYNTH2",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "454": {
+      "name": "OSC Cosine High",
+      "category": "SYNTH2",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "455": {
+      "name": "OSC Tri1 Low",
+      "category": "SYNTH2",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "456": {
+      "name": "OSC Tri1 High",
+      "category": "SYNTH2",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "457": {
+      "name": "OSC Tri2 Low",
+      "category": "SYNTH2",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "458": {
+      "name": "OSC Tri2 High",
+      "category": "SYNTH2",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "459": {
+      "name": "OSC Square Low",
+      "category": "SYNTH2",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "460": {
+      "name": "OSC Square High",
+      "category": "SYNTH2",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "461": {
+      "name": "OSC Pulse1 Low",
+      "category": "SYNTH2",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "462": {
+      "name": "OSC Pulse1 High",
+      "category": "SYNTH2",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "463": {
+      "name": "OSC Pulse2 Low",
+      "category": "SYNTH2",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "464": {
+      "name": "OSC Pulse2 High",
+      "category": "SYNTH2",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "465": {
+      "name": "OSC Saw Low",
+      "category": "SYNTH2",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "466": {
+      "name": "OSC Saw High",
+      "category": "SYNTH2",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "467": {
+      "name": "Detune Saw Low",
+      "category": "SYNTH2",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "468": {
+      "name": "Detune Saw High",
+      "category": "SYNTH2",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "469": {
+      "name": "Super Saw1",
+      "category": "SYNTH2",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "470": {
+      "name": "Super Saw2",
+      "category": "SYNTH2",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "471": {
+      "name": "Super Saw1 5th",
+      "category": "SYNTH2",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "472": {
+      "name": "Super Saw2 5th",
+      "category": "SYNTH2",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "473": {
+      "name": "White Noise1",
+      "category": "SYNTH2",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "474": {
+      "name": "White Noise2",
+      "category": "SYNTH2",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "475": {
+      "name": "White Noise3",
+      "category": "SYNTH2",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "476": {
+      "name": "Sustnd808Bs",
+      "category": "BASS",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "477": {
+      "name": "DistSustnd808Bs1",
+      "category": "BASS",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "478": {
+      "name": "DistSustnd808Bs2",
+      "category": "BASS",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "479": {
+      "name": "DistSustnd808Bs3",
+      "category": "BASS",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "480": {
+      "name": "DistSustnd808Bs4",
+      "category": "BASS",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "481": {
+      "name": "Heavy Future Bs1",
+      "category": "BASS",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "482": {
+      "name": "Heavy Future Bs2",
+      "category": "BASS",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "483": {
+      "name": "Organ Bass",
+      "category": "BASS",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "484": {
+      "name": "Percussive Bass",
+      "category": "BASS",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "485": {
+      "name": "Prog.Trance Bass",
+      "category": "BASS",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "486": {
+      "name": "Deep SH Bass",
+      "category": "BASS",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "487": {
+      "name": "Electro House Bs",
+      "category": "BASS",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "488": {
+      "name": "Yeah Bass",
+      "category": "BASS",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "489": {
+      "name": "Yigh Bass",
+      "category": "BASS",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "490": {
+      "name": "Mute Bass",
+      "category": "BASS",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "491": {
+      "name": "Ac.Piano Mid",
+      "category": "SCALED",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "492": {
+      "name": "Ac.Piano High",
+      "category": "SCALED",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "493": {
+      "name": "E.Piano Mid",
+      "category": "SCALED",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "494": {
+      "name": "E.Piano High",
+      "category": "SCALED",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "495": {
+      "name": "Kalimba Mid",
+      "category": "SCALED",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "496": {
+      "name": "Kalimba High",
+      "category": "SCALED",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "497": {
+      "name": "Tropical Mallet",
+      "category": "SCALED",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "498": {
+      "name": "Pizzi Techno",
+      "category": "SCALED",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "499": {
+      "name": "Strings Attack",
+      "category": "SCALED",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "500": {
+      "name": "LA BrassLow Oct",
+      "category": "SCALED",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "501": {
+      "name": "LA BrassHigh Oct",
+      "category": "SCALED",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "502": {
+      "name": "LA BrassLow 5th",
+      "category": "SCALED",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "503": {
+      "name": "LA BrassHigh 5th",
+      "category": "SCALED",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "504": {
+      "name": "Didgeridoo",
+      "category": "SCALED",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "505": {
+      "name": "HouseChordPiano",
+      "category": "CHORD",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "506": {
+      "name": "E.Piano Maj 9th",
+      "category": "CHORD",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "507": {
+      "name": "E.Piano Hit",
+      "category": "CHORD",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "508": {
+      "name": "E.Piano Maj 11th",
+      "category": "CHORD",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "509": {
+      "name": "Strings Maj 11th",
+      "category": "CHORD",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "510": {
+      "name": "Open Str",
+      "category": "CHORD",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "511": {
+      "name": "Wah Mute",
+      "category": "CHORD",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "512": {
+      "name": "Percussive Chord",
+      "category": "CHORD",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "513": {
+      "name": "DA D50 Chord",
+      "category": "CHORD",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "514": {
+      "name": "Atmosphere",
+      "category": "CHORD",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "515": {
+      "name": "DA SH Chord",
+      "category": "CHORD",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "516": {
+      "name": "SoftPad minor7th",
+      "category": "CHORD",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "517": {
+      "name": "SoftPad major7th",
+      "category": "CHORD",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "518": {
+      "name": "SoftPad 7th",
+      "category": "CHORD",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "519": {
+      "name": "Syn.Str minor7th",
+      "category": "CHORD",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "520": {
+      "name": "Syn.Str major7th",
+      "category": "CHORD",
+      "type": "SAMPLE",
+      "status": "inferred",
+      "rule": "factory_samples"
+    },
+    "521": {
+      "name": "Syn.Str 7th",
+      "category": "CHORD",
+      "type": "SAMPLE",
+      "status": "observed",
+      "rule": "factory_samples"
+    }
+  },
+  "unassigned": [
+    {
+      "category": "BD",
+      "name": "808 Bass1 Long",
+      "type": "ACB",
+      "edition": "original"
+    },
+    {
+      "category": "BD",
+      "name": "808 Bass2 Long",
+      "type": "ACB",
+      "edition": "original"
+    },
+    {
+      "category": "BD",
+      "name": "909 Bass1",
+      "type": "ACB",
+      "edition": "original"
+    },
+    {
+      "category": "BD",
+      "name": "909 Bass2",
+      "type": "ACB",
+      "edition": "original"
+    },
+    {
+      "category": "BD",
+      "name": "707 Bass1/2",
+      "type": "ACB",
+      "edition": "original"
+    },
+    {
+      "category": "BD",
+      "name": "707 Bass2/1",
+      "type": "ACB",
+      "edition": "original"
+    },
+    {
+      "category": "SD",
+      "name": "808 Snare1",
+      "type": "ACB",
+      "edition": "original"
+    },
+    {
+      "category": "SD",
+      "name": "808 Snare2",
+      "type": "ACB",
+      "edition": "original"
+    },
+    {
+      "category": "SD",
+      "name": "909 Snare2",
+      "type": "ACB",
+      "edition": "original"
+    },
+    {
+      "category": "SD",
+      "name": "909 Attack Snare",
+      "type": "ACB",
+      "edition": "original"
+    },
+    {
+      "category": "SD",
+      "name": "707 Snare1/2",
+      "type": "ACB",
+      "edition": "original"
+    },
+    {
+      "category": "SD",
+      "name": "707 Snare2/1",
+      "type": "ACB",
+      "edition": "original"
+    },
+    {
+      "category": "TOM",
+      "name": "808 Low Tom",
+      "type": "ACB",
+      "edition": "original"
+    },
+    {
+      "category": "TOM",
+      "name": "808 Mid Tom",
+      "type": "ACB",
+      "edition": "original"
+    },
+    {
+      "category": "TOM",
+      "name": "808 High Tom",
+      "type": "ACB",
+      "edition": "original"
+    },
+    {
+      "category": "TOM",
+      "name": "808 Noise Tom L",
+      "type": "ACB",
+      "edition": "original"
+    },
+    {
+      "category": "TOM",
+      "name": "808 Noise Tom M",
+      "type": "ACB",
+      "edition": "original"
+    },
+    {
+      "category": "TOM",
+      "name": "808 Noise Tom H",
+      "type": "ACB",
+      "edition": "original"
+    },
+    {
+      "category": "TOM",
+      "name": "909 Low Tom",
+      "type": "ACB",
+      "edition": "original"
+    },
+    {
+      "category": "TOM",
+      "name": "909 Mid Tom",
+      "type": "ACB",
+      "edition": "original"
+    },
+    {
+      "category": "TOM",
+      "name": "707 Low Tom",
+      "type": "ACB",
+      "edition": "original"
+    },
+    {
+      "category": "TOM",
+      "name": "707 Mid Tom",
+      "type": "ACB",
+      "edition": "original"
+    },
+    {
+      "category": "TOM",
+      "name": "707 High Tom",
+      "type": "ACB",
+      "edition": "original"
+    },
+    {
+      "category": "TOM",
+      "name": "606 Floor Tom",
+      "type": "ACB",
+      "edition": "original"
+    },
+    {
+      "category": "TOM",
+      "name": "606 Low Tom",
+      "type": "ACB",
+      "edition": "original"
+    },
+    {
+      "category": "TOM",
+      "name": "606 High Tom",
+      "type": "ACB",
+      "edition": "original"
+    },
+    {
+      "category": "TOM",
+      "name": "808 Full Tom",
+      "type": "ACB",
+      "edition": "original"
+    },
+    {
+      "category": "TOM",
+      "name": "909 Full Tom",
+      "type": "ACB",
+      "edition": "original"
+    },
+    {
+      "category": "TOM",
+      "name": "707 Full Tom",
+      "type": "ACB",
+      "edition": "original"
+    },
+    {
+      "category": "RS",
+      "name": "808 Rim Shot",
+      "type": "ACB",
+      "edition": "original"
+    },
+    {
+      "category": "RS",
+      "name": "909 Rim Shot",
+      "type": "ACB",
+      "edition": "original"
+    },
+    {
+      "category": "RS",
+      "name": "707 Rim Shot/CB",
+      "type": "ACB",
+      "edition": "original"
+    },
+    {
+      "category": "HC",
+      "name": "808 Finger Snap",
+      "type": "ACB",
+      "edition": "original"
+    },
+    {
+      "category": "HC",
+      "name": "808 Noise Clap",
+      "type": "ACB",
+      "edition": "original"
+    },
+    {
+      "category": "HC",
+      "name": "909 Hand Clap",
+      "type": "ACB",
+      "edition": "original"
+    },
+    {
+      "category": "HC",
+      "name": "707 Hand Clap/TB",
+      "type": "ACB",
+      "edition": "original"
+    },
+    {
+      "category": "CH_OH",
+      "name": "808 Closed HH",
+      "type": "ACB",
+      "edition": "original"
+    },
+    {
+      "category": "CH_OH",
+      "name": "808 Open HH",
+      "type": "ACB",
+      "edition": "original"
+    },
+    {
+      "category": "CH_OH",
+      "name": "909 Closed HH",
+      "type": "ACB",
+      "edition": "original"
+    },
+    {
+      "category": "CH_OH",
+      "name": "909 Open HH",
+      "type": "ACB",
+      "edition": "original"
+    },
+    {
+      "category": "CH_OH",
+      "name": "707 Closed HH",
+      "type": "ACB",
+      "edition": "original"
+    },
+    {
+      "category": "CH_OH",
+      "name": "707 Open HH",
+      "type": "ACB",
+      "edition": "original"
+    },
+    {
+      "category": "CC_RC",
+      "name": "808 Cymbal",
+      "type": "ACB",
+      "edition": "original"
+    },
+    {
+      "category": "CC_RC",
+      "name": "808 Gate Cymbal",
+      "type": "ACB",
+      "edition": "original"
+    },
+    {
+      "category": "CC_RC",
+      "name": "909 Crash Cymbal",
+      "type": "ACB",
+      "edition": "original"
+    },
+    {
+      "category": "CC_RC",
+      "name": "909 Ride Cymbal",
+      "type": "ACB",
+      "edition": "original"
+    },
+    {
+      "category": "CC_RC",
+      "name": "707 Crash Cymbal",
+      "type": "ACB",
+      "edition": "original"
+    },
+    {
+      "category": "CC_RC",
+      "name": "707 Ride Cymbal",
+      "type": "ACB",
+      "edition": "original"
+    },
+    {
+      "category": "CC_RC",
+      "name": "606 Cymbal",
+      "type": "ACB",
+      "edition": "original"
+    },
+    {
+      "category": "PERC1",
+      "name": "808 Low Conga",
+      "type": "ACB",
+      "edition": "original"
+    },
+    {
+      "category": "PERC1",
+      "name": "808 Mid Conga",
+      "type": "ACB",
+      "edition": "original"
+    },
+    {
+      "category": "PERC1",
+      "name": "808 High Conga",
+      "type": "ACB",
+      "edition": "original"
+    },
+    {
+      "category": "PERC1",
+      "name": "727 HighBongo/LB",
+      "type": "ACB",
+      "edition": "original"
+    },
+    {
+      "category": "PERC1",
+      "name": "727 LowBongo/HB",
+      "type": "ACB",
+      "edition": "original"
+    },
+    {
+      "category": "PERC1",
+      "name": "727OpHiConga/MHC",
+      "type": "ACB",
+      "edition": "original"
+    },
+    {
+      "category": "PERC1",
+      "name": "727 Low Conga",
+      "type": "ACB",
+      "edition": "original"
+    },
+    {
+      "category": "PERC1",
+      "name": "727 High Timbale",
+      "type": "ACB",
+      "edition": "original"
+    },
+    {
+      "category": "PERC1",
+      "name": "727 Low Timbale",
+      "type": "ACB",
+      "edition": "original"
+    },
+    {
+      "category": "PERC1",
+      "name": "808 Full Conga",
+      "type": "ACB",
+      "edition": "original"
+    },
+    {
+      "category": "PERC2",
+      "name": "808 Claves",
+      "type": "ACB",
+      "edition": "original"
+    },
+    {
+      "category": "PERC3",
+      "name": "808 Maracas",
+      "type": "ACB",
+      "edition": "original"
+    },
+    {
+      "category": "PERC3",
+      "name": "707Tambourine/HC",
+      "type": "ACB",
+      "edition": "original"
+    },
+    {
+      "category": "PERC3",
+      "name": "727 Maracas/CA",
+      "type": "ACB",
+      "edition": "original"
+    },
+    {
+      "category": "PERC4",
+      "name": "808 Cowbell",
+      "type": "ACB",
+      "edition": "original"
+    },
+    {
+      "category": "PERC4",
+      "name": "707 Cowbell/RS",
+      "type": "ACB",
+      "edition": "original"
+    },
+    {
+      "category": "PERC4",
+      "name": "727 Low Agogo/HA",
+      "type": "ACB",
+      "edition": "original"
+    },
+    {
+      "category": "PERC5",
+      "name": "727 ShortWhistle",
+      "type": "ACB",
+      "edition": "original"
+    },
+    {
+      "category": "PERC5",
+      "name": "727 Long Whistle",
+      "type": "ACB",
+      "edition": "original"
+    },
+    {
+      "category": "PERC5",
+      "name": "727 Quijada",
+      "type": "ACB",
+      "edition": "original"
+    },
+    {
+      "category": "PERC5",
+      "name": "727 Star Chime",
+      "type": "ACB",
+      "edition": "original"
+    }
+  ]
+}

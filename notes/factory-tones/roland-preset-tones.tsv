@@ -1,0 +1,500 @@
+category	name	type	edition
+BD	808 Bass1	ACB	original
+BD	808 Bass2	ACB	original
+BD	808 Bass1 Long	ACB	original
+BD	808 Bass2 Long	ACB	original
+BD	909 Bass1	ACB	original
+BD	909 Bass2	ACB	original
+BD	909 Attack Bass	ACB	original
+BD	909 Low Bass	ACB	original
+BD	707 Bass1/2	ACB	original
+BD	707 Bass2/1	ACB	original
+BD	606 Bass	ACB	original
+BD	FM Taste	FM	original
+BD	Zap Kick	FM	original
+BD	Simple Kick	FM	original
+BD	HolloKik	FM	original
+BD	WoodKick	FM	original
+BD	Clicker	FM	original
+BD	Knocker	FM	original
+BD	KikBass	FM	original
+BD	Zapdisk	FM	original
+BD	Hardcore	FM	original
+BD	BrokenJack	FM	original
+BD	FM Kick Model	FM	1.50
+BD	626 Kick1	SAMPLE	original
+BD	626 Kick2	SAMPLE	original
+BD	Lo-Bit Kick	SAMPLE	original
+BD	Hip Hop Kick1	SAMPLE	original
+BD	Hip Hop Kick2	SAMPLE	original
+BD	Break Beats Kick	SAMPLE	original
+BD	Pure Phat Kick	SAMPLE	original
+BD	DA Neat Kick	SAMPLE	original
+BD	DA Punchy Kick	SAMPLE	original
+BD	Big Room Kick1	SAMPLE	original
+BD	EDM 909 Kick1	SAMPLE	original
+BD	EDM 909 Kick2	SAMPLE	original
+BD	Sat Kick	SAMPLE	original
+BD	Synth Kick1	SAMPLE	original
+BD	Synth Kick2	SAMPLE	original
+BD	Synth Kick3	SAMPLE	original
+BD	Synth Kick4	SAMPLE	original
+BD	Big Room Kick2	SAMPLE	original
+BD	Big Room Kick3	SAMPLE	original
+BD	106 Kick	SAMPLE	original
+BD	Big Room Kick4	SAMPLE	original
+BD	Tube Kick	SAMPLE	original
+BD	Modular Kick	SAMPLE	original
+BD	MG888 Kick	SAMPLE	original
+BD	MG888 RegiKick	SAMPLE	original
+SD	808 Snare1	ACB	original
+SD	808 Snare2	ACB	original
+SD	909 Snare1	ACB	original
+SD	909 Snare2	ACB	original
+SD	909 Attack Snare	ACB	original
+SD	707 Snare1/2	ACB	original
+SD	707 Snare2/1	ACB	original
+SD	606 Snare	ACB	original
+SD	Piccolo	FM	original
+SD	Circuitbent	FM	original
+SD	Simple Snare	FM	original
+SD	MidSnare	FM	original
+SD	Donk	FM	original
+SD	Dink	FM	original
+SD	Toned	FM	original
+SD	Oldschool	FM	original
+SD	Metalsheet	FM	original
+SD	Trashed	FM	original
+SD	Creeper	FM	original
+SD	FM Snare Model	FM	1.50
+SD	626 Snare1	SAMPLE	original
+SD	626 Snare2	SAMPLE	original
+SD	626 Snare3	SAMPLE	original
+SD	Studio Snare1	SAMPLE	original
+SD	Studio Snare2	SAMPLE	original
+SD	Real Jazz Snare	SAMPLE	original
+SD	Dance Hall Snare	SAMPLE	original
+SD	EDM 909 Snare1	SAMPLE	original
+SD	EDM 909 Snare2	SAMPLE	original
+SD	106 Snare1	SAMPLE	original
+SD	Hi Snare	SAMPLE	original
+SD	DA Chamber Snare	SAMPLE	original
+SD	DA Punchy Snare	SAMPLE	original
+SD	Dubstep Snare	SAMPLE	original
+SD	Big Room Snare1	SAMPLE	original
+SD	MG888 Snare1	SAMPLE	original
+SD	Sat Snare	SAMPLE	original
+SD	Tone&SynthSnare	SAMPLE	original
+SD	106 Snare2	SAMPLE	original
+SD	909 Dist. Snare	SAMPLE	original
+SD	626 Dist. Snare1	SAMPLE	original
+SD	626 Dist. Snare2	SAMPLE	original
+SD	Big Room Snare2	SAMPLE	original
+SD	Noise Snare	SAMPLE	original
+SD	Trap Snare	SAMPLE	original
+SD	Analog Snare1	SAMPLE	original
+SD	Analog Snare2	SAMPLE	original
+SD	Analog Snare3	SAMPLE	original
+SD	Modular Snare	SAMPLE	original
+SD	Layered Snare	SAMPLE	original
+SD	MG888 Snare2	SAMPLE	original
+SD	Snare & RealClap	SAMPLE	original
+SD	Snare&FingerSnap	SAMPLE	original
+SD	Snare & Syn.Clap	SAMPLE	original
+SD	Pure Phat Snare	SAMPLE	original
+SD	Snare & DistClap	SAMPLE	original
+SD	EDM Snare	SAMPLE	original
+SD	EDM Snare&Clap1	SAMPLE	original
+SD	EDM Snare&Clap2	SAMPLE	original
+SD	909 Dist.Clap	SAMPLE	original
+SD	Industrial Snare	SAMPLE	original
+SD	Ring Snare	SAMPLE	original
+SD	Snare Scratch	SAMPLE	original
+TOM	808 Low Tom	ACB	original
+TOM	808 Mid Tom	ACB	original
+TOM	808 High Tom	ACB	original
+TOM	808 Noise Tom L	ACB	original
+TOM	808 Noise Tom M	ACB	original
+TOM	808 Noise Tom H	ACB	original
+TOM	909 Low Tom	ACB	original
+TOM	909 Mid Tom	ACB	original
+TOM	909 High Tom	ACB	original
+TOM	707 Low Tom	ACB	original
+TOM	707 Mid Tom	ACB	original
+TOM	707 High Tom	ACB	original
+TOM	606 Floor Tom	ACB	original
+TOM	606 Low Tom	ACB	original
+TOM	606 High Tom	ACB	original
+TOM	808 Full Tom	ACB	original
+TOM	909 Full Tom	ACB	original
+TOM	707 Full Tom	ACB	original
+TOM	606 Full Tom	ACB	original
+TOM	FM Punch	FM	original
+TOM	FM Thud	FM	original
+TOM	Retro Tom	FM	original
+TOM	Migrane	FM	original
+TOM	Thump	FM	original
+TOM	FM Tom Model	FM	1.50
+TOM	626 Low Tom1	SAMPLE	original
+TOM	626 Mid Tom1	SAMPLE	original
+TOM	626 High Tom1	SAMPLE	original
+TOM	626 Low Tom2	SAMPLE	original
+TOM	626 Mid Tom2	SAMPLE	original
+TOM	626 High Tom2	SAMPLE	original
+TOM	Natural Tom	SAMPLE	original
+TOM	Can Tom	SAMPLE	original
+TOM	Analog Tom	SAMPLE	original
+TOM	Modular Tom	SAMPLE	original
+TOM	MG888 Low Tom	SAMPLE	original
+TOM	MG888 High Tom	SAMPLE	original
+TOM	Sat Mod Low Tom	SAMPLE	original
+TOM	Sat Mod High Tom	SAMPLE	original
+RS	808 Rim Shot	ACB	original
+RS	909 Rim Shot	ACB	original
+RS	707 Rim Shot/CB	ACB	original
+RS	FM Rimshot	FM	original
+RS	626 Rim Shot	SAMPLE	original
+RS	Cross Stick	SAMPLE	original
+RS	Wild Stick	SAMPLE	original
+RS	Lo-Fi Rim	SAMPLE	original
+RS	Real Rim	SAMPLE	original
+RS	MG888 Rim	SAMPLE	original
+RS	MG888 TrRim	SAMPLE	original
+RS	MG888 TrRimFlam	SAMPLE	original
+HC	808 Hand Clap	ACB	original
+HC	808 Finger Snap	ACB	original
+HC	808 Noise Clap	ACB	original
+HC	909 Hand Clap	ACB	original
+HC	707 Hand Clap/TB	ACB	original
+HC	Twisted Clap	FM	original
+HC	Tinky Clap	FM	original
+HC	Crunch Clap	FM	original
+HC	FM Clap	FM	original
+HC	FM Clap Model	FM	1.50
+HC	626 Hand Clap	SAMPLE	original
+HC	Claps Real	SAMPLE	original
+HC	Poly Clap	SAMPLE	original
+HC	Clap Stop	SAMPLE	original
+HC	Lacunal Clap	SAMPLE	original
+HC	Clap&FingerSnap	SAMPLE	original
+HC	EDM Clap	SAMPLE	original
+HC	Analog Clap1	SAMPLE	original
+HC	Analog Clap2	SAMPLE	original
+HC	Analog Clap3	SAMPLE	original
+HC	MG888 Clap	SAMPLE	original
+HC	MG888 MetalClap	SAMPLE	original
+HC	Afro Clap	SAMPLE	original
+HC	Reverse Clap	SAMPLE	original
+HC	Hip Hop Clap	SAMPLE	original
+HC	Craaak	SAMPLE	original
+HC	Scratch Clap	SAMPLE	original
+HC	Finger Snap1	SAMPLE	original
+HC	Finger Snap2	SAMPLE	original
+HC	StereoFingerSnap	SAMPLE	original
+CH_OH	808 Closed HH	ACB	original
+CH_OH	808 Open HH	ACB	original
+CH_OH	909 Closed HH	ACB	original
+CH_OH	909 Open HH	ACB	original
+CH_OH	707 Closed HH	ACB	original
+CH_OH	707 Open HH	ACB	original
+CH_OH	606 Closed HH	ACB	original
+CH_OH	606 Open HH	ACB	original
+CH_OH	FM Metallic HH1	FM	original
+CH_OH	FM Hi-Hat	FM	original
+CH_OH	Tin man	FM	original
+CH_OH	FM Metallic HH2	FM	original
+CH_OH	626 Closed HH	SAMPLE	original
+CH_OH	626 Open HH	SAMPLE	original
+CH_OH	Med Closed HH	SAMPLE	original
+CH_OH	Med Open HH	SAMPLE	original
+CH_OH	Dry Closed HH	SAMPLE	original
+CH_OH	Dry Open HH	SAMPLE	original
+CH_OH	Comp Closed HH	SAMPLE	original
+CH_OH	Comp Open HH	SAMPLE	original
+CH_OH	Lo-Bit Closed HH	SAMPLE	original
+CH_OH	Lo-Bit Open HH	SAMPLE	original
+CH_OH	Closed 8bit HH	SAMPLE	original
+CH_OH	ShortNoiseMid HH	SAMPLE	original
+CH_OH	Sat HH	SAMPLE	original
+CH_OH	MG888 HH	SAMPLE	original
+CH_OH	Modular HH	SAMPLE	original
+CH_OH	Jazz Closed HH	SAMPLE	original
+CH_OH	Open Hard HH	SAMPLE	original
+CH_OH	Hi Open HH	SAMPLE	original
+CH_OH	Openopen HH	SAMPLE	original
+CH_OH	Vintage HH	SAMPLE	original
+CH_OH	Vinyl Open HH	SAMPLE	original
+CH_OH	Analog Closed HH	SAMPLE	original
+CH_OH	Analog Open HH	SAMPLE	original
+CH_OH	Sat Closed HH	SAMPLE	original
+CH_OH	Sat Open HH	SAMPLE	original
+CC_RC	808 Cymbal	ACB	original
+CC_RC	808 Gate Cymbal	ACB	original
+CC_RC	909 Crash Cymbal	ACB	original
+CC_RC	909 Ride Cymbal	ACB	original
+CC_RC	707 Crash Cymbal	ACB	original
+CC_RC	707 Ride Cymbal	ACB	original
+CC_RC	606 Cymbal	ACB	original
+CC_RC	606 Gate Cymbal	ACB	original
+CC_RC	FM Cymbal1	FM	original
+CC_RC	FM Cymbal2	FM	original
+CC_RC	FM Cymbal Model	FM	1.50
+CC_RC	626 Crash Cymbal	SAMPLE	original
+CC_RC	626 Ride Cymbal	SAMPLE	original
+CC_RC	626 Ride Cup	SAMPLE	original
+CC_RC	626 China Cymbal	SAMPLE	original
+CC_RC	Standard16 Crash	SAMPLE	original
+CC_RC	StandardRideEdge	SAMPLE	original
+CC_RC	Stereo Cymbal	SAMPLE	original
+PERC1	808 Low Conga	ACB	original
+PERC1	808 Mid Conga	ACB	original
+PERC1	808 High Conga	ACB	original
+PERC1	727 HighBongo/LB	ACB	original
+PERC1	727 LowBongo/HB	ACB	original
+PERC1	727MtHiConga/OHC	ACB	original
+PERC1	727OpHiConga/MHC	ACB	original
+PERC1	727 Low Conga	ACB	original
+PERC1	727 High Timbale	ACB	original
+PERC1	727 Low Timbale	ACB	original
+PERC1	808 Full Conga	ACB	original
+PERC1	FM Conga	FM	original
+PERC1	FM Perc Model	FM	1.50
+PERC1	626MuteHighConga	SAMPLE	original
+PERC1	626OpenHighConga	SAMPLE	original
+PERC1	626 Low Conga	SAMPLE	original
+PERC1	Sat Sine Conga	SAMPLE	original
+PERC1	Sat Sine Bongo	SAMPLE	original
+PERC1	626 High Timbale	SAMPLE	original
+PERC1	626 Low Timbale	SAMPLE	original
+PERC1	High Timbale	SAMPLE	original
+PERC1	Low Timbale	SAMPLE	original
+PERC1	SambaPercussion1	SAMPLE	original
+PERC1	Samba Bateria	SAMPLE	original
+PERC1	SambaPercussion2	SAMPLE	original
+PERC2	808 Claves	ACB	original
+PERC2	FM Claves	FM	original
+PERC2	626 Claves	SAMPLE	original
+PERC2	High Claves	SAMPLE	original
+PERC2	MG888 Claves	SAMPLE	original
+PERC2	Ohkawa	SAMPLE	original
+PERC2	Block	SAMPLE	original
+PERC2	Castanets	SAMPLE	original
+PERC3	808 Maracas	ACB	original
+PERC3	707Tambourine/HC	ACB	original
+PERC3	727 Cabasa/MA	ACB	original
+PERC3	727 Maracas/CA	ACB	original
+PERC3	FM Shaker	FM	original
+PERC3	626 Shaker	SAMPLE	original
+PERC3	Real Shaker	SAMPLE	original
+PERC3	Analog Shaker	SAMPLE	original
+PERC3	626 Tambourine	SAMPLE	original
+PERC3	Tambourine	SAMPLE	original
+PERC3	Chekere	SAMPLE	original
+PERC3	AfroDrum Rat	SAMPLE	original
+PERC4	808 Cowbell	ACB	original
+PERC4	707 Cowbell/RS	ACB	original
+PERC4	727 HighAgogo/LA	ACB	original
+PERC4	727 Low Agogo/HA	ACB	original
+PERC4	Bendy Bell	FM	original
+PERC4	FM Cowbell	FM	original
+PERC4	Detuned CB	FM	original
+PERC4	626 Cowbell	SAMPLE	original
+PERC4	Cowbell	SAMPLE	original
+PERC4	Tin Cowbell	SAMPLE	original
+PERC4	626 High Agogo	SAMPLE	original
+PERC4	626 Low Agogo	SAMPLE	original
+PERC4	Open Triangle	SAMPLE	original
+PERC4	Funky Triangle	SAMPLE	original
+PERC5	727 ShortWhistle	ACB	original
+PERC5	727 Long Whistle	ACB	original
+PERC5	727 Quijada	ACB	original
+PERC5	727 Star Chime	ACB	original
+PERC5	FM Whistle	FM	original
+PERC5	Jingle Bell	SAMPLE	original
+PERC5	Udu Pot Long	SAMPLE	original
+PERC5	Udu Pot Short	SAMPLE	original
+PERC5	Udu Pot Mute	SAMPLE	original
+FX_HIT	Stressor	FM	original
+FX_HIT	Detuned Syn	FM	original
+FX_HIT	Beeow	FM	original
+FX_HIT	Filler	FM	original
+FX_HIT	TriTone	FM	original
+FX_HIT	GhostChord	FM	original
+FX_HIT	GlassBrush	FM	original
+FX_HIT	FM Metallic Perc	FM	original
+FX_HIT	LowBell	FM	original
+FX_HIT	HiBell	FM	original
+FX_HIT	AnalogMetalPerc1	SAMPLE	original
+FX_HIT	AnalogMetalPerc2	SAMPLE	original
+FX_HIT	Mental Perc	SAMPLE	original
+FX_HIT	Dr.Beat	SAMPLE	original
+FX_HIT	PC-2 Machine	SAMPLE	original
+FX_HIT	Feedback Stab	SAMPLE	original
+FX_HIT	1971 SpringBlip	SAMPLE	original
+FX_HIT	1971 Doctor	SAMPLE	original
+FX_HIT	1971 Phone	SAMPLE	original
+FX_HIT	Modular Sweep	SAMPLE	original
+FX_HIT	Modular FX Dly	SAMPLE	original
+FX_HIT	PC-2 Spacers	SAMPLE	original
+FX_HIT	Ring FX	SAMPLE	original
+FX_HIT	1971 Fall	SAMPLE	original
+FX_HIT	Modular FX1	SAMPLE	original
+FX_HIT	Modular FX2	SAMPLE	original
+FX_HIT	MG888 FutureShot	SAMPLE	original
+FX_HIT	SH2 S Zap	SAMPLE	original
+FX_HIT	1971 Dong	SAMPLE	original
+FX_HIT	Sat Stab	SAMPLE	original
+FX_HIT	Pong1	SAMPLE	original
+FX_HIT	Pong2	SAMPLE	original
+FX_HIT	Boing	SAMPLE	original
+FX_HIT	Jungle Beep	SAMPLE	original
+FX_HIT	Tape Stop	SAMPLE	original
+FX_HIT	Techno Scene	SAMPLE	original
+FX_HIT	P.Phatt Hit	SAMPLE	original
+FX_HIT	Hit & Drum	SAMPLE	original
+FX_HIT	Spoon Hit	SAMPLE	original
+FX_HIT	Elec Sizzle	SAMPLE	original
+FX_HIT	Industrial Hit1	SAMPLE	original
+FX_HIT	Industrial Hit2	SAMPLE	original
+FX_HIT	PCM Press	SAMPLE	original
+FX_HIT	Thrill	SAMPLE	original
+FX_HIT	ElectricDunk	SAMPLE	original
+FX_HIT	Construction	SAMPLE	original
+FX_HIT	Sawing	SAMPLE	original
+FX_HIT	Compress Start	SAMPLE	original
+FX_HIT	Jack Hammer	SAMPLE	original
+FX_HIT	Machine Noise	SAMPLE	original
+FX_HIT	Metal Bang	SAMPLE	original
+FX_HIT	Metallic Shot	SAMPLE	original
+FX_HIT	Tom Noise	SAMPLE	original
+FX_HIT	Hi Dist Short	SAMPLE	original
+FX_HIT	DigiAttack	SAMPLE	original
+FX_HIT	Vinyl Noise	SAMPLE	original
+FX_HIT	Glass	SAMPLE	original
+FX_HIT	Rev 626 Crash	SAMPLE	original
+FX_HIT	Rev 626 Ride	SAMPLE	original
+FX_HIT	Rev 626 Cup	SAMPLE	original
+FX_HIT	Rev 626 China	SAMPLE	original
+FX_HIT	Rev Stereo Cym	SAMPLE	original
+FX_HIT	Rev Analog Tom	SAMPLE	original
+FX_HIT	Rev Natural Tom	SAMPLE	original
+FX_HIT	Flute FX	SAMPLE	original
+FX_HIT	Tube FX	SAMPLE	original
+FX_HIT	Voice Bells	SAMPLE	original
+VOICE	FM Deep Voice	FM	original
+VOICE	Ouh	SAMPLE	original
+VOICE	Hoo!	SAMPLE	original
+VOICE	Uhha	SAMPLE	original
+VOICE	Eh	SAMPLE	original
+VOICE	Oh!	SAMPLE	original
+VOICE	DA Break	SAMPLE	original
+VOICE	DA VT Check	SAMPLE	original
+VOICE	DA VT Hey	SAMPLE	original
+VOICE	DA VT Oh	SAMPLE	original
+VOICE	DA VP Go	SAMPLE	original
+VOICE	DA VP Move	SAMPLE	original
+VOICE	Voice FX	SAMPLE	original
+VOICE	Vocoder A	SAMPLE	original
+VOICE	Vocoder Dance	SAMPLE	original
+VOICE	Aah Formant	SAMPLE	original
+VOICE	Eeh Formant	SAMPLE	original
+VOICE	Iih Formant	SAMPLE	original
+VOICE	Ooh Formant	SAMPLE	original
+VOICE	Uuh Formant	SAMPLE	original
+SYNTH1	FM Pluck	FM	original
+SYNTH1	FM Dual Pluck	FM	original
+SYNTH1	5th Synth	FM	original
+SYNTH1	Soft Pad	SAMPLE	original
+SYNTH1	Synth Strings	SAMPLE	original
+SYNTH1	ElectroHouse Syn	SAMPLE	original
+SYNTH1	EDM Bend Up Lead	SAMPLE	original
+SYNTH1	EDM Voice Lead	SAMPLE	original
+SYNTH1	Dubstep Lead	SAMPLE	original
+SYNTH1	Percussive Lead	SAMPLE	original
+SYNTH1	FutureHouseLead1	SAMPLE	original
+SYNTH1	FutureHouseLead2	SAMPLE	original
+SYNTH1	Synth Calliope	SAMPLE	original
+SYNTH1	Synth Pluck1	SAMPLE	original
+SYNTH1	Synth Pluck2	SAMPLE	original
+SYNTH1	Trap Synth1	SAMPLE	original
+SYNTH1	Trap Synth2	SAMPLE	original
+SYNTH1	Trap Horn1	SAMPLE	original
+SYNTH1	Trap Horn2	SAMPLE	original
+SYNTH2	OSC FM	FM	original
+SYNTH2	OSC FM2	FM	original
+SYNTH2	OSC FM 5th	FM	original
+SYNTH2	OSC Sine Low	SAMPLE	original
+SYNTH2	OSC Sine High	SAMPLE	original
+SYNTH2	OSC Cosine Low	SAMPLE	original
+SYNTH2	OSC Cosine High	SAMPLE	original
+SYNTH2	OSC Tri1 Low	SAMPLE	original
+SYNTH2	OSC Tri1 High	SAMPLE	original
+SYNTH2	OSC Tri2 Low	SAMPLE	original
+SYNTH2	OSC Tri2 High	SAMPLE	original
+SYNTH2	OSC Square Low	SAMPLE	original
+SYNTH2	OSC Square High	SAMPLE	original
+SYNTH2	OSC Pulse1 Low	SAMPLE	original
+SYNTH2	OSC Pulse1 High	SAMPLE	original
+SYNTH2	OSC Pulse2 Low	SAMPLE	original
+SYNTH2	OSC Pulse2 High	SAMPLE	original
+SYNTH2	OSC Saw Low	SAMPLE	original
+SYNTH2	OSC Saw High	SAMPLE	original
+SYNTH2	Detune Saw Low	SAMPLE	original
+SYNTH2	Detune Saw High	SAMPLE	original
+SYNTH2	Super Saw1	SAMPLE	original
+SYNTH2	Super Saw2	SAMPLE	original
+SYNTH2	Super Saw1 5th	SAMPLE	original
+SYNTH2	Super Saw2 5th	SAMPLE	original
+SYNTH2	White Noise1	SAMPLE	original
+SYNTH2	White Noise2	SAMPLE	original
+SYNTH2	White Noise3	SAMPLE	original
+BASS	FM Bass	FM	original
+BASS	BassSwoopMaj	FM	original
+BASS	Sustnd808Bs	SAMPLE	original
+BASS	DistSustnd808Bs1	SAMPLE	original
+BASS	DistSustnd808Bs2	SAMPLE	original
+BASS	DistSustnd808Bs3	SAMPLE	original
+BASS	DistSustnd808Bs4	SAMPLE	original
+BASS	Heavy Future Bs1	SAMPLE	original
+BASS	Heavy Future Bs2	SAMPLE	original
+BASS	Organ Bass	SAMPLE	original
+BASS	Percussive Bass	SAMPLE	original
+BASS	Prog.Trance Bass	SAMPLE	original
+BASS	Deep SH Bass	SAMPLE	original
+BASS	Electro House Bs	SAMPLE	original
+BASS	Yeah Bass	SAMPLE	original
+BASS	Yigh Bass	SAMPLE	original
+BASS	Mute Bass	SAMPLE	original
+SCALED	FM Mallet Perc.	FM	original
+SCALED	Ac.Piano Mid	SAMPLE	original
+SCALED	Ac.Piano High	SAMPLE	original
+SCALED	E.Piano Mid	SAMPLE	original
+SCALED	E.Piano High	SAMPLE	original
+SCALED	Kalimba Mid	SAMPLE	original
+SCALED	Kalimba High	SAMPLE	original
+SCALED	Tropical Mallet	SAMPLE	original
+SCALED	Pizzi Techno	SAMPLE	original
+SCALED	Strings Attack	SAMPLE	original
+SCALED	LA BrassLow Oct	SAMPLE	original
+SCALED	LA BrassHigh Oct	SAMPLE	original
+SCALED	LA BrassLow 5th	SAMPLE	original
+SCALED	LA BrassHigh 5th	SAMPLE	original
+SCALED	Didgeridoo	SAMPLE	original
+CHORD	FM Synth Chord	FM	original
+CHORD	HouseChordPiano	SAMPLE	original
+CHORD	E.Piano Maj 9th	SAMPLE	original
+CHORD	E.Piano Hit	SAMPLE	original
+CHORD	E.Piano Maj 11th	SAMPLE	original
+CHORD	Strings Maj 11th	SAMPLE	original
+CHORD	Open Str	SAMPLE	original
+CHORD	Wah Mute	SAMPLE	original
+CHORD	Percussive Chord	SAMPLE	original
+CHORD	DA D50 Chord	SAMPLE	original
+CHORD	Atmosphere	SAMPLE	original
+CHORD	DA SH Chord	SAMPLE	original
+CHORD	SoftPad minor7th	SAMPLE	original
+CHORD	SoftPad major7th	SAMPLE	original
+CHORD	SoftPad 7th	SAMPLE	original
+CHORD	Syn.Str minor7th	SAMPLE	original
+CHORD	Syn.Str major7th	SAMPLE	original
+CHORD	Syn.Str 7th	SAMPLE	original
