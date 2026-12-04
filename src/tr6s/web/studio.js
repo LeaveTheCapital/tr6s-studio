@@ -354,7 +354,9 @@ async function loadCurrentPattern() {
       state.follow.pending = slot;
       renderFollow();
     } else {
-      await loadPattern(panel);
+      state.follow.pending = null;
+      renderFollow();
+      await loadPattern(panel, slot);
     }
   }
   followPending();
