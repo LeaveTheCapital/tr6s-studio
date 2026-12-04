@@ -49,8 +49,14 @@ F0 41 <devId> 00 00 00 45 <cmd> <addr x4> <data...> <checksum> F7
 | `cmd` | `0x12` = DT1 (data set), `0x11` = RQ1 (data request) |
 | `checksum` | `127 & (128 - (127 & sum(addr + data)))` |
 
-**[V]** RQ1 requests for pattern/kit names were never answered in testing; all
-reads here use the DT1-based bulk transfer below.
+The earlier Pi tests did not receive replies to pattern or kit name RQ1
+requests. The sibling `tr6s-editor` Windows captures later confirmed RQ1 replies
+for current kit and pattern, slot-0 names, and three numeric kit fields with
+model `00 00 00 6D`. On 2026-12-04 the Pi raw MIDI 1 path timed out on current
+pattern RQ1. The ALSA sequencer path timed out on current kit and pattern RQ1.
+The existing DT1 utility
+`info` read still worked. Do not use the Windows result as proof of Pi startup
+selection until a matching Pi reply is captured.
 
 ### Addresses
 

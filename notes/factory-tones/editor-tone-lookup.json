@@ -1,0 +1,2497 @@
+{
+  "0": {
+    "name": "808 Bass1",
+    "category": "BD",
+    "type": "ACB"
+  },
+  "1": {
+    "name": "808 Bass2",
+    "category": "BD",
+    "type": "ACB"
+  },
+  "2": {
+    "name": "808 Bass1 Long",
+    "category": "BD",
+    "type": "ACB"
+  },
+  "3": {
+    "name": "808 Bass2 Long",
+    "category": "BD",
+    "type": "ACB"
+  },
+  "4": {
+    "name": "808 Snare1",
+    "category": "SD",
+    "type": "ACB"
+  },
+  "5": {
+    "name": "808 Snare2",
+    "category": "SD",
+    "type": "ACB"
+  },
+  "6": {
+    "name": "808 Low Tom",
+    "category": "TOM",
+    "type": "ACB"
+  },
+  "7": {
+    "name": "808 Mid Tom",
+    "category": "TOM",
+    "type": "ACB"
+  },
+  "8": {
+    "name": "808 High Tom",
+    "category": "TOM",
+    "type": "ACB"
+  },
+  "9": {
+    "name": "808 Low Conga",
+    "category": "PERC1",
+    "type": "ACB"
+  },
+  "10": {
+    "name": "808 Mid Conga",
+    "category": "PERC1",
+    "type": "ACB"
+  },
+  "11": {
+    "name": "808 High Conga",
+    "category": "PERC1",
+    "type": "ACB"
+  },
+  "12": {
+    "name": "808 Noise Tom L",
+    "category": "TOM",
+    "type": "ACB"
+  },
+  "13": {
+    "name": "808 Noise Tom M",
+    "category": "TOM",
+    "type": "ACB"
+  },
+  "14": {
+    "name": "808 Noise Tom H",
+    "category": "TOM",
+    "type": "ACB"
+  },
+  "15": {
+    "name": "808 Rim Shot",
+    "category": "RS",
+    "type": "ACB"
+  },
+  "16": {
+    "name": "808 Claves",
+    "category": "PERC2",
+    "type": "ACB"
+  },
+  "17": {
+    "name": "808 Hand Clap",
+    "category": "HC",
+    "type": "ACB"
+  },
+  "18": {
+    "name": "808 Maracas",
+    "category": "PERC3",
+    "type": "ACB"
+  },
+  "19": {
+    "name": "808 Finger Snap",
+    "category": "HC",
+    "type": "ACB"
+  },
+  "20": {
+    "name": "808 Noise Clap",
+    "category": "HC",
+    "type": "ACB"
+  },
+  "21": {
+    "name": "808 Closed HH",
+    "category": "CH_OH",
+    "type": "ACB"
+  },
+  "22": {
+    "name": "808 Open HH",
+    "category": "CH_OH",
+    "type": "ACB"
+  },
+  "23": {
+    "name": "808 Cymbal",
+    "category": "CC_RC",
+    "type": "ACB"
+  },
+  "24": {
+    "name": "808 Gate Cymbal",
+    "category": "CC_RC",
+    "type": "ACB"
+  },
+  "25": {
+    "name": "808 Cowbell",
+    "category": "PERC4",
+    "type": "ACB"
+  },
+  "26": {
+    "name": "909 Bass1",
+    "category": "BD",
+    "type": "ACB"
+  },
+  "27": {
+    "name": "909 Bass2",
+    "category": "BD",
+    "type": "ACB"
+  },
+  "28": {
+    "name": "909 Attack Bass",
+    "category": "BD",
+    "type": "ACB"
+  },
+  "29": {
+    "name": "909 Low Bass",
+    "category": "BD",
+    "type": "ACB"
+  },
+  "30": {
+    "name": "909 Snare1",
+    "category": "SD",
+    "type": "ACB"
+  },
+  "31": {
+    "name": "909 Snare2",
+    "category": "SD",
+    "type": "ACB"
+  },
+  "32": {
+    "name": "909 Attack Snare",
+    "category": "SD",
+    "type": "ACB"
+  },
+  "33": {
+    "name": "909 Low Tom",
+    "category": "TOM",
+    "type": "ACB"
+  },
+  "34": {
+    "name": "909 Mid Tom",
+    "category": "TOM",
+    "type": "ACB"
+  },
+  "35": {
+    "name": "909 High Tom",
+    "category": "TOM",
+    "type": "ACB"
+  },
+  "36": {
+    "name": "909 Rim Shot",
+    "category": "RS",
+    "type": "ACB"
+  },
+  "37": {
+    "name": "909 Hand Clap",
+    "category": "HC",
+    "type": "ACB"
+  },
+  "38": {
+    "name": "909 Closed HH",
+    "category": "CH_OH",
+    "type": "ACB"
+  },
+  "39": {
+    "name": "909 Open HH",
+    "category": "CH_OH",
+    "type": "ACB"
+  },
+  "40": {
+    "name": "909 Crash Cymbal",
+    "category": "CC_RC",
+    "type": "ACB"
+  },
+  "41": {
+    "name": "909 Ride Cymbal",
+    "category": "CC_RC",
+    "type": "ACB"
+  },
+  "42": {
+    "name": "707 Bass1/2",
+    "category": "BD",
+    "type": "ACB"
+  },
+  "43": {
+    "name": "707 Bass2/1",
+    "category": "BD",
+    "type": "ACB"
+  },
+  "44": {
+    "name": "707 Snare1/2",
+    "category": "SD",
+    "type": "ACB"
+  },
+  "45": {
+    "name": "707 Snare2/1",
+    "category": "SD",
+    "type": "ACB"
+  },
+  "46": {
+    "name": "707 Low Tom",
+    "category": "TOM",
+    "type": "ACB"
+  },
+  "47": {
+    "name": "707 Mid Tom",
+    "category": "TOM",
+    "type": "ACB"
+  },
+  "48": {
+    "name": "707 High Tom",
+    "category": "TOM",
+    "type": "ACB"
+  },
+  "49": {
+    "name": "707 Rim Shot/CB",
+    "category": "RS",
+    "type": "ACB"
+  },
+  "50": {
+    "name": "707 Cowbell/RS",
+    "category": "PERC4",
+    "type": "ACB"
+  },
+  "51": {
+    "name": "707 Hand Clap/TB",
+    "category": "HC",
+    "type": "ACB"
+  },
+  "52": {
+    "name": "707Tambourine/HC",
+    "category": "PERC3",
+    "type": "ACB"
+  },
+  "53": {
+    "name": "707 Closed HH",
+    "category": "CH_OH",
+    "type": "ACB"
+  },
+  "54": {
+    "name": "707 Open HH",
+    "category": "CH_OH",
+    "type": "ACB"
+  },
+  "55": {
+    "name": "707 Crash Cymbal",
+    "category": "CC_RC",
+    "type": "ACB"
+  },
+  "56": {
+    "name": "707 Ride Cymbal",
+    "category": "CC_RC",
+    "type": "ACB"
+  },
+  "57": {
+    "name": "727 HighBongo/LB",
+    "category": "PERC1",
+    "type": "ACB"
+  },
+  "58": {
+    "name": "727 LowBongo/HB",
+    "category": "PERC1",
+    "type": "ACB"
+  },
+  "59": {
+    "name": "727MtHiConga/OHC",
+    "category": "PERC1",
+    "type": "ACB"
+  },
+  "60": {
+    "name": "727OpHiConga/MHC",
+    "category": "PERC1",
+    "type": "ACB"
+  },
+  "61": {
+    "name": "727 Low Conga",
+    "category": "PERC1",
+    "type": "ACB"
+  },
+  "62": {
+    "name": "727 High Timbale",
+    "category": "PERC1",
+    "type": "ACB"
+  },
+  "63": {
+    "name": "727 Low Timbale",
+    "category": "PERC1",
+    "type": "ACB"
+  },
+  "64": {
+    "name": "727 HighAgogo/LA",
+    "category": "PERC4",
+    "type": "ACB"
+  },
+  "65": {
+    "name": "727 Low Agogo/HA",
+    "category": "PERC4",
+    "type": "ACB"
+  },
+  "66": {
+    "name": "727 Cabasa/MA",
+    "category": "PERC3",
+    "type": "ACB"
+  },
+  "67": {
+    "name": "727 Maracas/CA",
+    "category": "PERC3",
+    "type": "ACB"
+  },
+  "68": {
+    "name": "727 ShortWhistle",
+    "category": "PERC5",
+    "type": "ACB"
+  },
+  "69": {
+    "name": "727 Long Whistle",
+    "category": "PERC5",
+    "type": "ACB"
+  },
+  "70": {
+    "name": "727 Quijada",
+    "category": "PERC5",
+    "type": "ACB"
+  },
+  "71": {
+    "name": "727 Star Chime",
+    "category": "PERC5",
+    "type": "ACB"
+  },
+  "72": {
+    "name": "606 Bass",
+    "category": "BD",
+    "type": "ACB"
+  },
+  "73": {
+    "name": "606 Snare",
+    "category": "SD",
+    "type": "ACB"
+  },
+  "74": {
+    "name": "606 Floor Tom",
+    "category": "TOM",
+    "type": "ACB"
+  },
+  "75": {
+    "name": "606 Low Tom",
+    "category": "TOM",
+    "type": "ACB"
+  },
+  "76": {
+    "name": "606 High Tom",
+    "category": "TOM",
+    "type": "ACB"
+  },
+  "77": {
+    "name": "606 Closed HH",
+    "category": "CH_OH",
+    "type": "ACB"
+  },
+  "78": {
+    "name": "606 Open HH",
+    "category": "CH_OH",
+    "type": "ACB"
+  },
+  "79": {
+    "name": "606 Cymbal",
+    "category": "CC_RC",
+    "type": "ACB"
+  },
+  "80": {
+    "name": "606 Gate Cymbal",
+    "category": "CC_RC",
+    "type": "ACB"
+  },
+  "81": {
+    "name": "808 Full Tom",
+    "category": "TOM",
+    "type": "ACB"
+  },
+  "82": {
+    "name": "808 Full Conga",
+    "category": "PERC1",
+    "type": "ACB"
+  },
+  "83": {
+    "name": "909 Full Tom",
+    "category": "TOM",
+    "type": "ACB"
+  },
+  "84": {
+    "name": "707 Full Tom",
+    "category": "TOM",
+    "type": "ACB"
+  },
+  "85": {
+    "name": "606 Full Tom",
+    "category": "TOM",
+    "type": "ACB"
+  },
+  "86": {
+    "name": "FM Taste",
+    "category": "BD",
+    "type": "FM"
+  },
+  "87": {
+    "name": "Zap Kick",
+    "category": "BD",
+    "type": "FM"
+  },
+  "88": {
+    "name": "Simple Kick",
+    "category": "BD",
+    "type": "FM"
+  },
+  "89": {
+    "name": "HolloKik",
+    "category": "BD",
+    "type": "FM"
+  },
+  "90": {
+    "name": "WoodKick",
+    "category": "BD",
+    "type": "FM"
+  },
+  "91": {
+    "name": "Clicker",
+    "category": "BD",
+    "type": "FM"
+  },
+  "92": {
+    "name": "Knocker",
+    "category": "BD",
+    "type": "FM"
+  },
+  "93": {
+    "name": "KikBass",
+    "category": "BD",
+    "type": "FM"
+  },
+  "94": {
+    "name": "Zapdisk",
+    "category": "BD",
+    "type": "FM"
+  },
+  "95": {
+    "name": "Hardcore",
+    "category": "BD",
+    "type": "FM"
+  },
+  "96": {
+    "name": "BrokenJack",
+    "category": "BD",
+    "type": "FM"
+  },
+  "97": {
+    "name": "Piccolo",
+    "category": "SD",
+    "type": "FM"
+  },
+  "98": {
+    "name": "Circuitbent",
+    "category": "SD",
+    "type": "FM"
+  },
+  "99": {
+    "name": "Simple Snare",
+    "category": "SD",
+    "type": "FM"
+  },
+  "100": {
+    "name": "MidSnare",
+    "category": "SD",
+    "type": "FM"
+  },
+  "101": {
+    "name": "Donk",
+    "category": "SD",
+    "type": "FM"
+  },
+  "102": {
+    "name": "Dink",
+    "category": "SD",
+    "type": "FM"
+  },
+  "103": {
+    "name": "Toned",
+    "category": "SD",
+    "type": "FM"
+  },
+  "104": {
+    "name": "Oldschool",
+    "category": "SD",
+    "type": "FM"
+  },
+  "105": {
+    "name": "Metalsheet",
+    "category": "SD",
+    "type": "FM"
+  },
+  "106": {
+    "name": "Trashed",
+    "category": "SD",
+    "type": "FM"
+  },
+  "107": {
+    "name": "Creeper",
+    "category": "SD",
+    "type": "FM"
+  },
+  "108": {
+    "name": "FM Punch",
+    "category": "TOM",
+    "type": "FM"
+  },
+  "109": {
+    "name": "FM Thud",
+    "category": "TOM",
+    "type": "FM"
+  },
+  "110": {
+    "name": "Retro Tom",
+    "category": "TOM",
+    "type": "FM"
+  },
+  "111": {
+    "name": "Migrane",
+    "category": "TOM",
+    "type": "FM"
+  },
+  "112": {
+    "name": "Thump",
+    "category": "TOM",
+    "type": "FM"
+  },
+  "113": {
+    "name": "FM Rimshot",
+    "category": "RS",
+    "type": "FM"
+  },
+  "114": {
+    "name": "Twisted Clap",
+    "category": "HC",
+    "type": "FM"
+  },
+  "115": {
+    "name": "Tinky Clap",
+    "category": "HC",
+    "type": "FM"
+  },
+  "116": {
+    "name": "Crunch Clap",
+    "category": "HC",
+    "type": "FM"
+  },
+  "117": {
+    "name": "FM Clap",
+    "category": "HC",
+    "type": "FM"
+  },
+  "118": {
+    "name": "FM Metallic HH1",
+    "category": "CH_OH",
+    "type": "FM"
+  },
+  "119": {
+    "name": "FM Hi-Hat",
+    "category": "CH_OH",
+    "type": "FM"
+  },
+  "120": {
+    "name": "Tin man",
+    "category": "CH_OH",
+    "type": "FM"
+  },
+  "121": {
+    "name": "FM Metallic HH2",
+    "category": "CH_OH",
+    "type": "FM"
+  },
+  "122": {
+    "name": "FM Cymbal1",
+    "category": "CC_RC",
+    "type": "FM"
+  },
+  "123": {
+    "name": "FM Cymbal2",
+    "category": "CC_RC",
+    "type": "FM"
+  },
+  "124": {
+    "name": "FM Conga",
+    "category": "PERC1",
+    "type": "FM"
+  },
+  "125": {
+    "name": "FM Claves",
+    "category": "PERC2",
+    "type": "FM"
+  },
+  "126": {
+    "name": "FM Shaker",
+    "category": "PERC3",
+    "type": "FM"
+  },
+  "127": {
+    "name": "Bendy Bell",
+    "category": "PERC4",
+    "type": "FM"
+  },
+  "128": {
+    "name": "FM Cowbell",
+    "category": "PERC4",
+    "type": "FM"
+  },
+  "129": {
+    "name": "Detuned CB",
+    "category": "PERC4",
+    "type": "FM"
+  },
+  "130": {
+    "name": "FM Whistle",
+    "category": "PERC5",
+    "type": "FM"
+  },
+  "131": {
+    "name": "Stressor",
+    "category": "FX_HIT",
+    "type": "FM"
+  },
+  "132": {
+    "name": "Detuned Syn",
+    "category": "FX_HIT",
+    "type": "FM"
+  },
+  "133": {
+    "name": "Beeow",
+    "category": "FX_HIT",
+    "type": "FM"
+  },
+  "134": {
+    "name": "Filler",
+    "category": "FX_HIT",
+    "type": "FM"
+  },
+  "135": {
+    "name": "TriTone",
+    "category": "FX_HIT",
+    "type": "FM"
+  },
+  "136": {
+    "name": "GhostChord",
+    "category": "FX_HIT",
+    "type": "FM"
+  },
+  "137": {
+    "name": "GlassBrush",
+    "category": "FX_HIT",
+    "type": "FM"
+  },
+  "138": {
+    "name": "FM Metallic Perc",
+    "category": "FX_HIT",
+    "type": "FM"
+  },
+  "139": {
+    "name": "LowBell",
+    "category": "FX_HIT",
+    "type": "FM"
+  },
+  "140": {
+    "name": "HiBell",
+    "category": "FX_HIT",
+    "type": "FM"
+  },
+  "141": {
+    "name": "FM Deep Voice",
+    "category": "VOICE",
+    "type": "FM"
+  },
+  "142": {
+    "name": "FM Pluck",
+    "category": "SYNTH1",
+    "type": "FM"
+  },
+  "143": {
+    "name": "FM Dual Pluck",
+    "category": "SYNTH1",
+    "type": "FM"
+  },
+  "144": {
+    "name": "5th Synth",
+    "category": "SYNTH1",
+    "type": "FM"
+  },
+  "145": {
+    "name": "OSC FM",
+    "category": "SYNTH2",
+    "type": "FM"
+  },
+  "146": {
+    "name": "OSC FM2",
+    "category": "SYNTH2",
+    "type": "FM"
+  },
+  "147": {
+    "name": "OSC FM 5th",
+    "category": "SYNTH2",
+    "type": "FM"
+  },
+  "148": {
+    "name": "FM Bass",
+    "category": "BASS",
+    "type": "FM"
+  },
+  "149": {
+    "name": "BassSwoopMaj",
+    "category": "BASS",
+    "type": "FM"
+  },
+  "150": {
+    "name": "FM Mallet Perc.",
+    "category": "SCALED",
+    "type": "FM"
+  },
+  "151": {
+    "name": "FM Synth Chord",
+    "category": "CHORD",
+    "type": "FM"
+  },
+  "152": {
+    "name": "FM Kick Model",
+    "category": "BD",
+    "type": "FM"
+  },
+  "153": {
+    "name": "FM Snare Model",
+    "category": "SD",
+    "type": "FM"
+  },
+  "154": {
+    "name": "FM Tom Model",
+    "category": "TOM",
+    "type": "FM"
+  },
+  "155": {
+    "name": "FM Clap Model",
+    "category": "HC",
+    "type": "FM"
+  },
+  "156": {
+    "name": "FM Cymbal Model",
+    "category": "CC_RC",
+    "type": "FM"
+  },
+  "157": {
+    "name": "FM Perc Model",
+    "category": "PERC1",
+    "type": "FM"
+  },
+  "181": {
+    "name": "626 Kick1",
+    "category": "BD",
+    "type": "PCM"
+  },
+  "182": {
+    "name": "626 Kick2",
+    "category": "BD",
+    "type": "PCM"
+  },
+  "183": {
+    "name": "Lo-Bit Kick",
+    "category": "BD",
+    "type": "PCM"
+  },
+  "184": {
+    "name": "Hip Hop Kick1",
+    "category": "BD",
+    "type": "PCM"
+  },
+  "185": {
+    "name": "Hip Hop Kick2",
+    "category": "BD",
+    "type": "PCM"
+  },
+  "186": {
+    "name": "Break Beats Kick",
+    "category": "BD",
+    "type": "PCM"
+  },
+  "187": {
+    "name": "Pure Phat Kick",
+    "category": "BD",
+    "type": "PCM"
+  },
+  "188": {
+    "name": "DA Neat Kick",
+    "category": "BD",
+    "type": "PCM"
+  },
+  "189": {
+    "name": "DA Punchy Kick",
+    "category": "BD",
+    "type": "PCM"
+  },
+  "190": {
+    "name": "Big Room Kick1",
+    "category": "BD",
+    "type": "PCM"
+  },
+  "191": {
+    "name": "EDM 909 Kick1",
+    "category": "BD",
+    "type": "PCM"
+  },
+  "192": {
+    "name": "EDM 909 Kick2",
+    "category": "BD",
+    "type": "PCM"
+  },
+  "193": {
+    "name": "Sat Kick",
+    "category": "BD",
+    "type": "PCM"
+  },
+  "194": {
+    "name": "Synth Kick1",
+    "category": "BD",
+    "type": "PCM"
+  },
+  "195": {
+    "name": "Synth Kick2",
+    "category": "BD",
+    "type": "PCM"
+  },
+  "196": {
+    "name": "Synth Kick3",
+    "category": "BD",
+    "type": "PCM"
+  },
+  "197": {
+    "name": "Synth Kick4",
+    "category": "BD",
+    "type": "PCM"
+  },
+  "198": {
+    "name": "Big Room Kick2",
+    "category": "BD",
+    "type": "PCM"
+  },
+  "199": {
+    "name": "Big Room Kick3",
+    "category": "BD",
+    "type": "PCM"
+  },
+  "200": {
+    "name": "106 Kick",
+    "category": "BD",
+    "type": "PCM"
+  },
+  "201": {
+    "name": "Big Room Kick4",
+    "category": "BD",
+    "type": "PCM"
+  },
+  "202": {
+    "name": "Tube Kick",
+    "category": "BD",
+    "type": "PCM"
+  },
+  "203": {
+    "name": "Modular Kick",
+    "category": "BD",
+    "type": "PCM"
+  },
+  "204": {
+    "name": "MG888 Kick",
+    "category": "BD",
+    "type": "PCM"
+  },
+  "205": {
+    "name": "MG888 RegiKick",
+    "category": "BD",
+    "type": "PCM"
+  },
+  "206": {
+    "name": "626 Snare1",
+    "category": "SD",
+    "type": "PCM"
+  },
+  "207": {
+    "name": "626 Snare2",
+    "category": "SD",
+    "type": "PCM"
+  },
+  "208": {
+    "name": "626 Snare3",
+    "category": "SD",
+    "type": "PCM"
+  },
+  "209": {
+    "name": "Studio Snare1",
+    "category": "SD",
+    "type": "PCM"
+  },
+  "210": {
+    "name": "Studio Snare2",
+    "category": "SD",
+    "type": "PCM"
+  },
+  "211": {
+    "name": "Real Jazz Snare",
+    "category": "SD",
+    "type": "PCM"
+  },
+  "212": {
+    "name": "Dance Hall Snare",
+    "category": "SD",
+    "type": "PCM"
+  },
+  "213": {
+    "name": "EDM 909 Snare1",
+    "category": "SD",
+    "type": "PCM"
+  },
+  "214": {
+    "name": "EDM 909 Snare2",
+    "category": "SD",
+    "type": "PCM"
+  },
+  "215": {
+    "name": "106 Snare1",
+    "category": "SD",
+    "type": "PCM"
+  },
+  "216": {
+    "name": "Hi Snare",
+    "category": "SD",
+    "type": "PCM"
+  },
+  "217": {
+    "name": "DA Chamber Snare",
+    "category": "SD",
+    "type": "PCM"
+  },
+  "218": {
+    "name": "DA Punchy Snare",
+    "category": "SD",
+    "type": "PCM"
+  },
+  "219": {
+    "name": "Dubstep Snare",
+    "category": "SD",
+    "type": "PCM"
+  },
+  "220": {
+    "name": "Big Room Snare1",
+    "category": "SD",
+    "type": "PCM"
+  },
+  "221": {
+    "name": "MG888 Snare1",
+    "category": "SD",
+    "type": "PCM"
+  },
+  "222": {
+    "name": "Sat Snare",
+    "category": "SD",
+    "type": "PCM"
+  },
+  "223": {
+    "name": "Tone&SynthSnare",
+    "category": "SD",
+    "type": "PCM"
+  },
+  "224": {
+    "name": "106 Snare2",
+    "category": "SD",
+    "type": "PCM"
+  },
+  "225": {
+    "name": "909 Dist. Snare",
+    "category": "SD",
+    "type": "PCM"
+  },
+  "226": {
+    "name": "626 Dist. Snare1",
+    "category": "SD",
+    "type": "PCM"
+  },
+  "227": {
+    "name": "626 Dist. Snare2",
+    "category": "SD",
+    "type": "PCM"
+  },
+  "228": {
+    "name": "Big Room Snare2",
+    "category": "SD",
+    "type": "PCM"
+  },
+  "229": {
+    "name": "Noise Snare",
+    "category": "SD",
+    "type": "PCM"
+  },
+  "230": {
+    "name": "Trap Snare",
+    "category": "SD",
+    "type": "PCM"
+  },
+  "231": {
+    "name": "Analog Snare1",
+    "category": "SD",
+    "type": "PCM"
+  },
+  "232": {
+    "name": "Analog Snare2",
+    "category": "SD",
+    "type": "PCM"
+  },
+  "233": {
+    "name": "Analog Snare3",
+    "category": "SD",
+    "type": "PCM"
+  },
+  "234": {
+    "name": "Modular Snare",
+    "category": "SD",
+    "type": "PCM"
+  },
+  "235": {
+    "name": "Layered Snare",
+    "category": "SD",
+    "type": "PCM"
+  },
+  "236": {
+    "name": "MG888 Snare2",
+    "category": "SD",
+    "type": "PCM"
+  },
+  "237": {
+    "name": "Snare & RealClap",
+    "category": "SD",
+    "type": "PCM"
+  },
+  "238": {
+    "name": "Snare&FingerSnap",
+    "category": "SD",
+    "type": "PCM"
+  },
+  "239": {
+    "name": "Snare & Syn.Clap",
+    "category": "SD",
+    "type": "PCM"
+  },
+  "240": {
+    "name": "Pure Phat Snare",
+    "category": "SD",
+    "type": "PCM"
+  },
+  "241": {
+    "name": "Snare & DistClap",
+    "category": "SD",
+    "type": "PCM"
+  },
+  "242": {
+    "name": "EDM Snare",
+    "category": "SD",
+    "type": "PCM"
+  },
+  "243": {
+    "name": "EDM Snare&Clap1",
+    "category": "SD",
+    "type": "PCM"
+  },
+  "244": {
+    "name": "EDM Snare&Clap2",
+    "category": "SD",
+    "type": "PCM"
+  },
+  "245": {
+    "name": "909 Dist.Clap",
+    "category": "SD",
+    "type": "PCM"
+  },
+  "246": {
+    "name": "Industrial Snare",
+    "category": "SD",
+    "type": "PCM"
+  },
+  "247": {
+    "name": "Ring Snare",
+    "category": "SD",
+    "type": "PCM"
+  },
+  "248": {
+    "name": "Snare Scratch",
+    "category": "SD",
+    "type": "PCM"
+  },
+  "249": {
+    "name": "626 Low Tom1",
+    "category": "TOM",
+    "type": "PCM"
+  },
+  "250": {
+    "name": "626 Mid Tom1",
+    "category": "TOM",
+    "type": "PCM"
+  },
+  "251": {
+    "name": "626 High Tom1",
+    "category": "TOM",
+    "type": "PCM"
+  },
+  "252": {
+    "name": "626 Low Tom2",
+    "category": "TOM",
+    "type": "PCM"
+  },
+  "253": {
+    "name": "626 Mid Tom2",
+    "category": "TOM",
+    "type": "PCM"
+  },
+  "254": {
+    "name": "626 High Tom2",
+    "category": "TOM",
+    "type": "PCM"
+  },
+  "255": {
+    "name": "Natural Tom",
+    "category": "TOM",
+    "type": "PCM"
+  },
+  "256": {
+    "name": "Can Tom",
+    "category": "TOM",
+    "type": "PCM"
+  },
+  "257": {
+    "name": "Analog Tom",
+    "category": "TOM",
+    "type": "PCM"
+  },
+  "258": {
+    "name": "Modular Tom",
+    "category": "TOM",
+    "type": "PCM"
+  },
+  "259": {
+    "name": "MG888 Low Tom",
+    "category": "TOM",
+    "type": "PCM"
+  },
+  "260": {
+    "name": "MG888 High Tom",
+    "category": "TOM",
+    "type": "PCM"
+  },
+  "261": {
+    "name": "Sat Mod Low Tom",
+    "category": "TOM",
+    "type": "PCM"
+  },
+  "262": {
+    "name": "Sat Mod High Tom",
+    "category": "TOM",
+    "type": "PCM"
+  },
+  "263": {
+    "name": "626 Rim Shot",
+    "category": "RS",
+    "type": "PCM"
+  },
+  "264": {
+    "name": "Cross Stick",
+    "category": "RS",
+    "type": "PCM"
+  },
+  "265": {
+    "name": "Wild Stick",
+    "category": "RS",
+    "type": "PCM"
+  },
+  "266": {
+    "name": "Lo-Fi Rim",
+    "category": "RS",
+    "type": "PCM"
+  },
+  "267": {
+    "name": "Real Rim",
+    "category": "RS",
+    "type": "PCM"
+  },
+  "268": {
+    "name": "MG888 Rim",
+    "category": "RS",
+    "type": "PCM"
+  },
+  "269": {
+    "name": "MG888 TrRim",
+    "category": "RS",
+    "type": "PCM"
+  },
+  "270": {
+    "name": "MG888 TrRimFlam",
+    "category": "RS",
+    "type": "PCM"
+  },
+  "271": {
+    "name": "626 Hand Clap",
+    "category": "HC",
+    "type": "PCM"
+  },
+  "272": {
+    "name": "Claps Real",
+    "category": "HC",
+    "type": "PCM"
+  },
+  "273": {
+    "name": "Poly Clap",
+    "category": "HC",
+    "type": "PCM"
+  },
+  "274": {
+    "name": "Clap Stop",
+    "category": "HC",
+    "type": "PCM"
+  },
+  "275": {
+    "name": "Lacunal Clap",
+    "category": "HC",
+    "type": "PCM"
+  },
+  "276": {
+    "name": "Clap&FingerSnap",
+    "category": "HC",
+    "type": "PCM"
+  },
+  "277": {
+    "name": "EDM Clap",
+    "category": "HC",
+    "type": "PCM"
+  },
+  "278": {
+    "name": "Analog Clap1",
+    "category": "HC",
+    "type": "PCM"
+  },
+  "279": {
+    "name": "Analog Clap2",
+    "category": "HC",
+    "type": "PCM"
+  },
+  "280": {
+    "name": "Analog Clap3",
+    "category": "HC",
+    "type": "PCM"
+  },
+  "281": {
+    "name": "MG888 Clap",
+    "category": "HC",
+    "type": "PCM"
+  },
+  "282": {
+    "name": "MG888 MetalClap",
+    "category": "HC",
+    "type": "PCM"
+  },
+  "283": {
+    "name": "Afro Clap",
+    "category": "HC",
+    "type": "PCM"
+  },
+  "284": {
+    "name": "Reverse Clap",
+    "category": "HC",
+    "type": "PCM"
+  },
+  "285": {
+    "name": "Hip Hop Clap",
+    "category": "HC",
+    "type": "PCM"
+  },
+  "286": {
+    "name": "Craaak",
+    "category": "HC",
+    "type": "PCM"
+  },
+  "287": {
+    "name": "Scratch Clap",
+    "category": "HC",
+    "type": "PCM"
+  },
+  "288": {
+    "name": "Finger Snap1",
+    "category": "HC",
+    "type": "PCM"
+  },
+  "289": {
+    "name": "Finger Snap2",
+    "category": "HC",
+    "type": "PCM"
+  },
+  "290": {
+    "name": "StereoFingerSnap",
+    "category": "HC",
+    "type": "PCM"
+  },
+  "291": {
+    "name": "626 Closed HH",
+    "category": "CH_OH",
+    "type": "PCM"
+  },
+  "292": {
+    "name": "626 Open HH",
+    "category": "CH_OH",
+    "type": "PCM"
+  },
+  "293": {
+    "name": "Med Closed HH",
+    "category": "CH_OH",
+    "type": "PCM"
+  },
+  "294": {
+    "name": "Med Open HH",
+    "category": "CH_OH",
+    "type": "PCM"
+  },
+  "295": {
+    "name": "Dry Closed HH",
+    "category": "CH_OH",
+    "type": "PCM"
+  },
+  "296": {
+    "name": "Dry Open HH",
+    "category": "CH_OH",
+    "type": "PCM"
+  },
+  "297": {
+    "name": "Comp Closed HH",
+    "category": "CH_OH",
+    "type": "PCM"
+  },
+  "298": {
+    "name": "Comp Open HH",
+    "category": "CH_OH",
+    "type": "PCM"
+  },
+  "299": {
+    "name": "Lo-Bit Closed HH",
+    "category": "CH_OH",
+    "type": "PCM"
+  },
+  "300": {
+    "name": "Lo-Bit Open HH",
+    "category": "CH_OH",
+    "type": "PCM"
+  },
+  "301": {
+    "name": "Closed 8bit HH",
+    "category": "CH_OH",
+    "type": "PCM"
+  },
+  "302": {
+    "name": "ShortNoiseMid HH",
+    "category": "CH_OH",
+    "type": "PCM"
+  },
+  "303": {
+    "name": "Sat HH",
+    "category": "CH_OH",
+    "type": "PCM"
+  },
+  "304": {
+    "name": "MG888 HH",
+    "category": "CH_OH",
+    "type": "PCM"
+  },
+  "305": {
+    "name": "Modular HH",
+    "category": "CH_OH",
+    "type": "PCM"
+  },
+  "306": {
+    "name": "Jazz Closed HH",
+    "category": "CH_OH",
+    "type": "PCM"
+  },
+  "307": {
+    "name": "Open Hard HH",
+    "category": "CH_OH",
+    "type": "PCM"
+  },
+  "308": {
+    "name": "Hi Open HH",
+    "category": "CH_OH",
+    "type": "PCM"
+  },
+  "309": {
+    "name": "Openopen HH",
+    "category": "CH_OH",
+    "type": "PCM"
+  },
+  "310": {
+    "name": "Vintage HH",
+    "category": "CH_OH",
+    "type": "PCM"
+  },
+  "311": {
+    "name": "Vinyl Open HH",
+    "category": "CH_OH",
+    "type": "PCM"
+  },
+  "312": {
+    "name": "Analog Closed HH",
+    "category": "CH_OH",
+    "type": "PCM"
+  },
+  "313": {
+    "name": "Analog Open HH",
+    "category": "CH_OH",
+    "type": "PCM"
+  },
+  "314": {
+    "name": "Sat Closed HH",
+    "category": "CH_OH",
+    "type": "PCM"
+  },
+  "315": {
+    "name": "Sat Open HH",
+    "category": "CH_OH",
+    "type": "PCM"
+  },
+  "316": {
+    "name": "626 Crash Cymbal",
+    "category": "CC_RC",
+    "type": "PCM"
+  },
+  "317": {
+    "name": "626 Ride Cymbal",
+    "category": "CC_RC",
+    "type": "PCM"
+  },
+  "318": {
+    "name": "626 Ride Cup",
+    "category": "CC_RC",
+    "type": "PCM"
+  },
+  "319": {
+    "name": "626 China Cymbal",
+    "category": "CC_RC",
+    "type": "PCM"
+  },
+  "320": {
+    "name": "Standard16 Crash",
+    "category": "CC_RC",
+    "type": "PCM"
+  },
+  "321": {
+    "name": "StandardRideEdge",
+    "category": "CC_RC",
+    "type": "PCM"
+  },
+  "322": {
+    "name": "Stereo Cymbal",
+    "category": "CC_RC",
+    "type": "PCM"
+  },
+  "323": {
+    "name": "626MuteHighConga",
+    "category": "PERC1",
+    "type": "PCM"
+  },
+  "324": {
+    "name": "626OpenHighConga",
+    "category": "PERC1",
+    "type": "PCM"
+  },
+  "325": {
+    "name": "626 Low Conga",
+    "category": "PERC1",
+    "type": "PCM"
+  },
+  "326": {
+    "name": "Sat Sine Conga",
+    "category": "PERC1",
+    "type": "PCM"
+  },
+  "327": {
+    "name": "Sat Sine Bongo",
+    "category": "PERC1",
+    "type": "PCM"
+  },
+  "328": {
+    "name": "626 High Timbale",
+    "category": "PERC1",
+    "type": "PCM"
+  },
+  "329": {
+    "name": "626 Low Timbale",
+    "category": "PERC1",
+    "type": "PCM"
+  },
+  "330": {
+    "name": "High Timbale",
+    "category": "PERC1",
+    "type": "PCM"
+  },
+  "331": {
+    "name": "Low Timbale",
+    "category": "PERC1",
+    "type": "PCM"
+  },
+  "332": {
+    "name": "SambaPercussion1",
+    "category": "PERC1",
+    "type": "PCM"
+  },
+  "333": {
+    "name": "Samba Bateria",
+    "category": "PERC1",
+    "type": "PCM"
+  },
+  "334": {
+    "name": "SambaPercussion2",
+    "category": "PERC1",
+    "type": "PCM"
+  },
+  "335": {
+    "name": "626 Claves",
+    "category": "PERC2",
+    "type": "PCM"
+  },
+  "336": {
+    "name": "High Claves",
+    "category": "PERC2",
+    "type": "PCM"
+  },
+  "337": {
+    "name": "MG888 Claves",
+    "category": "PERC2",
+    "type": "PCM"
+  },
+  "338": {
+    "name": "Ohkawa",
+    "category": "PERC2",
+    "type": "PCM"
+  },
+  "339": {
+    "name": "Block",
+    "category": "PERC2",
+    "type": "PCM"
+  },
+  "340": {
+    "name": "Castanets",
+    "category": "PERC2",
+    "type": "PCM"
+  },
+  "341": {
+    "name": "626 Shaker",
+    "category": "PERC3",
+    "type": "PCM"
+  },
+  "342": {
+    "name": "Real Shaker",
+    "category": "PERC3",
+    "type": "PCM"
+  },
+  "343": {
+    "name": "Analog Shaker",
+    "category": "PERC3",
+    "type": "PCM"
+  },
+  "344": {
+    "name": "626 Tambourine",
+    "category": "PERC3",
+    "type": "PCM"
+  },
+  "345": {
+    "name": "Tambourine",
+    "category": "PERC3",
+    "type": "PCM"
+  },
+  "346": {
+    "name": "Chekere",
+    "category": "SYNTH1",
+    "type": "PCM"
+  },
+  "347": {
+    "name": "AfroDrum Rat",
+    "category": "PERC3",
+    "type": "PCM"
+  },
+  "348": {
+    "name": "626 Cowbell",
+    "category": "PERC4",
+    "type": "PCM"
+  },
+  "349": {
+    "name": "Cowbell",
+    "category": "PERC4",
+    "type": "PCM"
+  },
+  "350": {
+    "name": "Tin Cowbell",
+    "category": "PERC4",
+    "type": "PCM"
+  },
+  "351": {
+    "name": "626 High Agogo",
+    "category": "PERC4",
+    "type": "PCM"
+  },
+  "352": {
+    "name": "626 Low Agogo",
+    "category": "PERC4",
+    "type": "PCM"
+  },
+  "353": {
+    "name": "Open Triangle",
+    "category": "PERC4",
+    "type": "PCM"
+  },
+  "354": {
+    "name": "Funky Triangle",
+    "category": "PERC4",
+    "type": "PCM"
+  },
+  "355": {
+    "name": "Jingle Bell",
+    "category": "PERC5",
+    "type": "PCM"
+  },
+  "356": {
+    "name": "Udu Pot Long",
+    "category": "PERC5",
+    "type": "PCM"
+  },
+  "357": {
+    "name": "Udu Pot Short",
+    "category": "PERC5",
+    "type": "PCM"
+  },
+  "358": {
+    "name": "Udu Pot Mute",
+    "category": "PERC5",
+    "type": "PCM"
+  },
+  "359": {
+    "name": "AnalogMetalPerc1",
+    "category": "FX_HIT",
+    "type": "PCM"
+  },
+  "360": {
+    "name": "AnalogMetalPerc2",
+    "category": "FX_HIT",
+    "type": "PCM"
+  },
+  "361": {
+    "name": "Mental Perc",
+    "category": "FX_HIT",
+    "type": "PCM"
+  },
+  "362": {
+    "name": "Dr.Beat",
+    "category": "FX_HIT",
+    "type": "PCM"
+  },
+  "363": {
+    "name": "PC-2 Machine",
+    "category": "FX_HIT",
+    "type": "PCM"
+  },
+  "364": {
+    "name": "Feedback Stab",
+    "category": "FX_HIT",
+    "type": "PCM"
+  },
+  "365": {
+    "name": "1971 SpringBlip",
+    "category": "FX_HIT",
+    "type": "PCM"
+  },
+  "366": {
+    "name": "1971 Doctor",
+    "category": "FX_HIT",
+    "type": "PCM"
+  },
+  "367": {
+    "name": "1971 Phone",
+    "category": "FX_HIT",
+    "type": "PCM"
+  },
+  "368": {
+    "name": "Modular Sweep",
+    "category": "FX_HIT",
+    "type": "PCM"
+  },
+  "369": {
+    "name": "Modular FX Dly",
+    "category": "FX_HIT",
+    "type": "PCM"
+  },
+  "370": {
+    "name": "PC-2 Spacers",
+    "category": "FX_HIT",
+    "type": "PCM"
+  },
+  "371": {
+    "name": "Ring FX",
+    "category": "FX_HIT",
+    "type": "PCM"
+  },
+  "372": {
+    "name": "1971 Fall",
+    "category": "FX_HIT",
+    "type": "PCM"
+  },
+  "373": {
+    "name": "Modular FX1",
+    "category": "FX_HIT",
+    "type": "PCM"
+  },
+  "374": {
+    "name": "Modular FX2",
+    "category": "FX_HIT",
+    "type": "PCM"
+  },
+  "375": {
+    "name": "MG888 FutureShot",
+    "category": "FX_HIT",
+    "type": "PCM"
+  },
+  "376": {
+    "name": "SH2 S Zap",
+    "category": "FX_HIT",
+    "type": "PCM"
+  },
+  "377": {
+    "name": "1971 Dong",
+    "category": "FX_HIT",
+    "type": "PCM"
+  },
+  "378": {
+    "name": "Sat Stab",
+    "category": "FX_HIT",
+    "type": "PCM"
+  },
+  "379": {
+    "name": "Pong1",
+    "category": "FX_HIT",
+    "type": "PCM"
+  },
+  "380": {
+    "name": "Pong2",
+    "category": "FX_HIT",
+    "type": "PCM"
+  },
+  "381": {
+    "name": "Boing",
+    "category": "FX_HIT",
+    "type": "PCM"
+  },
+  "382": {
+    "name": "Jungle Beep",
+    "category": "FX_HIT",
+    "type": "PCM"
+  },
+  "383": {
+    "name": "Tape Stop",
+    "category": "FX_HIT",
+    "type": "PCM"
+  },
+  "384": {
+    "name": "Techno Scene",
+    "category": "FX_HIT",
+    "type": "PCM"
+  },
+  "385": {
+    "name": "P.Phatt Hit",
+    "category": "FX_HIT",
+    "type": "PCM"
+  },
+  "386": {
+    "name": "Hit & Drum",
+    "category": "FX_HIT",
+    "type": "PCM"
+  },
+  "387": {
+    "name": "Spoon Hit",
+    "category": "FX_HIT",
+    "type": "PCM"
+  },
+  "388": {
+    "name": "Elec Sizzle",
+    "category": "FX_HIT",
+    "type": "PCM"
+  },
+  "389": {
+    "name": "Industrial Hit1",
+    "category": "FX_HIT",
+    "type": "PCM"
+  },
+  "390": {
+    "name": "Industrial Hit2",
+    "category": "FX_HIT",
+    "type": "PCM"
+  },
+  "391": {
+    "name": "PCM Press",
+    "category": "FX_HIT",
+    "type": "PCM"
+  },
+  "392": {
+    "name": "Thrill",
+    "category": "FX_HIT",
+    "type": "PCM"
+  },
+  "393": {
+    "name": "ElectricDunk",
+    "category": "FX_HIT",
+    "type": "PCM"
+  },
+  "394": {
+    "name": "Construction",
+    "category": "FX_HIT",
+    "type": "PCM"
+  },
+  "395": {
+    "name": "Sawing",
+    "category": "FX_HIT",
+    "type": "PCM"
+  },
+  "396": {
+    "name": "Compress Start",
+    "category": "FX_HIT",
+    "type": "PCM"
+  },
+  "397": {
+    "name": "Jack Hammer",
+    "category": "FX_HIT",
+    "type": "PCM"
+  },
+  "398": {
+    "name": "Machine Noise",
+    "category": "FX_HIT",
+    "type": "PCM"
+  },
+  "399": {
+    "name": "Metal Bang",
+    "category": "FX_HIT",
+    "type": "PCM"
+  },
+  "400": {
+    "name": "Metallic Shot",
+    "category": "FX_HIT",
+    "type": "PCM"
+  },
+  "401": {
+    "name": "Tom Noise",
+    "category": "FX_HIT",
+    "type": "PCM"
+  },
+  "402": {
+    "name": "Hi Dist Short",
+    "category": "FX_HIT",
+    "type": "PCM"
+  },
+  "403": {
+    "name": "DigiAttack",
+    "category": "FX_HIT",
+    "type": "PCM"
+  },
+  "404": {
+    "name": "Vinyl Noise",
+    "category": "FX_HIT",
+    "type": "PCM"
+  },
+  "405": {
+    "name": "Glass",
+    "category": "FX_HIT",
+    "type": "PCM"
+  },
+  "406": {
+    "name": "Rev 626 Crash",
+    "category": "FX_HIT",
+    "type": "PCM"
+  },
+  "407": {
+    "name": "Rev 626 Ride",
+    "category": "FX_HIT",
+    "type": "PCM"
+  },
+  "408": {
+    "name": "Rev 626 Cup",
+    "category": "FX_HIT",
+    "type": "PCM"
+  },
+  "409": {
+    "name": "Rev 626 China",
+    "category": "FX_HIT",
+    "type": "PCM"
+  },
+  "410": {
+    "name": "Rev Stereo Cym",
+    "category": "FX_HIT",
+    "type": "PCM"
+  },
+  "411": {
+    "name": "Rev Analog Tom",
+    "category": "FX_HIT",
+    "type": "PCM"
+  },
+  "412": {
+    "name": "Rev Natural Tom",
+    "category": "FX_HIT",
+    "type": "PCM"
+  },
+  "413": {
+    "name": "Flute FX",
+    "category": "FX_HIT",
+    "type": "PCM"
+  },
+  "414": {
+    "name": "Tube FX",
+    "category": "FX_HIT",
+    "type": "PCM"
+  },
+  "415": {
+    "name": "Voice Bells",
+    "category": "FX_HIT",
+    "type": "PCM"
+  },
+  "416": {
+    "name": "Ouh",
+    "category": "VOICE",
+    "type": "PCM"
+  },
+  "417": {
+    "name": "Hoo!",
+    "category": "VOICE",
+    "type": "PCM"
+  },
+  "418": {
+    "name": "Uhha",
+    "category": "VOICE",
+    "type": "PCM"
+  },
+  "419": {
+    "name": "Eh",
+    "category": "VOICE",
+    "type": "PCM"
+  },
+  "420": {
+    "name": "Oh!",
+    "category": "VOICE",
+    "type": "PCM"
+  },
+  "421": {
+    "name": "DA Break",
+    "category": "VOICE",
+    "type": "PCM"
+  },
+  "422": {
+    "name": "DA VT Check",
+    "category": "VOICE",
+    "type": "PCM"
+  },
+  "423": {
+    "name": "DA VT Hey",
+    "category": "VOICE",
+    "type": "PCM"
+  },
+  "424": {
+    "name": "DA VT Oh",
+    "category": "VOICE",
+    "type": "PCM"
+  },
+  "425": {
+    "name": "DA VP Go",
+    "category": "VOICE",
+    "type": "PCM"
+  },
+  "426": {
+    "name": "DA VP Move",
+    "category": "VOICE",
+    "type": "PCM"
+  },
+  "427": {
+    "name": "Voice FX",
+    "category": "VOICE",
+    "type": "PCM"
+  },
+  "428": {
+    "name": "Vocoder A",
+    "category": "VOICE",
+    "type": "PCM"
+  },
+  "429": {
+    "name": "Vocoder Dance",
+    "category": "VOICE",
+    "type": "PCM"
+  },
+  "430": {
+    "name": "Aah Formant",
+    "category": "VOICE",
+    "type": "PCM"
+  },
+  "431": {
+    "name": "Eeh Formant",
+    "category": "VOICE",
+    "type": "PCM"
+  },
+  "432": {
+    "name": "Iih Formant",
+    "category": "VOICE",
+    "type": "PCM"
+  },
+  "433": {
+    "name": "Ooh Formant",
+    "category": "VOICE",
+    "type": "PCM"
+  },
+  "434": {
+    "name": "Uuh Formant",
+    "category": "VOICE",
+    "type": "PCM"
+  },
+  "435": {
+    "name": "Soft Pad",
+    "category": "SYNTH1",
+    "type": "PCM"
+  },
+  "436": {
+    "name": "Synth Strings",
+    "category": "SYNTH1",
+    "type": "PCM"
+  },
+  "437": {
+    "name": "ElectroHouse Syn",
+    "category": "SYNTH1",
+    "type": "PCM"
+  },
+  "438": {
+    "name": "EDM Bend Up Lead",
+    "category": "SYNTH1",
+    "type": "PCM"
+  },
+  "439": {
+    "name": "EDM Voice Lead",
+    "category": "SYNTH1",
+    "type": "PCM"
+  },
+  "440": {
+    "name": "Dubstep Lead",
+    "category": "SYNTH1",
+    "type": "PCM"
+  },
+  "441": {
+    "name": "Percussive Lead",
+    "category": "SYNTH1",
+    "type": "PCM"
+  },
+  "442": {
+    "name": "FutureHouseLead1",
+    "category": "SYNTH1",
+    "type": "PCM"
+  },
+  "443": {
+    "name": "FutureHouseLead2",
+    "category": "SYNTH1",
+    "type": "PCM"
+  },
+  "444": {
+    "name": "Synth Calliope",
+    "category": "SYNTH1",
+    "type": "PCM"
+  },
+  "445": {
+    "name": "Synth Pluck1",
+    "category": "SYNTH1",
+    "type": "PCM"
+  },
+  "446": {
+    "name": "Synth Pluck2",
+    "category": "SYNTH1",
+    "type": "PCM"
+  },
+  "447": {
+    "name": "Trap Synth1",
+    "category": "SYNTH1",
+    "type": "PCM"
+  },
+  "448": {
+    "name": "Trap Synth2",
+    "category": "SYNTH1",
+    "type": "PCM"
+  },
+  "449": {
+    "name": "Trap Horn1",
+    "category": "SYNTH1",
+    "type": "PCM"
+  },
+  "450": {
+    "name": "Trap Horn2",
+    "category": "SYNTH1",
+    "type": "PCM"
+  },
+  "451": {
+    "name": "OSC Sine Low",
+    "category": "SYNTH2",
+    "type": "PCM"
+  },
+  "452": {
+    "name": "OSC Sine High",
+    "category": "SYNTH2",
+    "type": "PCM"
+  },
+  "453": {
+    "name": "OSC Cosine Low",
+    "category": "SYNTH2",
+    "type": "PCM"
+  },
+  "454": {
+    "name": "OSC Cosine High",
+    "category": "SYNTH2",
+    "type": "PCM"
+  },
+  "455": {
+    "name": "OSC Tri1 Low",
+    "category": "SYNTH2",
+    "type": "PCM"
+  },
+  "456": {
+    "name": "OSC Tri1 High",
+    "category": "SYNTH2",
+    "type": "PCM"
+  },
+  "457": {
+    "name": "OSC Tri2 Low",
+    "category": "SYNTH2",
+    "type": "PCM"
+  },
+  "458": {
+    "name": "OSC Tri2 High",
+    "category": "SYNTH2",
+    "type": "PCM"
+  },
+  "459": {
+    "name": "OSC Square Low",
+    "category": "SYNTH2",
+    "type": "PCM"
+  },
+  "460": {
+    "name": "OSC Square High",
+    "category": "SYNTH2",
+    "type": "PCM"
+  },
+  "461": {
+    "name": "OSC Pulse1 Low",
+    "category": "SYNTH2",
+    "type": "PCM"
+  },
+  "462": {
+    "name": "OSC Pulse1 High",
+    "category": "SYNTH2",
+    "type": "PCM"
+  },
+  "463": {
+    "name": "OSC Pulse2 Low",
+    "category": "SYNTH2",
+    "type": "PCM"
+  },
+  "464": {
+    "name": "OSC Pulse2 High",
+    "category": "SYNTH2",
+    "type": "PCM"
+  },
+  "465": {
+    "name": "OSC Saw Low",
+    "category": "SYNTH2",
+    "type": "PCM"
+  },
+  "466": {
+    "name": "OSC Saw High",
+    "category": "SYNTH2",
+    "type": "PCM"
+  },
+  "467": {
+    "name": "Detune Saw Low",
+    "category": "SYNTH2",
+    "type": "PCM"
+  },
+  "468": {
+    "name": "Detune Saw High",
+    "category": "SYNTH2",
+    "type": "PCM"
+  },
+  "469": {
+    "name": "Super Saw1",
+    "category": "SYNTH2",
+    "type": "PCM"
+  },
+  "470": {
+    "name": "Super Saw2",
+    "category": "SYNTH2",
+    "type": "PCM"
+  },
+  "471": {
+    "name": "Super Saw1 5th",
+    "category": "SYNTH2",
+    "type": "PCM"
+  },
+  "472": {
+    "name": "Super Saw2 5th",
+    "category": "SYNTH2",
+    "type": "PCM"
+  },
+  "473": {
+    "name": "White Noise1",
+    "category": "SYNTH2",
+    "type": "PCM"
+  },
+  "474": {
+    "name": "White Noise2",
+    "category": "SYNTH2",
+    "type": "PCM"
+  },
+  "475": {
+    "name": "White Noise3",
+    "category": "SYNTH2",
+    "type": "PCM"
+  },
+  "476": {
+    "name": "Sustnd808Bs",
+    "category": "BASS",
+    "type": "PCM"
+  },
+  "477": {
+    "name": "DistSustnd808Bs1",
+    "category": "BASS",
+    "type": "PCM"
+  },
+  "478": {
+    "name": "DistSustnd808Bs2",
+    "category": "BASS",
+    "type": "PCM"
+  },
+  "479": {
+    "name": "DistSustnd808Bs3",
+    "category": "BASS",
+    "type": "PCM"
+  },
+  "480": {
+    "name": "DistSustnd808Bs4",
+    "category": "BASS",
+    "type": "PCM"
+  },
+  "481": {
+    "name": "Heavy Future Bs1",
+    "category": "BASS",
+    "type": "PCM"
+  },
+  "482": {
+    "name": "Heavy Future Bs2",
+    "category": "BASS",
+    "type": "PCM"
+  },
+  "483": {
+    "name": "Organ Bass",
+    "category": "BASS",
+    "type": "PCM"
+  },
+  "484": {
+    "name": "Percussive Bass",
+    "category": "BASS",
+    "type": "PCM"
+  },
+  "485": {
+    "name": "Prog.Trance Bass",
+    "category": "BASS",
+    "type": "PCM"
+  },
+  "486": {
+    "name": "Deep SH Bass",
+    "category": "BASS",
+    "type": "PCM"
+  },
+  "487": {
+    "name": "Electro House Bs",
+    "category": "BASS",
+    "type": "PCM"
+  },
+  "488": {
+    "name": "Yeah Bass",
+    "category": "BASS",
+    "type": "PCM"
+  },
+  "489": {
+    "name": "Yigh Bass",
+    "category": "BASS",
+    "type": "PCM"
+  },
+  "490": {
+    "name": "Mute Bass",
+    "category": "BASS",
+    "type": "PCM"
+  },
+  "491": {
+    "name": "Ac.Piano Mid",
+    "category": "SCALED",
+    "type": "PCM"
+  },
+  "492": {
+    "name": "Ac.Piano High",
+    "category": "SCALED",
+    "type": "PCM"
+  },
+  "493": {
+    "name": "E.Piano Mid",
+    "category": "SCALED",
+    "type": "PCM"
+  },
+  "494": {
+    "name": "E.Piano High",
+    "category": "SCALED",
+    "type": "PCM"
+  },
+  "495": {
+    "name": "Kalimba Mid",
+    "category": "SCALED",
+    "type": "PCM"
+  },
+  "496": {
+    "name": "Kalimba High",
+    "category": "SCALED",
+    "type": "PCM"
+  },
+  "497": {
+    "name": "Tropical Mallet",
+    "category": "SCALED",
+    "type": "PCM"
+  },
+  "498": {
+    "name": "Pizzi Techno",
+    "category": "SCALED",
+    "type": "PCM"
+  },
+  "499": {
+    "name": "Strings Attack",
+    "category": "SCALED",
+    "type": "PCM"
+  },
+  "500": {
+    "name": "LA BrassLow Oct",
+    "category": "SCALED",
+    "type": "PCM"
+  },
+  "501": {
+    "name": "LA BrassHigh Oct",
+    "category": "SCALED",
+    "type": "PCM"
+  },
+  "502": {
+    "name": "LA BrassLow 5th",
+    "category": "SCALED",
+    "type": "PCM"
+  },
+  "503": {
+    "name": "LA BrassHigh 5th",
+    "category": "SCALED",
+    "type": "PCM"
+  },
+  "504": {
+    "name": "Didgeridoo",
+    "category": "SCALED",
+    "type": "PCM"
+  },
+  "505": {
+    "name": "HouseChordPiano",
+    "category": "CHORD",
+    "type": "PCM"
+  },
+  "506": {
+    "name": "E.Piano Maj 9th",
+    "category": "CHORD",
+    "type": "PCM"
+  },
+  "507": {
+    "name": "E.Piano Hit",
+    "category": "CHORD",
+    "type": "PCM"
+  },
+  "508": {
+    "name": "E.Piano Maj 11th",
+    "category": "CHORD",
+    "type": "PCM"
+  },
+  "509": {
+    "name": "Strings Maj 11th",
+    "category": "CHORD",
+    "type": "PCM"
+  },
+  "510": {
+    "name": "Open Str",
+    "category": "CHORD",
+    "type": "PCM"
+  },
+  "511": {
+    "name": "Wah Mute",
+    "category": "CHORD",
+    "type": "PCM"
+  },
+  "512": {
+    "name": "Percussive Chord",
+    "category": "CHORD",
+    "type": "PCM"
+  },
+  "513": {
+    "name": "DA D50 Chord",
+    "category": "CHORD",
+    "type": "PCM"
+  },
+  "514": {
+    "name": "Atmosphere",
+    "category": "CHORD",
+    "type": "PCM"
+  },
+  "515": {
+    "name": "DA SH Chord",
+    "category": "CHORD",
+    "type": "PCM"
+  },
+  "516": {
+    "name": "SoftPad minor7th",
+    "category": "CHORD",
+    "type": "PCM"
+  },
+  "517": {
+    "name": "SoftPad major7th",
+    "category": "CHORD",
+    "type": "PCM"
+  },
+  "518": {
+    "name": "SoftPad 7th",
+    "category": "CHORD",
+    "type": "PCM"
+  },
+  "519": {
+    "name": "Syn.Str minor7th",
+    "category": "CHORD",
+    "type": "PCM"
+  },
+  "520": {
+    "name": "Syn.Str major7th",
+    "category": "CHORD",
+    "type": "PCM"
+  },
+  "521": {
+    "name": "Syn.Str 7th",
+    "category": "CHORD",
+    "type": "PCM"
+  }
+}

@@ -6,6 +6,20 @@ Build a fully featured TR-6S Studio by porting [`ideaCompany/tr8s-studio`](https
 
 Build the editors around verified device operations. For each field, record the confirmed raw read, the decoded panel values, and any verified write and restore. The slot-addressed Tune and Decay operation is the first verified Studio write. Bulk uploads and hardware commits require their own verification.
 
+## TR Editor evidence handoff (2026-12-04)
+
+The sibling `../tr6s-editor` checkout on branch `script` contains the installed `Script/Script.xml` and three text tables. `scripts/build_editor_parameter_declarations.py` extracts all 124 structure types, 1,891 value declarations, and the `ScaleSelect` number table into `notes/editor-parameter-declarations.json`. `scripts/build_editor_tone_lookup.py` reads `ToneDetailsConfigTable.dat`, checks all 24 panel observations and 429 earlier candidates, and writes 499 names to `notes/factory-tones/editor-tone-lookup.json`. Fifteen additional editor entries are absent from Roland's TR-6S preset list and are excluded. Regenerate both files from the sibling checkout; run each builder with `--check` before committing a change.
+
+`kit.get` includes names under `tone_candidates` for IDs inferred from the kit record. The name table is editor evidence. It does not verify the tone ID in a live kit or supply acoustic measurements. The six proposed 808 panel captures below remain optional independent checks; the editor table already supplies their expected IDs.
+
+The installed editor's XML declares model `00 00 00 45`, while Windows helper RQ1 captures used TR-6S model `00 00 00 6D`. The runtime model selection inside the editor remains unresolved. The Windows captures confirmed current kit and pattern reads, two names, and three numeric kit fields. On 2026-12-04, the Pi's raw MIDI 1 path timed out on current pattern RQ1. The ALSA sequencer path timed out on current pattern and kit RQ1. `env PYTHONPATH=src python3 -m tr6s.cli info` succeeded on the same Pi and reported firmware 1.51, revision 0BDE, stopped. Studio still requires the performer to choose the initial pattern. `Transport.read_current_slot` is a bounded diagnostic, not a startup dependency.
+
+Next checks, in order:
+
+1. Determine whether the Pi's USB MIDI 1 port exposes the same read endpoint as Windows `TR-6S CTRL`. Capture the outgoing request and all incoming SysEx with one reader. Stop after a bounded timeout. Do not enable automatic startup selection until a matching Pi reply is recorded.
+2. Resolve the live addresses for `KIT REFFERENCE SW`, auto fill, fill length, and `MOTION SW` from the XML structure ancestry and the recovered parser. The extracted declarations give their types and ranges, not verified TR-6S blob offsets. Compare a stopped read with a single panel change and exact restore before exposing a field in Studio.
+3. Compare editor tone IDs against a fresh stopped kit read when a panel operator is available. Preserve the observed, editor-derived, and unverified labels separately. Do not infer TR-6S support for the fifteen editor-only entries.
+
 ## Studio port commit plan (2026-12-01)
 
 Port the inherited Studio in `src/tr6s/web/index.html`, `app.js`, and `app.css`. Use the six-track sequencer tools already in the working tree for reads and verified kit edits. The target is one view where the performer can see the pattern and kit, make changes through the grid or selected track, and ask Codex to apply an edit that appears in the same view. The upstream reference checkout is `../tr8s-studio` at `a62ae22`. Broader panel mapping can wait.
@@ -21,11 +35,11 @@ Run the offline suite and the stage’s behavior check before each commit. The f
 
 ## Factory tone names and kit 031 handoff (2026-12-02)
 
-The [factory tone evidence](notes/factory-tones/README.md) contains a candidate lookup for 429 of Roland's 499 listed presets. All 24 captured ID/name pairs match. Another 405 assignments are inferred from FM and factory-sample list ordering. Seventy ACB names remain unassigned. User samples are excluded. Studio does not yet consume this lookup. Run `python3 scripts/build_factory_tone_lookup.py --check` to verify the saved artifact against the observations and available capture files.
+The [earlier factory tone evidence](notes/factory-tones/README.md) contains 429 candidate ID/name pairs. The installed editor table now supplies all 499 names in `notes/factory-tones/editor-tone-lookup.json`, and every earlier candidate agrees. `kit.get` uses the editor lookup for tone candidates. User samples are excluded. Run `python3 scripts/build_editor_tone_lookup.py --check` to verify the saved lookup against the editor table and panel observations.
 
 Kit 031 is currently assigned BD `808 Bass2` (1), SD `606 Gate Cymbal` (80), LT `FM Kick Model` (152), HC `626 Kick1` (181), CH `OSC Sine Low` (451), and OH `Syn.Str 7th` (521). The owner confirmed the batch and the kit bulk read captured those IDs. Hardware WRITE was not requested. The original tones have not been restored. [Before](backups/tr6s-instrument-names-20261202/kit-031-before-boundary-check.bin) and [after](backups/tr6s-instrument-names-20261202/kit-031-boundary-check.bin) captures are available locally.
 
-### Next step: capture the 808 ACB ordering
+### Optional panel check: confirm the 808 ACB ordering
 
 Resume with the owner at the panel on December 3. Hermes card `t_64cc6c61`, "Capture six TR-6S 808 ACB tone IDs at the panel", is Ready and unassigned on the `tda` board.
 
@@ -42,7 +56,7 @@ Confirm scratch kit 031 and stopped playback. Take a fresh baseline before the o
 
 After the owner confirms all six names, capture kit slot 30 with `env PYTHONPATH=src python3 -m tr6s.cli read-blob kit 30 <new-output-file>`. Record the six IDs and capture provenance in `notes/factory-tones/panel-observations.json`. Use the results to test how the 808 block orders tom, noise-tom, conga, and percussion variants. These assignments have not yet been captured.
 
-Regenerate the candidate lookup with `python3 scripts/build_factory_tone_lookup.py`, then run it with `--check`. Keep inferred assignments distinct from observed pairs. IDs 158 through 180 remain unassigned by this lookup; their absence does not establish that the device slots are empty. Update this handoff with the resulting mappings and exact kit state.
+If the optional panel check runs, add its observations and confirm they agree with the editor lookup. The editor table includes IDs 158 through 172 that are absent from Roland's TR-6S preset list. Do not assume those editor entries are selectable on the TR-6S without a panel observation.
 
 ## Earlier kit 031 capture handoff (2026-12-01)
 

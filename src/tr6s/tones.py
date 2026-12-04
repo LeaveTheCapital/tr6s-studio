@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import json
 from dataclasses import dataclass
+from pathlib import Path
 
 from . import config
 from .melody import note_to_midi
@@ -63,7 +64,7 @@ class Catalog:
         try:
             raw = json.load(open(p))
         except FileNotFoundError:
-            return cls({})
+            raw = {}
         out = {}
         for key, v in raw.items():
             known = {k: v[k] for k in Tone.__dataclass_fields__ if k in v}
@@ -161,3 +162,10 @@ class Catalog:
                 __import__("math").log10(peaks[loudest] / peaks[quietest])
             ), 1) if peaks[quietest] > 0 else None,
         }
+
+
+def editor_tone_name(tone_id: int) -> dict | None:
+    path = Path(__file__).resolve().parents[2] / "notes/factory-tones/editor-tone-lookup.json"
+    if not path.is_file():
+        return None
+    return json.loads(path.read_text()).get(str(tone_id))

@@ -24,8 +24,8 @@ UTILITY = (0x50, 0x00, 0x00, 0x00)
 
 # The "temp" address space -- live state rather than stored data. Roland's own
 # web client writes these three to move the machine to a pattern; they are
-# write-only (an RQ1 to them gets no reply). Taken from the address table in
-# `js/Tr8s/Tr8sData.js` and verified by listening to what the machine plays.
+# The Windows TR-6S CTRL endpoint answered bounded RQ1 reads of these fields.
+# The Pi MIDI 1 endpoint timed out on both fields on 2026-12-04.
 TEMP_CURRENT_KIT = (0x01, 0x00, 0x00, 0x00)
 TEMP_CURRENT_PATTERN = (0x01, 0x00, 0x00, 0x01)
 TEMP_NEXT_PATTERN = (0x01, 0x00, 0x00, 0x02)
@@ -256,6 +256,34 @@ class Transport:
 
     def send(self, msg: bytes):
         os.write(self.fd, msg)
+
+    def read_current_slot(self, kind: str, timeout: float = 3.0) -> int:
+        if kind not in ("kit", "pattern"):
+            raise ValueError("current slot kind must be kit or pattern")
+        address = TEMP_CURRENT_KIT if kind == "kit" else TEMP_CURRENT_PATTERN
+        size = encode7(1, 4)
+        request = make_sysex(RQ1, address, size, self.device_id)
+        with self._io:
+            for _ in range(2):
+                self.drain()
+                self.send(request)
+                pending = bytearray()
+                deadline = time.monotonic() + timeout
+                while time.monotonic() < deadline:
+                    pending.extend(self._take())
+                    messages = split_sysex(pending)
+                    if messages:
+                        pending = pending[pending.rfind(0xF7) + 1:]
+                    for message in messages:
+                        if (len(message) == 15
+                                and message[:8] == bytes((0xF0, ROLAND, self.device_id,
+                                                          *MODEL_TR6S, DT1))
+                                and message[8:12] == bytes(address)
+                                and message[12] <= MAX_SLOT
+                                and checksum(message[8:-2]) == message[-2]):
+                            return message[12]
+                    time.sleep(0.002)
+        raise TransportError(f"no matching current {kind} reply")
 
     def collect(self, idle: float = 1.2, hard_cap: float = 20.0) -> bytes:
         """Gather buffered non-realtime bytes until `idle` seconds pass quietly."""

@@ -20,6 +20,7 @@ from ..melody import write as melody_write
 from ..pattern import VARIATIONS, Pattern
 from ..sequencer import KIT_EDIT_PARAMETERS, KIT_PARAMETERS, KitValueConflict, SequencerTransport
 from ..tones import Catalog
+from ..tones import editor_tone_name
 from ..transport import TransportError
 from ._core import (DEFAULT_KEYS, DEFAULT_LINE, REGISTRY, ToolError,
                     _library_dir, _slot, opt, tool)
@@ -351,6 +352,19 @@ def kit_get(slot):
             fields["melodic"] = info.type == 2
             if getattr(info, "root", None):
                 fields["root"] = info.root
+        else:
+            factory = editor_tone_name(fields["tone"])
+            if factory:
+                fields["tone_name"] = factory["name"]
+                fields["tone_category"] = factory["category"]
+    candidates = k.inspect()["candidates"]["tracks"]
+    d["tone_candidates"] = {
+        inst: {"id": tone_id, "name": factory["name"],
+               "category": factory["category"], "source": "editor_table"}
+        for inst, fields in candidates.items()
+        if (tone_id := fields.get("tone_id_candidate")) is not None
+        if (factory := editor_tone_name(tone_id)) is not None
+    }
     return d
 
 
