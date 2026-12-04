@@ -6,6 +6,35 @@ Build a fully featured TR-6S Studio by porting [`ideaCompany/tr8s-studio`](https
 
 Build the editors around verified device operations. For each field, record the confirmed raw read, the decoded panel values, and any verified write and restore. The slot-addressed Tune and Decay operation is the first verified Studio write. Bulk uploads and hardware commits require their own verification.
 
+## Pattern panel capture handoff (2026-12-04 evening)
+
+Studio is a separate editor project, not part of live-performance preparation.
+
+Five isolated panel changes on stopped pattern `1-01` verified these zero-based offsets in the 24,504-byte pattern blob:
+
+| Parameter | Offset | Observed panel and raw values |
+| --- | ---: | --- |
+| Auto Fill Sw | 107 | OFF = 0, ON = 1 |
+| Auto Fill Cycle | 108 | 16 = 1, 8 = 3 |
+| Auto Fill Select | 109 | A = 0, SCATTER = 10 |
+| Motion Sw | 112 | OFF = 0, ON = 1 |
+| KIT Sw | 114 | OFF = 0, ON = 1 |
+
+Each changed capture differs from its baseline at exactly the listed byte. These observations verify reads, not live SysEx write addresses or software edits. Cycle and Select values outside this table remain unverified. No application code changed in this session.
+
+The owner confirmed the final settings as KIT Sw ON, Auto Fill Sw OFF, Cycle 16, Select SCATTER, and Motion ON. Pattern `1-01` remained stopped. No hardware WRITE was requested. The final Motion restore is confirmed by the owner, without a restore dump. KIT Sw and Auto Fill Select have exact full-pattern restore reads. Later captures also confirm restoration of Auto Fill Sw and Cycle.
+
+Read the [capture reference](notes/pattern-panel-captures-20261204.md) for evidence files, panel operations, and the Motion capture discrepancy. Binary captures are local and gitignored; the JSON records preserve paths, values, and hashes for commit.
+
+### Resume tomorrow
+
+1. Confirm the selected pattern and stopped transport after any restart. Take a fresh baseline rather than assuming tonight's unsaved settings survived.
+2. Resume with fill length. Open **SHIFT + STEP LOOP (LAST)** and use VALUE to select **FILL IN 1**, after H. Ask the owner for its current last step before changing it. The manual documents this route, but it has not been exercised in this session. Capture one last-step change, then let the owner restore it. Repeat separately for FILL IN 2.
+3. Complete Cycle and Select value coverage if Studio needs the full enumerations. Only the values above have panel evidence.
+4. Promote the captured read fields into `src/tr6s/pattern.py`, with offline behavior checks. Keep software editing disabled until a separate write-and-restore test verifies the operation.
+
+For routine restores, accept the owner's panel confirmation and proceed directly to the next check. Request a restore dump only when a diff is unexpected or the panel value is uncertain. Give one concrete panel instruction at a time. Auto Fill is under **SHIFT + FILL IN TRIG**, not PTN SETTING. **SHIFT + VARIATION** opens Motion; use VALUE to change ON or OFF instead of assuming the shortcut toggles it.
+
 ## TR Editor evidence handoff (2026-12-04)
 
 The sibling `../tr6s-editor` checkout on branch `script` contains the installed `Script/Script.xml` and three text tables. `scripts/build_editor_parameter_declarations.py` extracts all 124 structure types, 1,891 value declarations, and the `ScaleSelect` number table into `notes/editor-parameter-declarations.json`. `scripts/build_editor_tone_lookup.py` reads `ToneDetailsConfigTable.dat`, checks all 24 panel observations and 429 earlier candidates, and writes 499 names to `notes/factory-tones/editor-tone-lookup.json`. Fifteen additional editor entries are absent from Roland's TR-6S preset list and are excluded. Regenerate both files from the sibling checkout; run each builder with `--check` before committing a change.
@@ -17,7 +46,7 @@ The installed editor's XML declares model `00 00 00 45`, while Windows helper RQ
 Next checks, in order:
 
 1. **Pi read endpoint confirmed.** Send the model `6D` RQ1 to ALSA MIDI 1 and receive the DT1 reply from MIDI 2. [The bounded capture](notes/pi-rq1-endpoint-20261204.jsonl) records both directions for pattern and kit. [The probe](scripts/probe_alsa_current_slot.py) repeats the check with one reader. Studio startup now uses a bounded MIDI 2 read and falls back to manual loading on failure. The live Chromium check loaded panel-selected `1-02 MUGS GAME` without a click on Load.
-2. Resolve the live addresses for `KIT REFFERENCE SW`, auto fill, fill length, and `MOTION SW` from the XML structure ancestry and the recovered parser. The extracted declarations give their types and ranges, not verified TR-6S blob offsets. Compare a stopped read with a single panel change and exact restore before exposing a field in Studio.
+2. The evening panel captures above verified blob offsets for `KIT REFFERENCE SW`, Auto Fill Sw, Cycle, Select, and `MOTION SW`. Fill lengths and live write addresses remain unresolved. Use the XML structure ancestry and recovered parser as candidate evidence, then verify each operation on the TR-6S. Accept owner confirmation for routine restores; take a restore dump for uncertainty or an unexpected diff.
 3. Compare editor tone IDs against a fresh stopped kit read when a panel operator is available. Preserve the observed, editor-derived, and unverified labels separately. Do not infer TR-6S support for the fifteen editor-only entries.
 
 ## Studio port commit plan (2026-12-01)

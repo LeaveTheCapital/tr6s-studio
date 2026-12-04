@@ -1,0 +1,41 @@
+{
+  "date": "2026-12-04",
+  "kind": "pattern",
+  "panel_pattern": "1-01",
+  "slot": 0,
+  "parameter": "KIT Sw",
+  "editor_declaration": "KIT REFFERENCE SW",
+  "offset": 114,
+  "observed_values": {
+    "ON": 1,
+    "OFF": 0
+  },
+  "changed_offsets": [
+    114
+  ],
+  "restored_exactly": true,
+  "blob_size": 24504,
+  "capture_directory": "backups/tr6s-kit-sw-20261204-rBjFbi",
+  "sha256": {
+    "before_on": "f59529eafd0ccf5133008960a934d0e362c3c269f894439cc08cf317182e2b69",
+    "changed_off": "fc1efd54e45ce6b92b420b1abc6faf34a04b4abb5b32575f08238be3e0f4f82a",
+    "restored_on": "f59529eafd0ccf5133008960a934d0e362c3c269f894439cc08cf317182e2b69"
+  },
+  "panel_values_confirmed_by": "user",
+  "software_write_verified": false,
+  "restore_confirmation": "Owner confirmed original panel value; recorded restore capture matches the full baseline.",
+  "captures": {
+    "baseline": {
+      "path": "backups/tr6s-kit-sw-20261204-rBjFbi/before-on.bin",
+      "sha256": "f59529eafd0ccf5133008960a934d0e362c3c269f894439cc08cf317182e2b69"
+    },
+    "changed": {
+      "path": "backups/tr6s-kit-sw-20261204-rBjFbi/changed-off.bin",
+      "sha256": "fc1efd54e45ce6b92b420b1abc6faf34a04b4abb5b32575f08238be3e0f4f82a"
+    },
+    "restored": {
+      "path": "backups/tr6s-kit-sw-20261204-rBjFbi/restored-on.bin",
+      "sha256": "f59529eafd0ccf5133008960a934d0e362c3c269f894439cc08cf317182e2b69"
+    }
+  }
+}

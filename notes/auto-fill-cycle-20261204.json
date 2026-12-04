@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-04",
+  "kind": "pattern",
+  "panel_pattern": "1-01",
+  "slot": 0,
+  "parameter": "Auto Fill Cycle",
+  "offset": 108,
+  "observed_values": {
+    "16": 1,
+    "8": 3
+  },
+  "changed_offsets": [
+    108
+  ],
+  "capture_directory": "backups/tr6s-auto-fill-cycle-20261204-99ypvq",
+  "restore_confirmation": "Owner confirmed original panel value; recorded restore capture matches the full baseline.",
+  "software_write_verified": false,
+  "restored_exactly": true,
+  "captures": {
+    "baseline": {
+      "path": "backups/tr6s-auto-fill-cycle-20261204-99ypvq/before-16.bin",
+      "sha256": "f59529eafd0ccf5133008960a934d0e362c3c269f894439cc08cf317182e2b69"
+    },
+    "changed": {
+      "path": "backups/tr6s-auto-fill-cycle-20261204-99ypvq/changed-8.bin",
+      "sha256": "952e5dde4a56c9c2c2b45cfcc231b072f95b460a44027f940af239166ac11aa8"
+    },
+    "restored": {
+      "path": "backups/tr6s-auto-fill-cycle-20261204-99ypvq/select-restored-motion-check.bin",
+      "sha256": "f59529eafd0ccf5133008960a934d0e362c3c269f894439cc08cf317182e2b69"
+    }
+  },
+  "blob_size": 24504,
+  "panel_values_confirmed_by": "user",
+  "editor_declaration": "AUTO FILL IN CYCLE"
+}

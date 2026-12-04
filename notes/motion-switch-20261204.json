@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-04",
+  "kind": "pattern",
+  "panel_pattern": "1-01",
+  "slot": 0,
+  "parameter": "Motion Sw",
+  "editor_declaration": "MOTION SW",
+  "offset": 112,
+  "observed_values": {
+    "ON": 1,
+    "OFF": 0
+  },
+  "changed_offsets": [
+    112
+  ],
+  "baseline": "backups/tr6s-auto-fill-cycle-20261204-99ypvq/motion-on-second.bin",
+  "changed_capture": "backups/tr6s-auto-fill-cycle-20261204-99ypvq/motion-off.bin",
+  "restore_confirmation": "Owner confirmed return to ON before pausing; no final restore dump taken.",
+  "blob_size": 24504,
+  "sha256": {
+    "before_on": "f59529eafd0ccf5133008960a934d0e362c3c269f894439cc08cf317182e2b69",
+    "changed_off": "4fa57c2b8011d81dab493768255ddd4d97bb491147b3e712a23126c1d6418b29"
+  },
+  "panel_values_confirmed_by": "user",
+  "software_write_verified": false,
+  "captures": {
+    "baseline": {
+      "path": "backups/tr6s-auto-fill-cycle-20261204-99ypvq/motion-on-second.bin",
+      "sha256": "f59529eafd0ccf5133008960a934d0e362c3c269f894439cc08cf317182e2b69"
+    },
+    "changed": {
+      "path": "backups/tr6s-auto-fill-cycle-20261204-99ypvq/motion-off.bin",
+      "sha256": "4fa57c2b8011d81dab493768255ddd4d97bb491147b3e712a23126c1d6418b29"
+    }
+  }
+}

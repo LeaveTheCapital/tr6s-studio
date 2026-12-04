@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-04",
+  "kind": "pattern",
+  "panel_pattern": "1-01",
+  "slot": 0,
+  "parameter": "Auto Fill Sw",
+  "editor_declaration": "AUTO FILL IN SWITCH",
+  "offset": 107,
+  "observed_values": {
+    "OFF": 0,
+    "ON": 1
+  },
+  "changed_offsets": [
+    107
+  ],
+  "restore_confirmation": "Owner confirmed original panel value; recorded restore capture matches the full baseline.",
+  "blob_size": 24504,
+  "capture_directory": "backups/tr6s-auto-fill-sw-20261204-PP08D7",
+  "sha256": {
+    "before_off": "f59529eafd0ccf5133008960a934d0e362c3c269f894439cc08cf317182e2b69",
+    "changed_on": "527fe5ef13bb6a576df5e9a7f821235c76a5d9a9024db852da32ffd172e757f2"
+  },
+  "panel_values_confirmed_by": "user",
+  "software_write_verified": false,
+  "restored_exactly": true,
+  "captures": {
+    "baseline": {
+      "path": "backups/tr6s-auto-fill-sw-20261204-PP08D7/before-off.bin",
+      "sha256": "f59529eafd0ccf5133008960a934d0e362c3c269f894439cc08cf317182e2b69"
+    },
+    "changed": {
+      "path": "backups/tr6s-auto-fill-sw-20261204-PP08D7/changed-on.bin",
+      "sha256": "527fe5ef13bb6a576df5e9a7f821235c76a5d9a9024db852da32ffd172e757f2"
+    },
+    "restored": {
+      "path": "backups/tr6s-auto-fill-cycle-20261204-99ypvq/before-16.bin",
+      "sha256": "f59529eafd0ccf5133008960a934d0e362c3c269f894439cc08cf317182e2b69"
+    }
+  }
+}

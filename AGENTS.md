@@ -1,5 +1,7 @@
 # Running TR-6S Studio
 
+TR-6S Studio is a separate editor project. It is not part of live-performance preparation. Prioritize its own roadmap when deciding what to do next here.
+
 Run from the repository root. Use `env PYTHONPATH=src python3 -m tr6s.cli <command>` for every TR-6S CLI invocation so Codex can match the approval prefix.
 
 For panel captures, take a stopped baseline and capture one parameter change at a time. When the user confirms they restored the original panel setting, proceed to the next parameter. Compare a restore dump when the panel value is uncertain or the capture shows unexpected changes.
