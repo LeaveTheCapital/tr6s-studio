@@ -73,7 +73,7 @@ A 2026-11-18 E16 CC session on kit slot 1 verified the remaining pan, reverb-sen
 
 A later 2026-11-18 session, with the TR-6S already on kit 0 and no kit/pattern select sent, verified native TR-6S CCs for tune, decay, and level on every track of kit slot 0. Those CCs are received on Pattern Ch 10 and affect only the currently selected kit; E16 Lua SysEx writes address a specific kit slot instead. Layout is the same `388 + 52*track` record used on kit 1, with tune at base+2, decay at base+3, and level at base+4. Native scaling is `CC * 2` for tune, and `CC * 2` (CC 127 → 255) for decay and level. CH Tune was off-grid (141) and was restored with SysEx. Level CCs persisted through bulk reads in this session; selecting a kit can still refresh level bytes from the physical faders.
 
-A same-day live SysEx session on kit slot 0 (no kit or pattern select; every probe restored; final kit 0 matched the session baseline) paired documented DT1 addresses `10 00 <page> <param>` with blob offsets. Instrument gain is record +5 (SysEx `1@ 0A`), not +37; +37 is FM note (`1@ 47`). LFO dest/depth are +10/+11. Inst FX records start at byte 960 with a 32-byte stride (not 1024); parameter 1 is at record+5 (`2@ 09`). Kit-common reverb, delay, MFX, sidechain, kit LFO, kit level, and BD..OH colours landed in the header. Encodings, the address map, and the two unverified probes are in `next-plan.md`. Current pattern could not be read without a select, so pattern header writes were skipped.
+A same-day live SysEx session on kit slot 0 (no kit or pattern select; every probe restored; final kit 0 matched the session baseline) paired documented DT1 addresses `10 00 <page> <param>` with blob offsets. Instrument gain is record +5 (SysEx `1@ 0A`), not +37; +37 is FM note (`1@ 47`). LFO dest/depth are +10/+11. Inst FX records start at byte 960 with a 32-byte stride (not 1024); parameter 1 is at record+5 (`2@ 09`). Kit-common reverb, delay, MFX, sidechain, kit LFO, kit level, and BD..OH colours landed in the header. Encodings, the address map, and the two unverified probes are in `next-plan.md`. That session could not read the current pattern without a select, so pattern header writes were skipped. A later [two-port ALSA capture](notes/pi-rq1-endpoint-20261204.jsonl) read the current pattern without a select.
 
 ## Use TR-6S Studio
 
@@ -83,7 +83,7 @@ Stop playback and start Studio on the machine connected to the TR-6S.
 env PYTHONPATH=src python3 -m tr6s.server
 ```
 
-Open `http://127.0.0.1:8733` and load a pattern slot such as `1-01`. Studio reads the pattern and its assigned kit without selecting either on the TR-6S. Switch between variations A–H to preview step velocities for all six tracks.
+Open `http://127.0.0.1:8733`. Studio reads the current pattern number through USB MIDI 2, then loads that pattern and its assigned kit. If the current-number read fails, enter a pattern slot such as `1-01` and click **Load pattern**. These reads do not select either slot on the TR-6S. Switch between variations A–H to preview step velocities for all six tracks.
 
 While stopped, click an outlined step to toggle it between rest and velocity `80`. Studio checks the old velocity, backs up the slot, and verifies the full pattern after the edit. **Undo last step edit** restores the original velocity. Outlined steps are the positions confirmed by panel captures. The transfer changes the addressed pattern slot immediately and does not issue the hardware **WRITE** command.
 
@@ -91,7 +91,7 @@ Select an instrument strip to edit Tune, Decay, Level, Gain, Pan, Reverb Send, o
 
 ### Follow playback and pattern changes
 
-With **Tx EditData** enabled on the TR-6S, Studio follows playback, step position, and pattern changes from USB MIDI 2. Load the initial pattern while stopped. If the TR-6S announces a new pattern during playback, Studio waits until Stop to read it and its assigned kit. Reads and edits require stopped playback.
+With **Tx EditData** enabled on the TR-6S, Studio follows playback, step position, and pattern changes from USB MIDI 2. Studio loads the initial pattern automatically while stopped. If the TR-6S announces a new pattern during playback, Studio waits until Stop to read it and its assigned kit. Reads and edits require stopped playback.
 
 Studio listens for MIDI clock and transport on Tonverk MIDI 1 when available and on TR-6S MIDI 1 otherwise. To use a different source, pass `--clock-port CLIENT:PORT` using the address from `aseqdump -l`. The TR-6S step position takes priority over the clock-derived playhead.
 

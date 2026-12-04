@@ -22,8 +22,9 @@ Routes
 from __future__ import annotations
 
 import json
-import re
 import queue
+import re
+import subprocess
 import threading
 import time
 import traceback
@@ -47,7 +48,7 @@ from .fingerprint import Index, heard_set
 from .monitor import detect_edits
 from .midilog import MidiLog
 from .pattern import TRACKS, VARIATIONS, Pattern
-from .sequencer import SequencerTransport
+from .sequencer import SequencerTransport, find_port
 from .tools import REGISTRY, STUDIO_TOOLS, ToolError
 from .tools import available_studio_tools
 from .tools import call as tool_call
@@ -1879,6 +1880,8 @@ class Handler(BaseHTTPRequestHandler):
                                    if schema["name"] in names])
             if self.verified_studio and p == "/api/transport":
                 return self._verified_transport_events()
+            if self.verified_studio and p == "/api/current-pattern":
+                return self._verified_current_pattern()
             if not self.verified_studio:
                 if p == "/api/state":
                     return self._json(STUDIO.state())
@@ -2190,6 +2193,20 @@ class VerifiedStudioHandler(Handler):
             return self._send(204, b"", "text/plain")
         hub, monitor = self.live_stream
         return self._stream(hub, monitor.snapshot)
+
+    def _verified_current_pattern(self):
+        try:
+            if self.tool_transport is not None:
+                with self.tool_transport as transport:
+                    slot = transport.read_current_slot("pattern")
+            else:
+                port = find_port()
+                receive_port = port.split(":")[0] + ":1"
+                with SequencerTransport(port, receive_port=receive_port) as transport:
+                    slot = transport.read_current_slot("pattern")
+            return self._json({"slot": slot, "panel": slot_to_panel(slot)})
+        except (OSError, TransportError, subprocess.SubprocessError) as error:
+            return self._json({"error": str(error)}, 503)
 
     def _local_chat_origin(self) -> bool:
         hosts = self.headers.get_all("Host", [])

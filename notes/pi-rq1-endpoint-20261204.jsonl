@@ -1,0 +1,16 @@
+{"time": 1796393256.1095424, "event": "reader_ready", "ports": ["28:0", "28:1"]}
+{"time": 1796393256.1105876, "event": "incoming_alsa_line", "line": "Waiting for data. Press Ctrl+C to end."}
+{"time": 1796393256.1108122, "event": "incoming_alsa_line", "line": "Source  Event                  Ch  Data"}
+{"time": 1796393256.110923, "event": "outgoing_request", "port": "28:0", "field": "pattern", "raw": "F0 41 10 00 00 00 6D 11 01 00 00 01 00 00 00 01 7D F7"}
+{"time": 1796393258.1181834, "event": "send_result", "port": "28:0", "field": "pattern", "returncode": 0, "stderr": ""}
+{"time": 1796393258.1183085, "event": "incoming_alsa_line", "line": " 28:1   System exclusive           F0 41 10 00 00 00 6D 12 01 00 00 01 00 7E F7"}
+{"time": 1796393260.1240184, "event": "outgoing_request", "port": "28:0", "field": "kit", "raw": "F0 41 10 00 00 00 6D 11 01 00 00 00 00 00 00 01 7E F7"}
+{"time": 1796393262.1313272, "event": "send_result", "port": "28:0", "field": "kit", "returncode": 0, "stderr": ""}
+{"time": 1796393262.1314542, "event": "incoming_alsa_line", "line": " 28:1   System exclusive           F0 41 10 00 00 00 6D 12 01 00 00 00 00 7F F7"}
+{"time": 1796393264.136044, "event": "outgoing_request", "port": "28:1", "field": "pattern", "raw": "F0 41 10 00 00 00 6D 11 01 00 00 01 00 00 00 01 7D F7"}
+{"time": 1796393266.1477818, "event": "send_result", "port": "28:1", "field": "pattern", "returncode": 0, "stderr": ""}
+{"time": 1796393266.1479487, "event": "incoming_alsa_line", "line": " 28:1   System exclusive           F0 41 10 00 00 00 6D 12 01 00 00 01 00 7E F7"}
+{"time": 1796393268.155541, "event": "outgoing_request", "port": "28:1", "field": "kit", "raw": "F0 41 10 00 00 00 6D 11 01 00 00 00 00 00 00 01 7E F7"}
+{"time": 1796393270.1797585, "event": "send_result", "port": "28:1", "field": "kit", "returncode": 0, "stderr": ""}
+{"time": 1796393270.179924, "event": "incoming_alsa_line", "line": " 28:1   System exclusive           F0 41 10 00 00 00 6D 12 01 00 00 00 00 7F F7"}
+{"time": 1796393272.2186887, "event": "reader_exit", "returncode": 0}

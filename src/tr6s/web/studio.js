@@ -328,6 +328,38 @@ function connectTransport() {
   events.onerror = () => acceptTransport({});
 }
 
+async function loadCurrentPattern() {
+  state.operation = "startup";
+  updateControls();
+  $("studio-status").textContent = "Reading the current TR-6S pattern…";
+  let slot = null;
+  try {
+    const response = await fetch("/api/current-pattern");
+    const data = await response.json();
+    if (!response.ok || !Number.isInteger(data.slot) || data.slot < 0 || data.slot > 127) {
+      throw new Error(data.error || "Invalid current pattern reply.");
+    }
+    slot = data.slot;
+  } catch {
+    $("studio-status").textContent = "Could not read the current pattern. Choose a pattern and load it.";
+  }
+  state.operation = null;
+  updateControls();
+  if (state.follow.pending !== null) slot = state.follow.pending;
+  if (slot !== null) {
+    const panel = slotToPanel(slot);
+    $("pattern-slot").value = panel;
+    if (state.transport.playing === true) {
+      $("studio-status").textContent = "Stop playback to load the current pattern.";
+      state.follow.pending = slot;
+      renderFollow();
+    } else {
+      await loadPattern(panel);
+    }
+  }
+  followPending();
+}
+
 function renderFields() {
   const { kit, track } = state;
   $("track-name").textContent = `${track} parameters`;
@@ -626,3 +658,4 @@ $("chat-form").addEventListener("submit", (event) => {
 });
 connectTransport();
 loadCapabilities();
+loadCurrentPattern();

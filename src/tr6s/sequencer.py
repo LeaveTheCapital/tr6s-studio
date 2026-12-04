@@ -15,7 +15,8 @@ from typing import TypedDict
 from . import config
 from .kit import REC_BASE, REC_STRIDE, TRACKS
 from .transport import (
-    BLOB_SIZES, DATA_OFFSETS, DT1, GET_OFFSETS, MAX_SLOT, SEND_OFFSETS, UTILITY,
+    BLOB_SIZES, DATA_OFFSETS, DT1, GET_OFFSETS, MAX_SLOT, RQ1, SEND_OFFSETS, UTILITY,
+    TEMP_CURRENT_KIT, TEMP_CURRENT_PATTERN,
     TransportError, checksum, decode7, encode7, make_sysex, offset_address, pack7, unpack7,
 )
 
@@ -125,8 +126,9 @@ def _pattern_transfer_file(slot: int, blob: bytes) -> bytes:
 class SequencerTransport:
     pattern_step_writes = True
 
-    def __init__(self, port: str | None = None):
+    def __init__(self, port: str | None = None, *, receive_port: str | None = None):
         self.port = port or find_port()
+        self.receive_port = receive_port or self.port
         self.process = None
         self._text = ""
         self._pending = bytearray()
@@ -138,7 +140,7 @@ class SequencerTransport:
             # its readback together, even across CLI and Studio processes.
             fcntl.flock(self._session_lock, fcntl.LOCK_EX)
             self.process = subprocess.Popen(
-                ["stdbuf", "-oL", "aseqdump", "-p", self.port],
+                ["stdbuf", "-oL", "aseqdump", "-p", self.receive_port],
                 stdout=subprocess.PIPE, stderr=subprocess.PIPE,
             )
             os.set_blocking(self.process.stdout.fileno(), False)
@@ -247,6 +249,27 @@ class SequencerTransport:
 
     def utility(self, offset: int) -> bytes:
         return self._exchange((0x50, 0, 0, offset), b"\0", None, timeout=3)
+
+    def read_current_slot(self, kind: str, timeout: float = 3.0) -> int:
+        addresses = {"kit": TEMP_CURRENT_KIT, "pattern": TEMP_CURRENT_PATTERN}
+        if kind not in addresses:
+            raise ValueError("current slot kind must be kit or pattern")
+        address = addresses[kind]
+        reply_header = make_sysex(DT1, address, (0,))[:8]
+        self._messages()
+        self._send(make_sysex(RQ1, address, encode7(1, 4)))
+        deadline = time.monotonic() + timeout
+        while time.monotonic() < deadline:
+            for message in self._messages():
+                if (len(message) == 15
+                        and message[:8] == reply_header
+                        and message[8:12] == bytes(address)
+                        and message[12] <= MAX_SLOT
+                        and message[-1] == 0xF7
+                        and checksum(message[8:-2]) == message[-2]):
+                    return message[12]
+            time.sleep(0.005)
+        raise TransportError(f"no matching current {kind} reply")
 
     def info(self) -> dict:
         version = self.utility(0x13).decode("ascii", "replace")

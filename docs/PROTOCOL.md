@@ -49,14 +49,15 @@ F0 41 <devId> 00 00 00 45 <cmd> <addr x4> <data...> <checksum> F7
 | `cmd` | `0x12` = DT1 (data set), `0x11` = RQ1 (data request) |
 | `checksum` | `127 & (128 - (127 & sum(addr + data)))` |
 
-The earlier Pi tests did not receive replies to pattern or kit name RQ1
-requests. The sibling `tr6s-editor` Windows captures later confirmed RQ1 replies
-for current kit and pattern, slot-0 names, and three numeric kit fields with
-model `00 00 00 6D`. On 2026-12-04 the Pi raw MIDI 1 path timed out on current
-pattern RQ1. The ALSA sequencer path timed out on current kit and pattern RQ1.
-The existing DT1 utility
-`info` read still worked. Do not use the Windows result as proof of Pi startup
-selection until a matching Pi reply is captured.
+The sibling `tr6s-editor` Windows captures confirmed RQ1 replies for current
+kit and pattern, slot-0 names, and three numeric kit fields with model
+`00 00 00 6D`. On 2026-12-04, a Pi ALSA probe sent the same one-byte RQ1
+requests to TR-6S MIDI 1 and received matching DT1 replies from TR-6S MIDI 2.
+Both current slots were raw 0. The probe also received replies when it sent
+the requests to MIDI 2. The earlier Pi timeouts listened only on MIDI 1, so
+they did not test the reply endpoint. [Capture](../notes/pi-rq1-endpoint-20261204.jsonl)
+and [repeatable probe](../scripts/probe_alsa_current_slot.py). Studio uses a dedicated MIDI 2 receiver for its bounded startup pattern read.
+Bulk reads continue to receive on MIDI 1.
 
 ### Addresses
 
@@ -507,6 +508,9 @@ matters practically is that code wanting a short decay must never reach for 0.
 
 ## [U] There is no readable "current pattern"
 
+This section records the TR-8S tests. The TR-6S returned the current pattern
+on MIDI 2 in the later [Pi capture](../notes/pi-rq1-endpoint-20261204.jsonl).
+
 The studio follows the machine's own pattern selection by listening for MIDI
 Program Change. That works, but it depends on `Tx Prog Chg` being ON in the
 machine's MIDI settings, so it was worth checking whether the current pattern
@@ -648,9 +652,9 @@ To move to pattern *n*, send three DT1 messages: `currentPattern = n`,
 — a bitmask of which pad in the bank is lit. **[V]** Sending only the first
 does not move it.
 
-**[V] These are write-only.** An RQ1 to any of them returns nothing, which is
-why sweeping for a readable "current pattern" found nothing: it is not that the
-address does not exist, it is that it cannot be read.
+**[V] On the tested TR-8S, these are write-only.** An RQ1 returned nothing in
+those tests. The TR-6S later replied to current kit and current pattern RQ1 on
+MIDI 2. See the [Pi capture](../notes/pi-rq1-endpoint-20261204.jsonl).
 
 **[V] This works with `Rx Prog Chg` OFF**, which is the state this machine is
 in — a Program Change to the same slot does nothing, while these writes move it

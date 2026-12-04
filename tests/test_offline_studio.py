@@ -35,6 +35,8 @@ def test_offline_studio_reads_edits_and_undoes_through_http():
                 return response.status, json.load(response)
 
         try:
+            with urlopen(f"http://127.0.0.1:{server.server_port}/api/current-pattern", timeout=3) as response:
+                assert json.load(response) == {"slot": 0, "panel": "1-01"}
             with urlopen(f"http://127.0.0.1:{server.server_port}/api/tools", timeout=3) as response:
                 assert "pattern.edit_step" in {tool["name"] for tool in json.load(response)}
             status, body = call("pattern.read_preview", slot="1-01")

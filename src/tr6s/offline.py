@@ -68,6 +68,11 @@ class OfflineTransport(SequencerTransport):
         except KeyError:
             raise TransportError(f"offline fixture has no {kind} in slot {slot}") from None
 
+    def read_current_slot(self, kind: str, timeout: float = 3.0) -> int:
+        if kind not in ("kit", "pattern"):
+            raise ValueError("current slot kind must be kit or pattern")
+        return 0
+
     def _write_kit_parameter(self, slot: int, track: str, field: KitParameter,
                              value: int):
         kit = bytearray(self.read_blob("kit", slot))
